@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { addDocument, makeDefaultDocument, readDocuments, removeDocument } from '../../api/documents.api.js';
 import Banner from '../../components/feedback/Banner.jsx';
 import PageHeader from '../../components/layout/PageHeader.jsx';
@@ -6,16 +6,16 @@ import Sheet from '../../components/layout/Sheet.jsx';
 import { friendlyDate } from '../../formatting/dates.format.js';
 import { documentKind } from '../../formatting/labels.format.js';
 import { useServerData } from '../../hooks/useServerData.js';
+import ResumeImport from '../../components/resume/ResumeImport.jsx';
 
 export default function DocumentsPage() {
   const { data: documents, error, busy, run } = useServerData(readDocuments);
-  const [kind, setKind] = useState('resume');
   const picker = useRef(null);
 
   const upload = async (event) => {
     event.preventDefault();
     const file = picker.current.files[0];
-    if (file && await run(() => addDocument(kind, file))) picker.current.value = '';
+    if (file && await run(() => addDocument('cover_letter', file))) picker.current.value = '';
   };
 
   return (
@@ -26,15 +26,11 @@ export default function DocumentsPage() {
       </PageHeader>
       <div className="gj-stack">
         <Banner kind="warn">{error}</Banner>
-        <Sheet title="Add a file" sub="PDF or Word files up to 15 MB.">
+        <Sheet title="Résumé & profile import">
+          <ResumeImport documents={documents || []} onUploaded={() => run(readDocuments)} />
+        </Sheet>
+        <Sheet title="Add a cover letter" sub="PDF or Word files up to 15 MB.">
           <form className="gj-row" onSubmit={upload}>
-            <label className="gj-field">
-              <span>Kind</span>
-              <select className="gj-input" value={kind} onChange={(event) => setKind(event.target.value)}>
-                <option value="resume">Résumé</option>
-                <option value="cover_letter">Cover letter</option>
-              </select>
-            </label>
             <label className="gj-field">
               <span>File</span>
               <input className="gj-input" type="file" ref={picker} accept=".pdf,.doc,.docx,.rtf,.txt" required />
@@ -73,3 +69,4 @@ export default function DocumentsPage() {
     </>
   );
 }
+

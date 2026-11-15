@@ -3,17 +3,8 @@ import PageHeader from '../../components/layout/PageHeader.jsx';
 import EntryList from './components/EntryList.jsx';
 import FactsSheet from './components/FactsSheet.jsx';
 import { useProfile } from './useProfile.js';
-
-const JOB_BOXES = [
-  { key: 'company', label: 'Company' }, { key: 'title', label: 'Title' }, { key: 'location', label: 'Location' },
-  { key: 'start_date', label: 'Start', type: 'month' }, { key: 'end_date', label: 'End', type: 'month' },
-  { key: 'is_current', label: 'I work here now', type: 'tick' }, { key: 'description', label: 'What you did', type: 'area' },
-];
-const SCHOOL_BOXES = [
-  { key: 'school', label: 'School' }, { key: 'degree', label: 'Degree' }, { key: 'field_of_study', label: 'Field of study' },
-  { key: 'start_date', label: 'Start', type: 'month' }, { key: 'end_date', label: 'End or expected end', type: 'month' },
-  { key: 'grade', label: 'Grade or GPA' },
-];
+import { Link } from 'react-router';
+import { JOB_BOXES, SCHOOL_BOXES } from './components/entryFields.js';
 
 export default function ProfilePage() {
   const profile = useProfile();
@@ -25,6 +16,7 @@ export default function ProfilePage() {
         field empty too; it never makes a value up.
       </PageHeader>
       <div className="gj-stack">
+        <p className="gj-note">Have a résumé? <Link to="/getting-started">Import it and walk through your application essentials.</Link></p>
         <Banner kind="warn">{profile.error}</Banner>
         {profile.groups.map((group) => (
           <FactsSheet key={group.name} group={group} facts={profile.data.facts} busy={profile.busy} onSave={profile.saveFacts} />
@@ -39,3 +31,4 @@ export default function ProfilePage() {
     </>
   );
 }
+

@@ -38,11 +38,25 @@ scripts\start.ps1
 ```
 
 The first run installs what it needs; after that it starts in a few seconds and opens `http://127.0.0.1:8765`.
-You need Python 3.12+ and Node.js 22+. Then: fill in **Profile**, add a résumé in **Documents**, and paste an
-application address into **Apply**.
+You need Python 3.12+ and Node.js 22+. The home page opens **Getting started** to prepare your profile.
 
 By default the app uses its own Chromium window, which remembers your logins. To use Opera instead, see
 `.env.example`. Attaching to Opera has not been tested yet; attaching to Chromium has.
+
+## Getting started
+
+The app opens a six-step setup: résumé, contact details, work and education, application preferences,
+reusable answers, and a review of what is saved. Save each step and return later; progress lives with your
+profile and survives restarts. Steps may be skipped, including voluntary disclosures.
+
+Upload a PDF, DOCX, TXT, or Markdown résumé to prefill an editable review with contact details, employers,
+job titles, dates, responsibilities, and education. **Save to profile** imports the reviewed details without
+overwriting existing values. Repeat imports recognize the original entries even after you correct a title.
+The same import is available in Documents, including for résumés you uploaded earlier.
+
+Import runs locally without an API key. It recognizes common section headings and dated job layouts;
+check every result against the extracted text. Scanned PDFs, unusual layouts, and undated entries may need
+manual entry. A year-only date remains a year; work eligibility and personal disclosures are never inferred.
 
 ## Cover letters
 

@@ -1,6 +1,17 @@
 """Table setup. Every statement is safe to run again on an existing database."""
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS setup_state (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    current_step TEXT NOT NULL DEFAULT 'resume',
+    steps TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS resume_import_sources (
+    fingerprint TEXT NOT NULL,
+    table_name TEXT NOT NULL,
+    entry_id INTEGER NOT NULL,
+    PRIMARY KEY (fingerprint, table_name)
+);
 CREATE TABLE IF NOT EXISTS facts (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
