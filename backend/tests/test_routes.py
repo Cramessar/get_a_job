@@ -40,3 +40,36 @@ def test_status_reports_the_browser_screen_port_only_in_the_container(monkeypatc
     monkeypatch.setenv("GAJ_BROWSER_VIEW_PORT", "6080")
     get_settings.cache_clear()
     assert client.get("/api/status").json()["browser_view_port"] == 6080
+
+
+def test_skill_upload_and_copying_contact_details_never_overwrites():
+    from tests.skill_sample import skill_bytes
+    assert client.get("/api/skill").json()["loaded"] is False
+    assert client.post("/api/skill", files={"file": ("s.json", b"{}")}).status_code == 400
+    summary = client.post("/api/skill", files={"file": ("s.json", skill_bytes())}).json()
+    assert summary["loaded"] and summary["candidate_name"] == "Ada Lovelace" and summary["has_contact"]
+    client.put("/api/profile/facts", json={"email": "mine@example.com"})
+    copied = client.post("/api/skill/copy-contact").json()["copied"]
+    assert "email" not in copied and {"first_name", "last_name", "phone", "city", "state", "linkedin"} <= set(copied)
+    facts = client.get("/api/profile").json()["facts"]
+    assert facts["email"] == "mine@example.com" and facts["city"] == "Austin"
+    assert client.delete("/api/skill").json()["loaded"] is False
+
+
+def test_letter_can_be_edited_and_editing_unlinks_the_word_file(monkeypatch):
+    import json
+    from api import claude_api
+    from database import applications_database
+    from tests.skill_sample import reply, skill_bytes
+    client.post("/api/skill", files={"file": ("s.json", skill_bytes())})
+    monkeypatch.setattr(claude_api, "ask_claude", lambda system, messages: claude_api.Reply(json.dumps(reply()), [], "m"))
+    app_id = applications_database.create_application("https://example.com/j")["id"]
+    client.put(f"/api/letters/{app_id}/posting", json={"posting_text": "Analyst wanted.", "letter_notes": ""})
+    letter = client.post(f"/api/letters/{app_id}/write").json()
+    assert letter["body_words"] == 9
+    assert client.get(f"/api/letters/letter/{letter['id']}/word").status_code == 404
+    assert client.post(f"/api/letters/letter/{letter['id']}/word").json()["document_id"]
+    assert client.get(f"/api/letters/letter/{letter['id']}/word").status_code == 200
+    edited = client.put(f"/api/letters/letter/{letter['id']}", json={"salutation": "Hello,", "paragraphs": ["New text.", " "], "closing": "Best,", "signature": "Ada"}).json()
+    assert edited["result"]["letter"]["paragraphs"] == ["New text."] and edited["document_id"] is None
+    assert client.get(f"/api/letters/{app_id}").json()["letter"]["result"]["letter"]["salutation"] == "Hello,"

@@ -1,0 +1,38 @@
+"""Reads the words out of a résumé file so the letter writer can use them as evidence."""
+from pathlib import Path
+
+
+def resume_text(path: str) -> str:
+    """The file's text, or '' when the type is not one we can read or the file holds no text."""
+    kind = Path(path).suffix.lower()
+    try:
+        if kind == ".docx":
+            return _docx_text(path)
+        if kind == ".pdf":
+            return _pdf_text(path)
+        if kind in (".txt", ".md", ".rtf"):
+            return Path(path).read_text(encoding="utf8", errors="replace").strip()
+    except Exception:  # a damaged file is treated like an unreadable one, and reported as such
+        return ""
+    return ""
+
+
+def _docx_text(path: str) -> str:
+    from docx import Document
+
+    document = Document(path)
+    lines = [paragraph.text for paragraph in document.paragraphs]
+    for table in document.tables:  # résumés are often laid out in tables
+        for row in table.rows:
+            cells = []
+            for cell in row.cells:
+                if cell.text.strip() and cell.text.strip() not in cells:
+                    cells.append(cell.text.strip())
+            lines.append(" | ".join(cells))
+    return "\n".join(line for line in lines if line.strip())
+
+
+def _pdf_text(path: str) -> str:
+    from pypdf import PdfReader
+
+    return "\n".join((page.extract_text() or "") for page in PdfReader(path).pages).strip()

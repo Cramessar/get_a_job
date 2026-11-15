@@ -42,6 +42,19 @@ application address into **Fill**.
 By default the app uses its own Chromium window, which remembers your logins. To use Opera instead, see
 `.env.example`. Attaching to Opera has not been tested yet; attaching to Chromium has.
 
+## Cover letters
+
+The **Cover letters** tab writes a letter for one job posting. It needs three things:
+
+1. **A writing skill**: a JSON file (format `cover_letter_workflow_config`) with your writing rules and, if you
+   choose, your career evidence. Upload it on the tab. It is stored in your data folder, never in this repository.
+2. **A résumé** marked "In use" in Documents (`.docx`, `.pdf` or `.txt`), so the writer has current evidence.
+3. **A Claude API key** in `.env` as `ANTHROPIC_API_KEY=...` (see `.env.example`). Each letter costs a small amount on that key.
+
+Writing sends the posting, your notes, the résumé's text and the skill's career evidence to Anthropic. The app
+checks the reply against the skill's own rules, and refuses a letter that cites evidence you did not supply.
+You can edit the letter, then make a Word file that is attached to cover letter boxes for that one application.
+
 ## What the fill results mean
 
 | Result | Meaning |
@@ -63,6 +76,9 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 | A label should fill from the profile but does not; a dropdown choice is not recognised | `backend/normalization/alias_maps/` (data files, no code) |
 | A field got the wrong value, or was filled when it should not have been | `backend/matching/` |
 | The value was right but the page did not take it | `backend/filling/` |
+| A cover letter is refused, or the wrong evidence is sent to the writer | `backend/letters/` |
+| Claude cannot be reached or rejects the key | `backend/api/claude_api.py` |
+| The letter's Word file looks wrong | `backend/formatting/` |
 | One application system (Greenhouse, Lever) misbehaves | `backend/filling/site_adapters/` |
 | A fill stops halfway or forgets what you typed | `backend/jobs/` |
 | Saved data is missing or will not save | `backend/database/` |
@@ -72,7 +88,7 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 | A setting | `backend/config/` and `.env.example` |
 
 Code only imports "upstream" along this chain:
-`api` / `ingestion` → `normalization` → `database` → `matching` → `filling` → `jobs` → `routes`.
+`api` / `ingestion` → `normalization` → `database` → `matching` → `filling` / `letters` → `formatting` → `jobs` → `routes`.
 
 ## Checking a change
 

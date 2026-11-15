@@ -1,7 +1,7 @@
 # ingestion
 
-**What lives here:** `page_scan.js` runs inside the application page and lists its fields; `page_fields_ingest.py` turns that into our standard field rows.
+**What lives here:** `page_scan.js` and `page_fields_ingest.py` read the form on a page into our standard field rows. `resume_text_ingest.py` reads the words out of a résumé file.
 
-**Look here when:** A field on the page is missing from the results, or its label is read wrong.
+**Look here when:** A field on the page is missing or mislabelled, or the letter writer did not get your résumé's text.
 
-**Does not belong here:** Deciding what goes in a field.
+**Does not belong here:** Deciding what goes in a field or a letter.

@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 
 from config.settings import get_settings
-from database.schema_database import SCHEMA
+from database.schema_database import ADDED_COLUMNS, SCHEMA
 
 
 def now_text() -> str:
@@ -19,6 +19,9 @@ def connect():
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     connection.executescript(SCHEMA)
+    for table, column, kind in ADDED_COLUMNS:
+        if column not in {row["name"] for row in connection.execute(f"PRAGMA table_info({table})")}:
+            connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
     try:
         yield connection
         connection.commit()

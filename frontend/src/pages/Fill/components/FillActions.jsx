@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import Sheet from '../../../components/layout/Sheet.jsx';
 import { applicationStatus } from '../../../formatting/labels.format.js';
 
@@ -18,7 +19,8 @@ export default function FillActions({ session }) {
           </div>
           <p className="gj-note">
             On an application with several pages, move to the next page in the browser window, then press “Fill this page” again.
-            Sign-ins and “I am not a robot” checks are yours to do in that window.
+            Sign-ins and “I am not a robot” checks are yours to do in that window.{' '}
+            <Link to={`/cover-letters?application=${application.id}`}>Write a cover letter for this job</Link>.
           </p>
         </>
       ) : (

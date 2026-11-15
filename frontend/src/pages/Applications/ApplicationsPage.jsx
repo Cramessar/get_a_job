@@ -61,6 +61,7 @@ export default function ApplicationsPage() {
                         <td>
                           <div className="gj-row">
                             <button className="gj-btn ghost" onClick={() => navigate(`/fill?application=${row.id}`)}>Continue</button>
+                            <button className="gj-btn ghost" onClick={() => navigate(`/cover-letters?application=${row.id}`)}>Cover letter</button>
                             <button className="gj-btn ghost" disabled={busy} onClick={() => remove(row.id)}>Delete</button>
                           </div>
                         </td>

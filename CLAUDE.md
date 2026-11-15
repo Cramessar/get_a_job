@@ -11,6 +11,11 @@ The structure and look follow the `sprkt-code-structure` and `sprkt-design-syste
 - **Never overwrite.** A field that already has a value is kept.
 - **Private data stays local.** Nothing in `data/` is committed. The server answers only `127.0.0.1`.
   Never read password fields. No personal details in tests or test pages; use made-up people.
+- **The repository is going public.** Never commit a real résumé, a real writing skill, an API key, or anyone's
+  name, phone, email or employer. Tests use the made-up people in `backend/tests/skill_sample.py`.
+- **Letters invent nothing.** A reply is shown only after it passes the skill's response schema and cites only
+  evidence that was supplied. A skill's embedded career profile is never sent for a different person.
+- **Tests never call the real Claude API.** They replace `claude_api.ask_claude`.
 - **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.
 - **A new application system** is one new file in `backend/filling/site_adapters/`, a line in `detect_site.py`,
   and a saved test page that mirrors the real markup.

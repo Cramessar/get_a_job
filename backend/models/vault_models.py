@@ -22,3 +22,15 @@ class FieldAnswer(BaseModel):
     field_id: str
     answer: str
     save: bool = True
+
+
+class PostingIn(BaseModel):
+    posting_text: str
+    letter_notes: str = ""
+
+
+class LetterEdit(BaseModel):
+    salutation: str
+    paragraphs: list[str]
+    closing: str
+    signature: str

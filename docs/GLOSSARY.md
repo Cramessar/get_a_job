@@ -11,3 +11,7 @@
 - **Learned**: an answer the app saved from what you typed on the page into a field it had left for you.
 - **Site adapter**: the special rules for one application system (Greenhouse, Lever). Other sites use the general rules.
 - **Application**: one row in the tracker, created when you open an address in the Fill tab.
+- **Writing skill**: a JSON file that tells the letter writer how to write and what evidence it may use. One is loaded at a time.
+- **Career evidence**: the facts about a person inside a writing skill, each with an id. A letter may only cite these, the résumé, and the posting.
+- **Fit note**: a requirement in the posting that the supplied evidence does not show. Shown to you beside the letter, never inside it.
+- **Evidence note**: one claim in the letter and the source it rests on.
