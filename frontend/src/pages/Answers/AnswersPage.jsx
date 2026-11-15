@@ -12,12 +12,13 @@ export default function AnswersPage() {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const [editing, setEditing] = useState(null);
+  const [editorOpen, setEditorOpen] = useState(false);
 
   const add = async (event) => {
     event.preventDefault();
-    if (await run(() => editing ? updateAnswer(editing.id, question, answer) : saveAnswer(question, answer))) { setQuestion(''); setAnswer(''); setEditing(null); }
+    if (await run(() => editing ? updateAnswer(editing.id, question, answer) : saveAnswer(question, answer))) { setQuestion(''); setAnswer(''); setEditing(null); setEditorOpen(false); }
   };
-  const edit = (row) => { setEditing(row); setQuestion(row.question); setAnswer(row.answer); window.scrollTo({ top: 0 }); };
+  const edit = (row) => { setEditorOpen(true); setEditing(row); setQuestion(row.question); setAnswer(row.answer); window.scrollTo({ top: 0 }); };
 
   return (
     <>
@@ -27,16 +28,18 @@ export default function AnswersPage() {
       </PageHeader>
       <div className="gj-stack">
         <Banner kind="warn">{error}</Banner>
-        <Sheet title="Add or change an answer" sub="Saving a question you already have replaces its answer. For tick-box lists, separate choices with a semicolon.">
+        {!editorOpen && <div className="gj-row"><p className="gj-note">{answers?.length || 0} saved answers · captured as you apply</p>
+          <button className="gj-btn ghost" onClick={() => setEditorOpen(true)}>Add an answer manually</button></div>}
+        {editorOpen && <Sheet title="Add or change an answer" sub="Saving a question you already have replaces its answer. For tick-box lists, separate choices with a semicolon.">
           <form className="gj-stack" style={{ marginTop: 0 }} onSubmit={add}>
             <TextField label="Question, as the form words it" value={question} onChange={setQuestion} required />
             <TextField label="Your answer" type="area" value={answer} onChange={setAnswer} required />
             {editing && <p className="gj-note">Editing an answer for {editing.scope ? `application #${editing.scope.split(':')[1]}` : 'matching questions across applications'}.
               Its reuse context will stay the same.</p>}
             <div className="gj-row"><button className="gj-btn" disabled={busy}>{editing ? 'Save changes' : 'Save answer'}</button>
-              {editing && <button type="button" className="gj-btn ghost" onClick={() => { setEditing(null); setQuestion(''); setAnswer(''); }}>Cancel editing</button>}</div>
+              <button type="button" className="gj-btn ghost" onClick={() => { setEditing(null); setQuestion(''); setAnswer(''); setEditorOpen(false); }}>Cancel editing</button></div>
           </form>
-        </Sheet>
+        </Sheet>}
         <Sheet title="Saved answers" sub="See where each answer came from and where it can be reused. Repeated fields keep their own answers.">
           {answers && answers.length === 0 && (
             <p className="gj-empty">No answers saved yet. Type or choose answers in an open application; they will appear here automatically.</p>

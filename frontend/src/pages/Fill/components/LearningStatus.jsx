@@ -16,7 +16,7 @@ export default function LearningStatus({ applicationId }) {
       </button>
     </div>
     {status && <p className="gj-note" role="status" aria-live="polite">
-      {status.pending ? 'Saving your latest answer…' : status.last
+      {!status.enabled ? 'Edits made while paused stay in the application window.' : status.pending ? 'Saving your latest answer…' : status.last
         ? `${status.saved} ${status.saved === 1 ? 'answer saved' : 'answers saved'} this session. Latest: “${status.last.question}” → ${status.last.destination}.`
         : 'Ready for your first answer. No extra save step needed.'}
     </p>}
