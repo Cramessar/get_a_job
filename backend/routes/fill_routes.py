@@ -87,3 +87,22 @@ async def attach_computer(application_id: int, file: UploadFile, request_id: str
 @router.post("/{application_id}/upload/cancel")
 async def cancel_upload(application_id: int, body: CancelUpload):
     return await _run(upload_jobs.cancel_upload(application_id, body.request_id))
+
+
+class LearningUpdate(BaseModel):
+    enabled: bool
+
+
+@router.get("/{application_id}/learning")
+def learning_status(application_id: int):
+    try:
+        return fill_session_jobs.get_session(application_id).learning.status()
+    except fill_session_jobs.SessionGone as error:
+        raise HTTPException(409, str(error)) from error
+
+
+@router.put("/{application_id}/learning")
+async def update_learning(application_id: int, body: LearningUpdate):
+    async def change():
+        return await fill_session_jobs.get_session(application_id).learning.set_enabled(body.enabled)
+    return await _run(change())

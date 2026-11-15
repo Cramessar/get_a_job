@@ -86,3 +86,7 @@
 .gj-browser-upload > .sx-banner { margin-bottom: var(--s3); }
 .gj-browser-upload .gj-upload-choice { margin: var(--s5) 0; align-items: end; }
 .gj-browser-upload .gj-row > .gj-note { flex: 1 1 230px; }
+
+.gj-learning { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--sheet-warm); }
+.gj-learning-copy { flex: 1 1 18rem; min-width: 0; }
+.gj-learning .gj-note { margin-bottom: 0; }

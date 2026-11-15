@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Application learning fixture</title></head><body>
+<form>
+<label for="phone">Mobile number</label><input id="phone">
+<label for="tools">Favourite spreadsheet function</label><input id="tools">
+<label for="specific">Why do you want this role?</label><textarea id="specific"></textarea>
+<label for="choice">Preferred shift</label><select id="choice"><option value="day">Day</option><option value="night">Night</option></select>
+<fieldset><legend>Do you enjoy spreadsheets?</legend><label><input type="radio" name="sheet" value="yes">Yes</label><label><input type="radio" name="sheet" value="no">No</label></fieldset>
+<label><input id="contact" type="checkbox">May we contact you?</label>
+<label for="pw">Password</label><input id="pw" type="password">
+<label for="otp">Verification code</label><input id="otp" autocomplete="one-time-code">
+<label for="untouched">Untouched site default</label><input id="untouched" value="Not an answer">
+<label for="first">Company</label><input id="first"><label for="second">Company</label><input id="second">
+<div id="shadow"></div>
+<span id="schedule-label">Work schedule</span><button type="button" id="schedule" role="combobox" aria-labelledby="schedule-label" aria-controls="schedules" aria-expanded="false">Select One</button>
+<div id="schedules" role="listbox" hidden><div role="option">Flexible</div><div role="option">Fixed</div></div>
+<a id="next" href="/next">Continue</a>
+<button type="submit">Submit application</button>
+</form>
+<iframe srcdoc='<label for="portfolio">Portfolio</label><input id="portfolio">'></iframe>
+<script>
+window.submitted=false;document.querySelector('form').onsubmit=e=>{e.preventDefault();window.submitted=true;};
+document.querySelector('#shadow').attachShadow({mode:'open'}).innerHTML='<label for="nick">Preferred name</label><input id="nick">';
+const combo=document.querySelector('#schedule'),menu=document.querySelector('#schedules');
+combo.onclick=()=>{menu.hidden=false;combo.setAttribute('aria-expanded','true');};
+menu.querySelectorAll('[role=option]').forEach(option=>option.onclick=()=>{combo.textContent=option.textContent;menu.hidden=true;combo.setAttribute('aria-expanded','false');});
+</script></body></html>

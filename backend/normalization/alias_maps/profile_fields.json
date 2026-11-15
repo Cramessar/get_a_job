@@ -14,6 +14,7 @@
     {"key": "preferred_name", "label": "Preferred name", "group": "Contact", "type": "text", "autocomplete": ["nickname"], "labels": ["preferred name", "preferred first name", "nickname"], "phrases": ["name you d prefer", "preferred name"]},
     {"key": "pronouns", "label": "Pronouns", "group": "Contact", "type": "text", "labels": ["pronouns"]},
     {"key": "email", "label": "Email", "group": "Contact", "type": "text", "autocomplete": ["email"], "labels": ["email", "email address", "e mail", "e mail address"]},
+    {"key": "phone_country_code", "label": "Phone country code", "group": "Contact", "type": "text", "autocomplete": ["tel-country-code"], "labels": ["country phone code", "phone country code", "dialing code", "country calling code"]},
     {"key": "phone", "label": "Phone", "group": "Contact", "type": "text", "autocomplete": ["tel", "tel-national"], "labels": ["phone", "phone number", "mobile", "mobile number", "mobile phone", "telephone", "cell phone", "contact number"]},
 
     {"key": "address_line1", "label": "Street address", "group": "Address", "type": "text", "autocomplete": ["street-address", "address-line1"], "labels": ["address", "street address", "address line 1", "=address 1"]},

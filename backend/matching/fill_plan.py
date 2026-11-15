@@ -5,6 +5,7 @@ from dataclasses import dataclass, field as dataclass_field
 from matching.answer_match import exact_answer, similar_answer
 from matching.label_match import key_for_autocomplete, key_for_label
 from matching.profile_catalog import catalog_label
+from matching.learning_rules import RULES
 from models.field_models import FieldOption, PageField, Suggestion
 from normalization.label_normalize import clean_label, label_words
 from normalization.option_normalize import match_option, same_meaning
@@ -60,9 +61,12 @@ def _plan_file(field: PageField, documents: dict, site_key: str | None) -> Plan:
 def _find_value(field, values, answers, site_key, typed_answer) -> Plan:
     if typed_answer is not None:
         return Plan("fill", typed_answer, "Typed in the app")
+    answers = [a for a in answers if a.get("context_key", "") == field.context_key]
     saved = exact_answer(field.label, answers)
     if saved:
         return Plan("fill", saved["answer"], "Saved answer")
+    if field.context_key:
+        return Plan("blank", note="This repeated field needs its own answer; a general profile value may describe a different entry.")
     key = site_key or key_for_autocomplete(field.autocomplete) or key_for_label(field.label)
     if key:
         if values.get(key):
@@ -83,6 +87,8 @@ def _fit_to_choices(field: PageField, plan: Plan) -> Plan:
         plan.chosen = [field.options[position]]
         plan.value = field.options[position].label
     elif field.kind == "checkbox_group":
+        if plan.value == RULES["empty_group_answer"]:
+            return Plan("blank", plan.value, plan.source, "You saved no selections for this question.")
         for wanted in [part for part in plan.value.split(";") if part.strip()]:
             position = match_option(wanted, [option.label for option in field.options])
             if position is None:

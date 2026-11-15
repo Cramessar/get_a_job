@@ -8,7 +8,7 @@ export default function FillResults({ report, busy, canFill, onAnswer }) {
   const todo = counts.check + counts.blank;
   const rows = [...report].sort((a, b) => FILL_ORDER.indexOf(a.status) - FILL_ORDER.indexOf(b.status) || Number(b.required) - Number(a.required));
   return (
-    <Sheet title="What happened to each field?" sub="Fields that need you come first. Type an answer here to fill the field and save it, or type on the page and press “Save what I typed on the page”.">
+    <Sheet title="What happened to each field?" sub="Fields that need you come first. Type an answer here to fill the field and save it, or type directly in the application window. Your edits save automatically.">
       <div className="gj-kpis">
         <div className="sx-kpi">
           <div className="l">{todo > 0 && <span className="sx-sun" aria-hidden="true" />} Left for you</div>
@@ -31,3 +31,4 @@ export default function FillResults({ report, busy, canFill, onAnswer }) {
     </Sheet>
   );
 }
+

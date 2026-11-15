@@ -5,6 +5,7 @@ import { readStatus } from '../../api/status.api.js';
 import { useServerData } from '../../hooks/useServerData.js';
 import BrowserView from './components/BrowserView.jsx';
 import FillActions from './components/FillActions.jsx';
+import LearningStatus from './components/LearningStatus.jsx';
 import FillResults from './components/FillResults.jsx';
 import OpenForm from './components/OpenForm.jsx';
 import { Essentials, Welcome } from './components/Welcome.jsx';
@@ -27,6 +28,7 @@ export default function FillPage() {
         {application && (
           <>
             <FillActions session={session} />
+            {session.tabOpen && <LearningStatus key={application.id} applicationId={application.id} />}
             {viewPort && session.tabOpen && <BrowserView port={viewPort} applicationId={application.id} />}
             {application.report.length > 0
               ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer} />

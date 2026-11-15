@@ -8,8 +8,8 @@ from filling.site_adapters.detect_site import adapter_for
 from ingestion.page_fields_ingest import form_frames, scan_frame
 from jobs.fill_session_jobs import FillSession, get_session, report
 from matching.fill_plan import Plan, plan_field
-from matching.profile_catalog import catalog
 from matching.profile_values import profile_values
+from matching.learning_rules import remember_field
 from models.field_models import FillDecision, PageField
 
 STATUS_FOR = {"keep": "kept", "blank": "blank", "check": "check"}
@@ -18,7 +18,7 @@ STATUS_FOR = {"keep": "kept", "blank": "blank", "check": "check"}
 def _saved_data(application_id: int | None = None) -> tuple[dict, list, dict]:
     values = profile_values(profile_database.all_facts(), profile_database.list_entries("work_history"),
                             profile_database.list_entries("education"))
-    return values, answers_database.list_answers(), documents_database.default_documents(application_id)
+    return values, answers_database.for_application(application_id), documents_database.default_documents(application_id)
 
 
 async def _scan(session: FillSession) -> list[PageField]:
@@ -56,7 +56,8 @@ async def _decide(session: FillSession, field_id: str, saved, typed_answer: str 
 async def fill_page(application_id: int) -> dict:
     session = get_session(application_id)
     async with session.upload.lock:
-        return await _fill_locked(session, application_id)
+        async with session.learning.filling():
+            return await _fill_locked(session, application_id)
 
 
 async def _fill_locked(session, application_id):
@@ -76,37 +77,24 @@ async def answer_field(application_id: int, field_id: str, answer: str, save: bo
         raise KeyError("That field is no longer on the page. Press “Fill this page” again.")
     old = session.decisions.get(field_id)
     async with session.upload.lock:
-        decision = await _decide(session, field_id, _saved_data(application_id), typed_answer=answer)
+        async with session.learning.filling():
+            decision = await _decide(session, field_id, _saved_data(application_id), typed_answer=answer)
     if save and decision.status == "filled":
-        _remember(old.profile_key if old else "", decision.label, answer, "Typed in the app")
+        frame, page_field, adapter = session.located[field_id]
+        remember_field(page_field.model_copy(update={"current_value": answer}), application_id, frame.url,
+                       source="Typed in the app", site_key=old.profile_key if old else None)
     session.decisions[field_id] = decision
     return await _record(session, {})
 
 
 async def learn_from_page(application_id: int) -> dict:
-    """Saves what the owner typed on the page into fields the app had left blank or flagged."""
+    """Flushes recorded edits without relying on a previous fill pass or reading untouched defaults."""
     session = get_session(application_id)
-    host = urlparse(session.page.url).hostname or "the page"
-    learned = 0
-    for page_field in await _scan(session):
-        old = session.decisions.get(page_field.field_id)
-        value = "Yes" if page_field.kind == "checkbox" and page_field.current_value else page_field.current_value
-        if not old or old.status not in ("blank", "check") or not value or page_field.kind == "file" or not page_field.label:
-            continue
-        _remember(old.profile_key, page_field.label, value, f"Learned on {host}")
-        session.decisions[page_field.field_id] = old.model_copy(update={
-            "status": "kept", "value": value, "note": "Saved for next time.", "suggestion": None})
-        learned += 1
-    return {**await _record(session, {}), "learned": learned}
-
-
-def _remember(profile_key: str, question: str, answer: str, source: str) -> None:
-    """A stored profile fact goes to the profile; anything else goes to the answer bank."""
-    stored_facts = {entry.key for entry in catalog() if not entry.derived}
-    if profile_key in stored_facts:
-        profile_database.save_facts({profile_key: answer})
-    else:
-        answers_database.save_answer(question, answer, source)
+    before = session.learning.saved
+    await session.learning.flush()
+    if session.learning.error:
+        raise ValueError(session.learning.error)
+    return {**await _record(session, {}), "learned": session.learning.saved - before}
 
 
 async def _record(session: FillSession, documents: dict) -> dict:
