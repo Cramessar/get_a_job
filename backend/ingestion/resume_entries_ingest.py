@@ -19,8 +19,8 @@ def is_detail(line: str, vocabulary: dict) -> bool:
 
 
 def entries_from(lines: list[str], kind: str, vocabulary: dict) -> list[dict]:
-    anchors = [(i, dates_in(line, single=kind == "education")) for i, line in enumerate(lines)
-               if not is_detail(line, vocabulary)]
+    anchors = [(i, dates_in(line, single=kind == "education") or (kind == "work" and _undated_current(line, vocabulary)))
+               for i, line in enumerate(lines) if not is_detail(line, vocabulary)]
     anchors = [(i, date) for i, date in anchors if date]
     starts = []
     for index, (i, date) in enumerate(anchors):
@@ -54,6 +54,18 @@ def entries_from(lines: list[str], kind: str, vocabulary: dict) -> list[dict]:
             entry["is_current"] = date["is_current"]
         results.append(entry)
     return results[:50]
+
+
+def _undated_current(line: str, vocabulary: dict) -> dict | None:
+    """'Shift Supervisor | Current concurrent role': a job marked current with no dates at all.
+    It is still a job; its start date stays blank instead of being invented."""
+    parts = tokens(line)
+    marker = [part for part in parts if re.search(r"(?<!\w)(?:current|present|ongoing)(?!\w)", part, re.I)
+              and not contains_word(part, vocabulary["titles"])]
+    rest = [part for part in parts if part not in marker]
+    if not marker or not any(contains_word(part, vocabulary["titles"]) for part in rest):
+        return None
+    return {"start_date": "", "end_date": "", "is_current": True, "remaining": " | ".join(rest)}
 
 
 def _job(parts: list[str], after: list[str], vocabulary: dict) -> dict:
