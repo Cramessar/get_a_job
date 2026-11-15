@@ -6,7 +6,7 @@ import { JOB_BOXES, SCHOOL_BOXES } from '../../pages/Profile/components/entryFie
 const labels = { first_name: 'First name', last_name: 'Last name', email: 'Email', phone: 'Phone',
   city: 'City', state: 'State or province', postal_code: 'ZIP or postal code', linkedin: 'LinkedIn URL', github: 'GitHub URL' };
 
-export default function ResumeReview({ preview, busy, onSave, onCancel }) {
+export default function ResumeReview({ preview, busy, assistant, onReadAgain, onSave, onCancel }) {
   const [draft, setDraft] = useState({ facts: preview.facts, work_history: preview.work_history, education: preview.education });
   const change = (list, index, values) => setDraft((old) => ({ ...old, [list]: old[list].map((row, i) => i === index ? values : row) }));
   const remove = (list, index) => setDraft((old) => ({ ...old, [list]: old[list].filter((_, i) => i !== index) }));
@@ -15,6 +15,10 @@ export default function ResumeReview({ preview, busy, onSave, onCancel }) {
     <div className="gj-section-heading"><h2>Review your résumé details</h2><span>NOT SAVED TO PROFILE YET</span></div>
     <p className="gj-lede">{draft.work_history.length} jobs · {draft.education.length} education entries. Check the details, edit anything that needs attention, and remove entries you don’t want.</p>
     <ul className="gj-import-notes">{preview.warnings.map((note) => <li key={note}>{note}</li>)}</ul>
+    {assistant && <div className="gj-row">
+      <button type="button" className="gj-btn ghost" disabled={busy} onClick={onReadAgain}>{busy ? 'Reading…' : 'Something misread? Read it again with the AI assistant'}</button>
+      <p className="gj-note">Sends your résumé’s text to {assistant.label}{assistant.kind === 'ollama' ? ', which runs on your own computer' : ''}. It replaces what is on this screen; nothing is saved until you press “Save to profile”.</p>
+    </div>}
     {Object.keys(draft.facts).length > 0 && <fieldset className="gj-import-block"><legend>Contact details</legend>
       <div className="gj-grid">{Object.entries(draft.facts).map(([key, value]) => <TextField key={key}
         label={`${labels[key] || key}${preview.existing_facts[key] ? ' · already saved' : ''}`}
@@ -26,7 +30,7 @@ export default function ResumeReview({ preview, busy, onSave, onCancel }) {
       <div key={list}>{draft[list].map((entry, index) => <fieldset className="gj-import-block" key={`${list}-${index}`}>
         <legend>{title} {index + 1}{entry.company || entry.school ? ` · ${entry.company || entry.school}` : ''}</legend>
         <EntryFields boxes={boxes} values={entry} onChange={(values) => change(list, index, values)} />
-        <details className="gj-source"><summary>Compare with résumé text</summary><pre>{entry.source}</pre></details>
+        {entry.source && <details className="gj-source"><summary>Compare with résumé text</summary><pre>{entry.source}</pre></details>}
         <button type="button" className="gj-btn ghost" disabled={busy} onClick={() => remove(list, index)}>Remove this entry</button>
       </fieldset>)}</div>
     ))}

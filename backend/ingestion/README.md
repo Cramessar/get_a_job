@@ -13,3 +13,5 @@ headings and vocabulary live in `normalization/alias_maps/resume_sections.json`.
 `page_capture.js` observes trusted form edits, dropdown selection and navigation boundaries. It shares
 labels and grouping with the scanner; it does not log keys, inspect passwords or submit forms.
 The scanner also recognises button-style comboboxes and disambiguates repeated labels.
+
+`resume_ai_ingest.py` holds what the AI assistant is asked when reading a résumé, and the check that keeps only details found in the résumé's own text.
