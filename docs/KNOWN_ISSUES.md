@@ -30,3 +30,7 @@ Found while building the first version (November 2026).
 - **The "same person" check is by name.** The skill's embedded career profile is used when the Profile name matches it (same last name and first three letters of the first name), or when Profile has no name yet.
 - **Scanned PDF résumés have no readable text.** The writer then gets no résumé evidence; use a Word file or a text-based PDF.
 
+- **Private fields are not listed in the fill results.** Fields the app treats as private (passwords, codes, card and bank numbers, social security number, date of birth) are left out of the scan entirely, so they are not filled, learned or shown. Fill them on the page yourself.
+- **A heading inside a PDF résumé is recognised by its wording only.** Word files mark headings and list bullets by style, so they read reliably. A PDF heading the reader does not know (a short line with none of the section names in `resume_sections.json`) stays inside the job above it; fix it on the review screen or add the wording to that file.
+- **A current job with no dates on the résumé is imported with a blank start date.** The review screen warns about it; the date is never guessed.
+- **An answer that differs from Profile stays with that one application.** If you want it everywhere, change it in Profile.

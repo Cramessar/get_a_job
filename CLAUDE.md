@@ -1,7 +1,7 @@
 # Get a job: working rules for Claude
 
 A local app that fills job applications from the owner's saved profile. Start with [README.md](README.md).
-The structure and look follow the `sprkt-code-structure` and `sprkt-design-system` skills.
+The structure follows the `sprkt-code-structure` skill. The look follows [docs/BRAND.md](docs/BRAND.md) ("Paper & momentum"), not the SPRKT Sumi design system.
 
 ## Rules that always hold
 
@@ -16,6 +16,8 @@ The structure and look follow the `sprkt-code-structure` and `sprkt-design-syste
 - **Letters invent nothing.** A reply is shown only after it passes the skill's response schema and cites only
   evidence that was supplied. A skill's embedded career profile is never sent for a different person.
 - **Tests never call the real Claude API.** They replace `claude_api.ask_claude`.
+- **Watching a page never replaces a profile fact.** Automatic learning may fill an empty fact; a different value
+  stays with that one application. Voluntary disclosures reach Profile only when the owner types them in the app.
 - **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.
 - **A new application system** is one new file in `backend/filling/site_adapters/`, a line in `detect_site.py`,
   and a saved test page that mirrors the real markup.
