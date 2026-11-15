@@ -31,6 +31,10 @@ RUN pip install -r requirements.txt \
 COPY backend/ ./
 COPY --from=website /build/dist /app/frontend/dist
 COPY deploy/container_start.sh /app/deploy/container_start.sh
+# Local Windows builds may copy CRLF files despite Git attributes (for example, ZIP checkouts).
+# A CR in the shebang makes Linux look for a nonexistent /bin/sh\r interpreter.
+RUN sed -i 's/\r$//' /app/deploy/container_start.sh \
+    && /bin/sh -n /app/deploy/container_start.sh
 
 # Runs as an ordinary user, not root. /app/data is where the saved-data volume attaches.
 RUN useradd --create-home --uid 1000 app \

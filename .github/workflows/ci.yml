@@ -31,8 +31,8 @@ jobs:
             backend/requirements.txt
             backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      # test_fill_pages.py fills saved application forms with a real browser.
-      - run: python -m playwright install --with-deps --no-shell chromium
+      # The tests run headless, so install the headless shell as well as Chromium.
+      - run: python -m playwright install --with-deps chromium
       - run: python -m pytest -q
 
   frontend:
@@ -58,8 +58,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      # Reproduce a Windows/ZIP checkout. Without Dockerfile normalization the image builds,
+      # but startup fails with "exec ...container_start.sh: no such file or directory".
+      - name: Build with Windows line endings
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          script = Path("deploy/container_start.sh")
+          script.write_bytes(script.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+          PYTHON
       - run: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build --wait
       - run: curl --fail --silent http://localhost:8765/api/status
       - run: curl --fail --silent --output /dev/null http://localhost:6080/vnc.html
       - if: failure()
         run: docker compose logs
+
