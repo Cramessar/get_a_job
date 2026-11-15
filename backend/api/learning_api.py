@@ -110,7 +110,7 @@ class AnswerLearning:
                 continue
             for frame in form_frames(page):
                 try:
-                    await frame.evaluate('(value) => { if (window.__gajLearning) window.__gajLearning.muted = value; }', muted)
+                    await frame.evaluate('(value) => { if (window.__gajLearning) { window.__gajLearning.muted = value; if (value) window.__gajLearning.reset(); } }', muted)
                 except Exception:
                     pass
 

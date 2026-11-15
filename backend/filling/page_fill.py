@@ -50,7 +50,8 @@ async def _tick(target) -> tuple[bool, str]:
 async def fill_combobox(frame, target, wanted: str) -> tuple[bool, str]:
     """A type-to-search dropdown: open it, type, then click the one choice that matches."""
     await target.click(timeout=QUICK)
-    if not await target.is_editable():
+    editable = await target.evaluate("el => el.matches('input,textarea,[contenteditable=true]')")
+    if not editable:
         labels, choices = await _open_choices(frame, target)
         position = match_option(wanted, labels)
         if position is None:

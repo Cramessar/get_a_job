@@ -4,7 +4,7 @@
   if (window.__gajLearning) return;
   const scan = __SCAN__;
   const edited = new Map();
-  const state = window.__gajLearning = { muted: false };
+  const state = window.__gajLearning = { muted: false, reset: () => edited.clear() };
   const send = (field) => {
     if (!field) return;
     edited.set(field.field_id, field);

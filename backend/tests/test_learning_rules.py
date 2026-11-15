@@ -71,3 +71,13 @@ def test_phone_country_code_is_reusable_across_known_label_wordings():
     from matching.fill_plan import plan_field
     plan = plan_field(field('Dialing code', ''), profile_database.all_facts(), [], {})
     assert plan.action == 'fill' and plan.value == '1'
+
+
+def test_unchecking_every_choice_does_not_reuse_the_previous_selection():
+    from matching.fill_plan import plan_field
+    group = PageField(field_id='group', kind='checkbox_group', label='Favourite tools', current_value='SQL')
+    remember_field(group, 10, 'https://example.com/apply')
+    cleared = group.model_copy(update={'current_value': ''})
+    remember_field(cleared, 10, 'https://example.com/apply')
+    plan = plan_field(cleared, {}, answers_database.for_application(11), {})
+    assert plan.action == 'blank' and not plan.chosen

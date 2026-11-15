@@ -51,8 +51,10 @@ async def test_correction_is_saved_but_automation_defaults_and_secrets_are_not(l
 
 async def test_select_radio_checkbox_and_first_select_option_are_learned(learning_session):
     session = learning_session
-    await session.page.select_option('#choice', 'night')
-    await session.page.select_option('#choice', 'day')
+    await session.page.locator('#choice').focus()
+    await session.page.locator('#choice').press('ArrowDown')
+    await session.page.locator('#choice').press('ArrowUp')
+    assert await session.page.input_value('#choice') == 'day'
     await session.page.check('[name=sheet][value=no]')
     await session.page.check('#contact')
     await session.page.uncheck('#contact')
@@ -110,11 +112,16 @@ async def test_scoped_and_repeated_answers_do_not_leak_to_another_application(le
 
 async def test_pause_and_resume_learning(learning_session):
     session = learning_session
+    await session.page.fill('#tools', 'Original answer')
+    await settle(session)
     await session.learning.set_enabled(False)
     await session.page.fill('#tools', 'Do not save')
     await settle(session)
     assert not any(a['answer'] == 'Do not save' for a in answers_database.list_answers())
     await session.learning.set_enabled(True)
+    await session.page.click('#phone')
+    await settle(session)
+    assert not any(a['answer'] == 'Do not save' for a in answers_database.list_answers())
     await session.page.fill('#tools', 'SUMIFS')
     await settle(session)
     assert any(a['answer'] == 'SUMIFS' for a in answers_database.list_answers())
@@ -128,8 +135,8 @@ async def test_button_combobox_is_captured_and_reused(learning_session):
     await settle(session)
     assert any(a['question'] == 'Work schedule' and a['answer'] == 'Flexible' for a in answers_database.list_answers())
     next_app = await fill_session_jobs.open_application('https://example.com/next')
-    await fill_page_jobs.fill_page(next_app['id'])
-    assert await fill_session_jobs.get_session(next_app['id']).page.locator('#schedule').inner_text() == 'Flexible'
+    report = await fill_page_jobs.fill_page(next_app['id'])
+    assert await fill_session_jobs.get_session(next_app['id']).page.locator('#schedule').inner_text() == 'Flexible', report['report']
 
 
 async def test_search_dropdown_saves_selected_label_not_search_text(filled_vault):

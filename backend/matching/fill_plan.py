@@ -5,6 +5,7 @@ from dataclasses import dataclass, field as dataclass_field
 from matching.answer_match import exact_answer, similar_answer
 from matching.label_match import key_for_autocomplete, key_for_label
 from matching.profile_catalog import catalog_label
+from matching.learning_rules import RULES
 from models.field_models import FieldOption, PageField, Suggestion
 from normalization.label_normalize import clean_label, label_words
 from normalization.option_normalize import match_option, same_meaning
@@ -86,6 +87,8 @@ def _fit_to_choices(field: PageField, plan: Plan) -> Plan:
         plan.chosen = [field.options[position]]
         plan.value = field.options[position].label
     elif field.kind == "checkbox_group":
+        if plan.value == RULES["empty_group_answer"]:
+            return Plan("blank", plan.value, plan.source, "You saved no selections for this question.")
         for wanted in [part for part in plan.value.split(";") if part.strip()]:
             position = match_option(wanted, [option.label for option in field.options])
             if position is None:

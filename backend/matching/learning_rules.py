@@ -20,13 +20,15 @@ def remember_field(field, application_id, url, *, source=None, site_key=None):
     if field.kind == "combobox" and not field.choice_confirmed:
         return None
     value = field.current_value.strip()
+    if field.kind == 'checkbox_group' and not value:
+        value = RULES['empty_group_answer']
     if field.kind == 'checkbox':
         value = 'Yes' if value else 'No'
     if field.kind == 'file' or not field.label.strip() or not value or private_field(field):
         return None
     # Keep URLs useful for provenance without retaining tokens or query-string personal data.
     parts = urlsplit(url)
-    safe_url = urlunsplit((parts.scheme, parts.netloc, parts.path, '', ''))
+    safe_url = urlunsplit((parts.scheme, parts.netloc.rsplit('@', 1)[-1], parts.path, '', ''))
     host = parts.hostname or 'the page'
     key = site_key or key_for_autocomplete(field.autocomplete) or key_for_label(field.label)
     label = clean_label(field.label)

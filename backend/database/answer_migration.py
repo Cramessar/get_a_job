@@ -4,6 +4,9 @@ def migrate_answers(db):
     columns = {row['name'] for row in db.execute('PRAGMA table_info(answers)')}
     if 'scope' in columns:
         return
+    db.execute('BEGIN IMMEDIATE')
+    if 'scope' in {row['name'] for row in db.execute('PRAGMA table_info(answers)')}:
+        return  # another connection completed the migration while this one waited
     db.execute('''CREATE TABLE answers_scoped (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         question TEXT NOT NULL, question_norm TEXT NOT NULL, answer TEXT NOT NULL,
