@@ -1,0 +1,55 @@
+"""Endpoints for the Fill tab: open an application, fill the page, answer or learn fields."""
+from fastapi import APIRouter, HTTPException
+
+from api.browser_api import BrowserUnavailable
+from database import applications_database
+from jobs import fill_page_jobs, fill_session_jobs
+from models.vault_models import FieldAnswer, OpenRequest
+
+router = APIRouter(prefix="/api/fill")
+
+
+async def _run(action):
+    try:
+        return await action
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
+    except KeyError as error:
+        raise HTTPException(404, str(error.args[0])) from error
+    except fill_session_jobs.SessionGone as error:
+        raise HTTPException(409, str(error)) from error
+    except BrowserUnavailable as error:
+        raise HTTPException(503, str(error)) from error
+
+
+@router.get("/open")
+def open_sessions():
+    return fill_session_jobs.open_application_ids()
+
+
+@router.post("/open")
+async def open_application(body: OpenRequest):
+    return await _run(fill_session_jobs.open_application(body.url))
+
+
+@router.post("/{application_id}/reopen")
+async def reopen_application(application_id: int):
+    saved = applications_database.get_application(application_id)
+    if saved is None:
+        raise HTTPException(404, "That application is not in the tracker.")
+    return await _run(fill_session_jobs.open_application(saved["url"], application_id))
+
+
+@router.post("/{application_id}/fill")
+async def fill_page(application_id: int):
+    return await _run(fill_page_jobs.fill_page(application_id))
+
+
+@router.post("/{application_id}/answer")
+async def answer_field(application_id: int, body: FieldAnswer):
+    return await _run(fill_page_jobs.answer_field(application_id, body.field_id, body.answer, body.save))
+
+
+@router.post("/{application_id}/learn")
+async def learn_from_page(application_id: int):
+    return await _run(fill_page_jobs.learn_from_page(application_id))

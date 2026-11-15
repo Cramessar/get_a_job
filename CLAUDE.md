@@ -1,0 +1,26 @@
+# Get a job: working rules for Claude
+
+A local app that fills job applications from the owner's saved profile. Start with [README.md](README.md).
+The structure and look follow the `sprkt-code-structure` and `sprkt-design-system` skills.
+
+## Rules that always hold
+
+- **Never submit.** No code may click a submit button or send a form. The owner submits.
+- **Missing is not filled.** A field with no saved value stays blank and is reported. Never guess a value,
+  and never fill from a merely similar question: similar answers are suggestions only.
+- **Never overwrite.** A field that already has a value is kept.
+- **Private data stays local.** Nothing in `data/` is committed. The server answers only `127.0.0.1`.
+  Never read password fields. No personal details in tests or test pages; use made-up people.
+- **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.
+- **A new application system** is one new file in `backend/filling/site_adapters/`, a line in `detect_site.py`,
+  and a saved test page that mirrors the real markup.
+- Files stay under 200 lines (300 at most). Every folder has a README. No `utils`, `helpers`, `misc`, `common`, `shared`, `lib`.
+- Frontend: tokens only (no inline hex colors or font sizes); components never call `fetch`; a new tab is a new `pages/<Tab>/` folder.
+- Never mix a refactor, a restyle and a behavior change in one commit. A bug fix comes with a test that fails without it.
+
+## Checking a change
+
+- `python -m pytest` in `backend/`. `test_fill_pages.py` drives a real browser against `tests/pages/`.
+- `npm ci && npm run build` in `frontend/`; confirm "built in".
+- Anything visible: check at 1280px and 390px wide, light and dark. Nothing may scroll sideways.
+- Checking against a live application site: made-up data only, no résumé saved, never submit.

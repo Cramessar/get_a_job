@@ -1,0 +1,32 @@
+"""Starts the app and wires the folders together. Keep under 60 lines."""
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from api.browser_api import browser
+from routes import answers_routes, applications_routes, documents_routes, fill_routes, profile_routes
+from routes.local_only import local_only
+
+WEBSITE = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    yield
+    await browser.close()
+
+
+app = FastAPI(title="Get a job", lifespan=lifespan)
+app.middleware("http")(local_only)
+for routes in (profile_routes, answers_routes, documents_routes, applications_routes, fill_routes):
+    app.include_router(routes.router)
+
+if WEBSITE.exists():
+    app.mount("/assets", StaticFiles(directory=WEBSITE / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def website(path: str):
+        return FileResponse(WEBSITE / "index.html")

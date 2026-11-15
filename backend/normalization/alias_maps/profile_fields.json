@@ -1,0 +1,55 @@
+{
+  "_how_this_works": [
+    "One entry per fact the profile can hold. Safe to edit without touching code.",
+    "labels: wordings matched only when the field's label is short (6 words or fewer).",
+    "phrases: distinctive wordings matched inside a question of any length.",
+    "A leading = means the whole label must equal that wording.",
+    "autocomplete: the standard browser hints a form may carry for this fact.",
+    "derived: worked out from other entries, so the Profile tab shows no box for it."
+  ],
+  "fields": [
+    {"key": "first_name", "label": "First name", "group": "Contact", "type": "text", "autocomplete": ["given-name"], "labels": ["first name", "given name", "legal first name", "forename"]},
+    {"key": "last_name", "label": "Last name", "group": "Contact", "type": "text", "autocomplete": ["family-name"], "labels": ["last name", "family name", "surname", "legal last name"]},
+    {"key": "full_name", "label": "Full name", "group": "Contact", "type": "text", "derived": true, "autocomplete": ["name"], "labels": ["full name", "=name", "your name", "legal name", "full legal name"]},
+    {"key": "preferred_name", "label": "Preferred name", "group": "Contact", "type": "text", "autocomplete": ["nickname"], "labels": ["preferred name", "preferred first name", "nickname"], "phrases": ["name you d prefer", "preferred name"]},
+    {"key": "pronouns", "label": "Pronouns", "group": "Contact", "type": "text", "labels": ["pronouns"]},
+    {"key": "email", "label": "Email", "group": "Contact", "type": "text", "autocomplete": ["email"], "labels": ["email", "email address", "e mail", "e mail address"]},
+    {"key": "phone", "label": "Phone", "group": "Contact", "type": "text", "autocomplete": ["tel", "tel-national"], "labels": ["phone", "phone number", "mobile", "mobile number", "mobile phone", "telephone", "cell phone", "contact number"]},
+
+    {"key": "address_line1", "label": "Street address", "group": "Address", "type": "text", "autocomplete": ["street-address", "address-line1"], "labels": ["address", "street address", "address line 1", "=address 1"]},
+    {"key": "address_line2", "label": "Apartment or suite", "group": "Address", "type": "text", "autocomplete": ["address-line2"], "labels": ["address line 2", "apartment", "apt suite", "=address 2"]},
+    {"key": "city", "label": "City", "group": "Address", "type": "text", "autocomplete": ["address-level2"], "labels": ["city", "town"]},
+    {"key": "state", "label": "State or province", "group": "Address", "type": "text", "autocomplete": ["address-level1"], "labels": ["state", "province", "state province", "state or province"]},
+    {"key": "postal_code", "label": "ZIP or postal code", "group": "Address", "type": "text", "autocomplete": ["postal-code"], "labels": ["zip", "zip code", "postal code", "postcode", "zip postal code"]},
+    {"key": "country", "label": "Country", "group": "Address", "type": "text", "autocomplete": ["country-name", "country"], "labels": ["country", "country of residence"], "phrases": ["country of residence", "country in which you are located", "country do you currently reside", "country where you currently reside"]},
+    {"key": "location", "label": "Location", "group": "Address", "type": "text", "derived": true, "labels": ["location", "current location", "city state", "city and state"], "phrases": ["where are you currently located", "where are you located", "where are you based"]},
+
+    {"key": "linkedin", "label": "LinkedIn URL", "group": "Links", "type": "text", "labels": ["linkedin", "linkedin profile", "linkedin url", "linkedin profile url"], "phrases": ["linkedin profile", "linkedin url"]},
+    {"key": "github", "label": "GitHub URL", "group": "Links", "type": "text", "labels": ["github", "github profile", "github url"], "phrases": ["github profile", "github url"]},
+    {"key": "portfolio", "label": "Portfolio or website", "group": "Links", "type": "text", "autocomplete": ["url"], "labels": ["portfolio", "portfolio url", "website", "personal website", "website url", "portfolio website"]},
+
+    {"key": "current_company", "label": "Current company", "group": "Work", "type": "text", "derived": true, "autocomplete": ["organization"], "labels": ["current company", "current employer", "company", "company name", "employer", "=organization"]},
+    {"key": "current_title", "label": "Current title", "group": "Work", "type": "text", "derived": true, "autocomplete": ["organization-title"], "labels": ["current title", "current job title", "current position", "current role", "job title", "=title"]},
+    {"key": "years_experience", "label": "Years of experience", "group": "Work", "type": "text", "labels": ["=years of experience", "=total years of experience", "=years of professional experience", "=years of relevant experience"]},
+
+    {"key": "school", "label": "School", "group": "Education", "type": "text", "derived": true, "labels": ["school", "school name", "university", "college", "institution"], "phrases": ["which university", "which school", "which college"]},
+    {"key": "degree", "label": "Degree", "group": "Education", "type": "text", "derived": true, "labels": ["degree"]},
+    {"key": "field_of_study", "label": "Field of study", "group": "Education", "type": "text", "derived": true, "labels": ["field of study", "major", "discipline"]},
+    {"key": "graduation_year", "label": "Graduation year", "group": "Education", "type": "text", "derived": true, "labels": ["graduation year", "year of graduation"]},
+
+    {"key": "work_authorized", "label": "Legally authorized to work where you apply", "group": "Work eligibility", "type": "yesno", "phrases": ["authorized to work", "authorised to work", "legally authorized", "legally authorised", "eligible to work", "legally eligible", "right to work"]},
+    {"key": "needs_sponsorship", "label": "Needs visa sponsorship now or later", "group": "Work eligibility", "type": "yesno", "phrases": ["require sponsorship", "requires sponsorship", "need sponsorship", "visa sponsorship", "sponsorship", "require a visa", "require visa"]},
+    {"key": "over_18", "label": "Aged 18 or over", "group": "Work eligibility", "type": "yesno", "phrases": ["at least 18", "18 years of age", "over 18", "18 or older", "18 years or older"]},
+
+    {"key": "salary_expectation", "label": "Salary expectation", "group": "Preferences", "type": "text", "labels": ["salary", "desired salary", "expected salary"], "phrases": ["salary expectation", "salary expectations", "desired salary", "expected salary", "compensation expectations", "desired compensation", "salary requirements"]},
+    {"key": "start_date", "label": "When you can start", "group": "Preferences", "type": "text", "labels": ["availability", "notice period"], "phrases": ["when can you start", "available to start", "earliest start date", "notice period"]},
+    {"key": "willing_to_relocate", "label": "Willing to relocate", "group": "Preferences", "type": "yesno", "phrases": ["willing to relocate", "open to relocation", "able to relocate", "open to relocating"]},
+    {"key": "referral_source", "label": "How you usually hear about jobs", "group": "Preferences", "type": "text", "phrases": ["how did you hear", "where did you hear", "how did you find out about", "how did you learn about", "how you heard about", "how you learned about"]},
+
+    {"key": "gender", "label": "Gender", "group": "Voluntary disclosures", "type": "text", "labels": ["gender", "gender identity"]},
+    {"key": "race_ethnicity", "label": "Race or ethnicity", "group": "Voluntary disclosures", "type": "text", "labels": ["race", "ethnicity", "race ethnicity", "race or ethnicity"]},
+    {"key": "hispanic_latino", "label": "Hispanic or Latino", "group": "Voluntary disclosures", "type": "text", "phrases": ["hispanic latino", "hispanic or latino"]},
+    {"key": "veteran_status", "label": "Veteran status", "group": "Voluntary disclosures", "type": "text", "labels": ["veteran", "veteran status"], "phrases": ["veteran status", "protected veteran"]},
+    {"key": "disability_status", "label": "Disability status", "group": "Voluntary disclosures", "type": "text", "labels": ["disability", "disability status"], "phrases": ["disability status", "have a disability"]}
+  ]
+}

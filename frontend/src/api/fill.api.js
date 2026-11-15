@@ -1,0 +1,8 @@
+import { request } from './http.js';
+
+export const readOpenSessions = () => request('/fill/open');
+export const openApplication = (url) => request('/fill/open', { method: 'POST', body: { url } });
+export const reopenApplication = (id) => request(`/fill/${id}/reopen`, { method: 'POST' });
+export const fillPage = (id) => request(`/fill/${id}/fill`, { method: 'POST' });
+export const learnFromPage = (id) => request(`/fill/${id}/learn`, { method: 'POST' });
+export const answerField = (id, fieldId, answer) => request(`/fill/${id}/answer`, { method: 'POST', body: { field_id: fieldId, answer, save: true } });

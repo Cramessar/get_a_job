@@ -1,0 +1,37 @@
+<!doctype html><html><head><title>Analyst at Example Co</title></head><body>
+<form>
+  <label for="fn">First name *</label><input id="fn" type="text">
+  <label>Last name <input type="text" name="ln"></label>
+  <input type="email" aria-label="Email address" name="em">
+  <input type="text" placeholder="Phone number" name="ph">
+  <label for="pre">City</label><input id="pre" type="text" value="Already Here">
+  <input type="password" aria-label="Password" name="pw">
+  <input type="hidden" name="token" value="x">
+  <fieldset><legend>Are you legally authorized to work in this country?</legend>
+    <label><input type="radio" name="auth" value="1" style="opacity:0;position:absolute;width:0;height:0"> Yes</label>
+    <label><input type="radio" name="auth" value="0" style="opacity:0;position:absolute;width:0;height:0"> No</label>
+  </fieldset>
+  <label for="ctry">Country</label>
+  <select id="ctry"><option value="">Select...</option><option value="CA">Canada</option><option value="US">United States of America</option></select>
+  <label for="why">Why do you want this job?</label><textarea id="why"></textarea>
+  <label for="fav">What is your favourite spreadsheet function?</label><input id="fav" type="text">
+  <label><input type="checkbox" name="agree"> I agree to the privacy policy</label>
+  <div><div>Which tools have you used?</div>
+    <ul><li><label><input type="checkbox" name="tools" value="a"> Excel</label></li>
+        <li><label><input type="checkbox" name="tools" value="b"> SQL</label></li>
+        <li><label><input type="checkbox" name="tools" value="c"> Tableau</label></li></ul></div>
+  <label for="cv">Upload your resume</label><input id="cv" type="file" style="display:none">
+  <label for="reloc">Are you willing to relocate?</label>
+  <select id="reloc" onchange="document.getElementById('late').hidden = this.value !== 'y'"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select>
+  <div id="late" hidden><label for="where">Preferred name</label><input id="where" type="text"></div>
+  <div id="shadow-host"></div>
+  <button type="submit">Submit application</button>
+</form>
+<iframe srcdoc='<form><label for="li">LinkedIn profile</label><input id="li" type="text"></form>'></iframe>
+<script>
+  const root = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+  root.innerHTML = '<label for="gh">GitHub URL</label><input id="gh" type="text">';
+  window.submitted = false;
+  document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); window.submitted = true; });
+</script>
+</body></html>
