@@ -17,7 +17,7 @@ export default function LearningStatus({ applicationId }) {
     </div>
     {status && <p className="gj-note" role="status" aria-live="polite">
       {!status.enabled ? 'Edits made while paused stay in the application window.' : status.pending ? 'Saving your latest answer…' : status.last
-        ? `${status.saved} ${status.saved === 1 ? 'answer saved' : 'answers saved'} this session. Latest: “${status.last.question}” → ${status.last.destination}.`
+        ? `${status.saved} ${status.saved === 1 ? 'answer saved' : 'answers saved'} this session. Latest: “${status.last.question}” → ${status.last.destination}.${status.last.kept_profile ? ` Your Profile still says “${status.last.kept_profile}”; change it in Profile if this should apply everywhere.` : ''}`
         : 'Ready for your first answer. No extra save step needed.'}
     </p>}
     <p className="gj-note">Matching answers are reused with <strong>Fill this page</strong>. Employer- and role-specific responses stay with this application.
