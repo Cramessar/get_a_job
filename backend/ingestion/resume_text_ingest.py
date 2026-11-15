@@ -25,7 +25,7 @@ def _docx_text(path: str) -> str:
     lines = []
     for block in document.iter_inner_content():  # keep paragraphs and tables in document order
         if not isinstance(block, Table):
-            lines.append(block.text)
+            lines.append(_marked(block))
             continue
         for row in block.rows:
             cells = []
@@ -34,6 +34,21 @@ def _docx_text(path: str) -> str:
                     cells.append(cell.text.strip())
             lines.append(" | ".join(cells))
     return "\n".join(line for line in lines if line.strip())
+
+
+def _marked(paragraph) -> str:
+    """Word keeps "this is a heading" and "this is a list item" in the style, not in the text.
+    Mark them the way a plain-text résumé would, so the reader can tell them from ordinary lines."""
+    text = paragraph.text
+    if not text.strip():
+        return text
+    style = (paragraph.style.name or "").lower() if paragraph.style is not None else ""
+    properties = paragraph._p.pPr
+    if style.startswith("heading"):
+        return "# " + text
+    if "list" in style or (properties is not None and properties.numPr is not None):
+        return "• " + text
+    return text
 
 
 def _pdf_text(path: str) -> str:

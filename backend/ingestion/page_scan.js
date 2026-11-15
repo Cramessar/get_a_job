@@ -65,8 +65,10 @@
   const usable = (el) => {
     const type = (el.getAttribute('type') || '').toLowerCase();
     if ((SKIP_TYPES.has(type) && el.getAttribute('role') !== 'combobox') || el.disabled || el.readOnly) return false;
-    const metadata = [ownLabel(el), el.id, el.name, el.autocomplete, type].join(' ').toLowerCase().replace(/[_-]/g, ' ');
-    if (privateFields.some((word) => metadata.includes(word))) return false;
+    // Whole words only: "businessName" is not an "ssn" field. camelCase names are split into words first.
+    const metadata = ` ${[ownLabel(el), el.id, el.name, el.autocomplete, type].join(' ')
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    if (privateFields.some((word) => metadata.includes(` ${word} `))) return false;
     if (el.closest('[aria-hidden="true"]')) return false;
     if (type === 'file') return true; // upload inputs are often hidden behind a button
     const seen = ['radio', 'checkbox'].includes(type) ? el.parentElement : el;

@@ -1,7 +1,8 @@
 {
   "empty_group_answer": "No choices selected",
-  "private_fields": ["password", "passcode", "one time code", "verification code", "security code", "captcha", "social security", "ssn", "credit card", "card number", "cvv", "bank account", "routing number"],
+  "private_fields": ["password", "passcode", "one time code", "verification code", "security code", "captcha", "recaptcha", "hcaptcha", "passwords", "date of birth", "birth date", "birthdate", "birthday", "dob", "social security", "ssn", "credit card", "card number", "cvv", "bank account", "routing number"],
   "application_phrases": ["this role", "this job", "this position", "this company", "our company", "our organization", "our organisation", "why us", "why are you interested", "why do you want", "worked for", "worked at", "worked as an employee", "previously employed", "employee or contractor", "related to", "relatives", "referred by", "referrer", "referral name"],
   "application_labels": ["additional information", "cover letter", "message to the hiring manager", "job title", "title", "company", "company name", "employer", "school", "school or university", "degree", "field of study", "start date", "end date", "responsibilities", "description"],
+  "profile_groups_never_learned_by_watching": ["Voluntary disclosures"],
   "application_profile_keys": ["current_company", "current_title", "school", "degree", "field_of_study", "graduation_year"]
 }

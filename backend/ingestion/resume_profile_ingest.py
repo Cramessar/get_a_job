@@ -15,8 +15,7 @@ def parse_resume(text: str) -> dict:
         line = line.strip()
         if not line:
             continue
-        heading = re.sub(r"\s+", " ", line.strip("# :")).lower()
-        section = next((key for key in ("work", "education", "other") if heading in VOCABULARY[key]), None)
+        section = _section(line)
         if section:
             current = section
         else:
@@ -32,11 +31,30 @@ def parse_resume(text: str) -> dict:
             warnings.append("Work history could not be separated confidently. Add or check your jobs in the experience step.")
         if not schools:
             warnings.append("No education entries were identified. You can add them manually or leave them empty.")
+        if any(job["is_current"] and not job["start_date"] for job in work):
+            warnings.append("A current job shows no start date on the résumé. Add it if you know it; it was not guessed.")
         if any(not job["title"] or not job["company"] for job in work):
             warnings.append("Some job headers are unclear. Check the company and title against the extracted text.")
         warnings.append("Check every imported detail. Layouts vary; missing information stays blank and year-only dates keep their precision.")
     return {"facts": facts, "work_history": work, "education": schools, "warnings": warnings,
             "source_text": text[:100000]}
+
+
+def _section(line: str) -> str | None:
+    """Which section a heading line starts, or None for an ordinary line. Headings are worded freely
+    ("Professional Experience Continued", "Education and Certifications"), so a short line that
+    contains a known section name counts, unless it reads as a job title ("Education Coordinator")."""
+    marked = line.startswith("#")
+    heading = re.sub(r"\s+", " ", line.strip("# :")).lower()
+    for key in ("work", "education", "other"):
+        if heading in VOCABULARY[key]:
+            return key
+    short = len(heading.split()) <= 5 and not re.search(r"[\d|@•]", heading)
+    if short and (marked or not contains_word(heading, VOCABULARY["titles"])):
+        for key in ("work", "education", "other"):
+            if contains_word(heading, VOCABULARY[key]):
+                return key
+    return "other" if marked else None  # a marked heading we do not know still ends the section above it
 
 
 def _contact(lines: list[str]) -> dict:
@@ -59,6 +77,8 @@ def _contact(lines: list[str]) -> dict:
         words = name.split()
         if (2 <= len(words) <= 4 and all(re.fullmatch(r"[^\W\d_][^\d@|,]*", w) for w in words)
                 and not contains_word(name, VOCABULARY["titles"])):
+            if name.isupper():  # a name set in capitals for design would be typed into forms that way
+                words = [word.capitalize() for word in words]
             facts.update(first_name=words[0], last_name=" ".join(words[1:]))
     for part in [p for line in lines for p in tokens(line)]:
         place = re.fullmatch(r"([A-Za-z .'-]+),\s*([A-Z]{2})(?:\s+(\d{5}(?:-\d{4})?))?", part)

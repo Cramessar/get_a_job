@@ -1,5 +1,6 @@
 """Decides where a manually entered answer belongs; never infers an unprovided value."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -12,8 +13,10 @@ RULES = json.loads((Path(__file__).parents[1] / 'normalization/alias_maps/learni
 
 
 def private_field(field):
-    metadata = clean_label(' '.join([field.label, field.html_name, field.html_id, field.autocomplete, field.input_type]))
-    return any(word in metadata for word in RULES['private_fields'])
+    # Whole words only: "businessName" is not an "ssn" field. camelCase names are split into words first.
+    raw = ' '.join([field.label, field.html_name, field.html_id, field.autocomplete, field.input_type])
+    metadata = f" {clean_label(re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', raw))} "
+    return any(f' {word} ' in metadata for word in RULES['private_fields'])
 
 
 def remember_field(field, application_id, url, *, source=None, site_key=None):
@@ -34,11 +37,20 @@ def remember_field(field, application_id, url, *, source=None, site_key=None):
     label = clean_label(field.label)
     scoped = bool(field.context_key) or key in RULES['application_profile_keys'] or label in RULES['application_labels'] \
         or any(phrase in label for phrase in RULES['application_phrases'])
-    stored = {entry.key for entry in catalog() if not entry.derived}
+    stored = {entry.key: entry.group for entry in catalog() if not entry.derived}
+    kept_profile = None
     if key in stored and not scoped:
-        changed = profile_database.all_facts().get(key) != value
-        profile_database.save_facts({key: value})
-        return {'question': field.label, 'destination': 'Profile', 'changed': changed}
+        # Profile fills every later application, so an edit seen on one page may add to it but never
+        # replace it: the edit could be a referee's name or a sign-in email. Sensitive groups are
+        # saved to Profile only when the owner types them in the app.
+        current = profile_database.all_facts().get(key)
+        watched = source is None
+        if current == value:
+            return {'question': field.label, 'destination': 'Profile', 'changed': False}
+        if not current and not (watched and stored[key] in RULES['profile_groups_never_learned_by_watching']):
+            profile_database.save_facts({key: value})
+            return {'question': field.label, 'destination': 'Profile', 'changed': True}
+        kept_profile, scoped = current, True
     scope = f'application:{application_id}' if scoped else ''
     previous = next((a for a in answers_database.list_answers() if a['question_norm'] == label
                      and a['scope'] == scope and a['context_key'] == field.context_key), None)
@@ -46,4 +58,7 @@ def remember_field(field, application_id, url, *, source=None, site_key=None):
     if changed:
         answers_database.save_answer(field.label, value, source or f'Automatically learned on {host}',
                                      scope=scope, context_key=field.context_key, source_url=safe_url)
-    return {'question': field.label, 'destination': 'This application' if scope else 'Saved answers', 'changed': changed}
+    result = {'question': field.label, 'destination': 'This application' if scope else 'Saved answers', 'changed': changed}
+    if kept_profile:
+        result['kept_profile'] = kept_profile
+    return result

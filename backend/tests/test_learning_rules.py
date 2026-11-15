@@ -81,3 +81,41 @@ def test_unchecking_every_choice_does_not_reuse_the_previous_selection():
     remember_field(cleared, 10, 'https://example.com/apply')
     plan = plan_field(cleared, {}, answers_database.for_application(11), {})
     assert plan.action == 'blank' and not plan.chosen
+
+
+def test_an_edit_on_the_page_never_replaces_a_profile_fact():
+    profile_database.save_facts({'first_name': 'Ada', 'email': 'ada@example.com'})
+    referee = remember_field(field('First name', 'Bob'), 10, 'https://example.com/apply/references')
+    login = remember_field(field('Email', 'login-only@example.com'), 10, 'https://accounts.example.com/signin')
+    assert profile_database.all_facts() == {'first_name': 'Ada', 'email': 'ada@example.com'}
+    assert referee['destination'] == 'This application' and referee['kept_profile'] == 'Ada'
+    assert login['kept_profile'] == 'ada@example.com'
+    mine = {a['question']: a['answer'] for a in answers_database.for_application(10)}
+    assert mine == {'First name': 'Bob', 'Email': 'login-only@example.com'}  # still remembered for this application
+    assert answers_database.for_application(11) == []
+    same = remember_field(field('First name', 'Ada'), 10, 'https://example.com/apply')
+    assert same['destination'] == 'Profile' and not same['changed'] and 'kept_profile' not in same
+
+
+def test_voluntary_disclosures_are_not_saved_to_profile_by_watching_the_page():
+    watched = remember_field(field('Gender', 'Female'), 10, 'https://example.com/apply')
+    assert watched['destination'] == 'This application' and profile_database.all_facts() == {}
+    assert answers_database.for_application(11) == []
+    typed = remember_field(field('Veteran status', 'Not a veteran'), 10, 'https://example.com/apply', source='Typed in the app')
+    assert typed['destination'] == 'Profile' and profile_database.all_facts() == {'veteran_status': 'Not a veteran'}
+
+
+def test_private_words_match_whole_words_only():
+    from matching.learning_rules import private_field
+    for harmless in ('businessName', 'addressName', 'classNumber', 'business_name'):
+        assert not private_field(field('Business name', 'Engines Ltd', html_id=harmless)), harmless
+    for secret in ('applicantSsn', 'applicant_ssn', 'socialSecurityNumber', 'card-number', 'cvv'):
+        assert private_field(field('Number', '1', html_id=secret)), secret
+    assert remember_field(field('Business name', 'Engines Ltd', html_id='businessName'), 10, 'https://example.com/a')
+
+
+def test_date_of_birth_is_never_learned():
+    for label, html_id in [('Date of birth', ''), ('Birth date', ''), ('DOB', ''), ('Birthday', ''), ('Date', 'dateOfBirth')]:
+        assert remember_field(field(label, '1990-01-01', html_id=html_id), 10, 'https://example.com/apply') is None, label
+    assert answers_database.list_answers() == []
+    assert remember_field(field('Date available to start', '2027-01-04'), 10, 'https://example.com/apply')  # other dates still are
