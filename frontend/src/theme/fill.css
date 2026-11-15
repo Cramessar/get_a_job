@@ -80,3 +80,9 @@
   .gj-essential p { margin-bottom: var(--s4); } .gj-essential h3 { font-size: var(--fs-md); }
   .gj-essentials h2 { font-size: var(--fs-lg); }
 }
+.gj-browser-upload { margin-bottom: var(--s5); }
+.gj-browser-upload.waiting { border: 1px solid var(--sun); background: var(--sheet-warm); border-radius: var(--r-control); padding: var(--s5); }
+.gj-browser-upload > p { margin: var(--s2) 0; }
+.gj-browser-upload > .sx-banner { margin-bottom: var(--s3); }
+.gj-browser-upload .gj-upload-choice { margin: var(--s5) 0; align-items: end; }
+.gj-browser-upload .gj-row > .gj-note { flex: 1 1 230px; }

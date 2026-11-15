@@ -1,12 +1,23 @@
 """Endpoints for the Fill tab: open an application, fill the page, answer or learn fields."""
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Form, HTTPException, UploadFile
+from pydantic import BaseModel, Field
 
 from api.browser_api import BrowserUnavailable
 from database import applications_database
-from jobs import fill_page_jobs, fill_session_jobs
+from jobs import fill_page_jobs, fill_session_jobs, upload_jobs
 from models.vault_models import FieldAnswer, OpenRequest
+from routes.documents_routes import LARGEST_FILE
 
 router = APIRouter(prefix="/api/fill")
+
+
+class SavedUpload(BaseModel):
+    request_id: str = Field(min_length=1, max_length=64)
+    document_id: int
+
+
+class CancelUpload(BaseModel):
+    request_id: str = Field(min_length=1, max_length=64)
 
 
 async def _run(action):
@@ -53,3 +64,26 @@ async def answer_field(application_id: int, body: FieldAnswer):
 @router.post("/{application_id}/learn")
 async def learn_from_page(application_id: int):
     return await _run(fill_page_jobs.learn_from_page(application_id))
+
+
+@router.get("/{application_id}/upload")
+async def pending_upload(application_id: int):
+    return await _run(upload_jobs.pending_upload(application_id))
+
+
+@router.post("/{application_id}/upload/saved")
+async def attach_saved(application_id: int, body: SavedUpload):
+    return await _run(upload_jobs.attach_saved(application_id, body.request_id, body.document_id))
+
+
+@router.post("/{application_id}/upload/file")
+async def attach_computer(application_id: int, file: UploadFile, request_id: str = Form(...)):
+    content = await file.read(LARGEST_FILE + 1)
+    if not content or len(content) > LARGEST_FILE:
+        raise HTTPException(400, "The file is empty or larger than 15 MB.")
+    return await _run(upload_jobs.attach_computer(application_id, request_id, file.filename or "document", content))
+
+
+@router.post("/{application_id}/upload/cancel")
+async def cancel_upload(application_id: int, body: CancelUpload):
+    return await _run(upload_jobs.cancel_upload(application_id, body.request_id))

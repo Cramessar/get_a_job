@@ -121,7 +121,9 @@
     const { el, type } = entry;
     const tagName = el.tagName.toLowerCase();
     if (type === 'file') {
-      return base(el, 'file', groupLabel(el) || ownLabel(el) || nearbyText([el]));
+      const field = base(el, 'file', groupLabel(el) || ownLabel(el) || nearbyText([el]));
+      field.current_value = Array.from(el.files || [], file => file.name).join('; ');
+      return field;
     }
     const label = ownLabel(el) || groupLabel(el) || nearbyText([el]) || clean(el.getAttribute('placeholder'));
     if (tagName === 'select') {
