@@ -42,3 +42,23 @@ Verification on 2026-11-15:
 - The interactive visual check exercised the production UI and upload endpoints against an isolated chooser stand-in and a fictional application. Saved-document selection, computer-file selection and cancellation worked. No real application or personal data was used.
 - Checked the pending upload panel at 1280px and 390px in light and dark mode. Content widths matched viewport widths (1265px and 375px after scrollbars), with no horizontal overflow.
 - Site-specific validation and remote upload completion remain visible on the application site; selecting a file is not reported as a submitted application.
+
+
+## Automatic answer learning
+
+Typing and selecting answers in the application browser now saves them without a prior fill pass or a manual save. The status panel shows the latest saved answer, its destination and a pause/resume control.
+
+![Automatic saving status with fictional application](learning-status.jpg)
+
+![Answers captured automatically, with their reuse context](learning-answers.jpg)
+
+The [mobile capture](learning-mobile.jpg) shows saved answers at 390px in dark mode.
+
+Verification on 2026-11-15:
+
+- All **106 backend tests passed in CI**, including real Chromium coverage of typing before the first fill, reuse on a subsequent application, corrections, native and custom dropdowns, radio buttons, checkboxes, navigation, iframe/shadow/popup edits, immediate tab closure, application scopes and pause/resume. Existing file-upload tests also passed.
+- The frontend production build passed. The Docker image built and started with the application and noVNC endpoints responding, including the Windows-line-ending startup check.
+- The interactive check used the production frontend, persistence rules, status endpoints and capture script with fictional data. A local HTTP callback stood in for the Playwright binding in this visual harness; actual browser binding/injection behavior was covered by the Chromium tests in CI.
+- Direct keyboard input and a native dropdown selection saved automatically. Profile facts and reusable answers went to their respective destinations. The UI showed five saves, pause/resume controls worked, and editing a role-specific answer preserved its application scope. Manual editor opening and cancellation also worked.
+- Checked the application status panel and Saved answers page at 1280px and 390px in light and dark mode. Content width matched the viewport, allowing for scrollbars; no horizontal overflow was observed.
+- No real application was submitted, no real personal data was used and no real Claude API request was made. Unlabelled or inaccessible custom controls may still need site-specific support. Matching saved answers are reused when the user presses **Fill this page**.
