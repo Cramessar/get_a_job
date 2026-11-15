@@ -21,3 +21,5 @@ The first brand pass keeps the Get a job name and the existing application workf
 - Existing backend suite: **59 passed, 6 setup errors**. All six errors were in `test_fill_pages.py`, where the required Chromium executable was missing. The browser download returned invalid archives in this environment. This does not verify live form filling.
 - Docker was unavailable; container startup and the embedded browser view were not reverified. No backend, browser-control, matching or submission code was changed.
 - No real application was opened or submitted, no real personal data was used, and no real Claude API request was made.
+
+The onboarding desktop and mobile captures show the six-step setup with fictional test data.

@@ -1,0 +1,8 @@
+{
+  "work": ["experience", "work experience", "professional experience", "employment history", "work history", "career history", "relevant experience", "employment"],
+  "education": ["education", "academic background", "education and qualifications", "education & certifications"],
+  "other": ["summary", "professional summary", "profile", "objective", "skills", "technical skills", "core competencies", "certifications", "certificates", "projects", "awards", "volunteering", "volunteer experience", "interests", "references", "languages", "publications"],
+  "titles": ["manager", "director", "engineer", "analyst", "specialist", "coordinator", "supervisor", "lead", "president", "officer", "developer", "designer", "consultant", "administrator", "technician", "associate", "assistant", "intern", "representative", "executive", "founder", "owner", "architect", "scientist", "teacher", "nurse", "accountant", "clerk", "cashier", "operator", "mechanic", "driver", "recruiter", "chef", "counsel", "attorney", "librarian", "researcher"],
+  "responsibilities": ["led", "managed", "built", "created", "developed", "supported", "improved", "maintained", "delivered", "responsible", "provided", "implemented", "designed", "worked", "oversaw", "coordinated", "trained", "achieved", "reduced", "increased", "supervised"],
+  "degrees": ["bachelor", "master", "doctor", "associate", "diploma", "certificate", "b.sc", "b.s.", "b.a.", "m.sc", "m.s.", "m.a.", "mba", "phd", "ph.d", "bs", "ba", "ms"]
+}

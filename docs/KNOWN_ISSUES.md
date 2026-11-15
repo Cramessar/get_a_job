@@ -2,6 +2,11 @@
 
 Found while building the first version (November 2026).
 
+- **Résumé import requires review.** Local extraction recognizes common English section headings and dated
+  work/education blocks. Unusual columns, undated jobs, unfamiliar titles, and scanned PDFs can leave fields
+  missing or grouped incorrectly. Compare the extracted source text and edit before saving. Legacy DOC/RTF
+  files can be saved as attachments, but importing their details requires PDF/DOCX/TXT/Markdown.
+
 - **Opera is untested.** Attaching to a running browser works with Chromium. Opera should behave the same but nobody has run it.
 - **`scripts/start.ps1` and `update.ps1` are untested.** They were written on Linux, where PowerShell was not available.
 - **Custom dropdowns that are not text boxes are not seen.** Type-to-search dropdowns (Greenhouse) work. Button-style dropdowns and date pickers built from plain `div`s (Workday, some Ashby forms) are not listed in the results at all.
@@ -24,3 +29,4 @@ Found while building the first version (November 2026).
 - **Reading the posting from the browser tab copies all visible text on the page**, including menus and the application form. Lever's application page does not show the posting at all; paste it instead.
 - **The "same person" check is by name.** The skill's embedded career profile is used when the Profile name matches it (same last name and first three letters of the first name), or when Profile has no name yet.
 - **Scanned PDF résumés have no readable text.** The writer then gets no résumé evidence; use a Word file or a text-based PDF.
+

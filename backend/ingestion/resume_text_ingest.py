@@ -19,11 +19,15 @@ def resume_text(path: str) -> str:
 
 def _docx_text(path: str) -> str:
     from docx import Document
+    from docx.table import Table
 
     document = Document(path)
-    lines = [paragraph.text for paragraph in document.paragraphs]
-    for table in document.tables:  # résumés are often laid out in tables
-        for row in table.rows:
+    lines = []
+    for block in document.iter_inner_content():  # keep paragraphs and tables in document order
+        if not isinstance(block, Table):
+            lines.append(block.text)
+            continue
+        for row in block.rows:
             cells = []
             for cell in row.cells:
                 if cell.text.strip() and cell.text.strip() not in cells:

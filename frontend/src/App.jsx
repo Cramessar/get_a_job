@@ -7,8 +7,10 @@ import CoverLettersPage from './pages/CoverLetters/CoverLettersPage.jsx';
 import DocumentsPage from './pages/Documents/DocumentsPage.jsx';
 import FillPage from './pages/Fill/FillPage.jsx';
 import ProfilePage from './pages/Profile/ProfilePage.jsx';
+import GettingStartedPage from './pages/GettingStarted/GettingStartedPage.jsx';
 
 export const TABS = [
+  { path: '/getting-started', label: 'Getting started', icon: 'check', element: <GettingStartedPage /> },
   { path: '/fill', label: 'Apply', icon: 'apply', element: <FillPage /> },
   { path: '/profile', label: 'Profile', icon: 'profile', element: <ProfilePage /> },
   { path: '/answers', label: 'Saved answers', icon: 'answers', element: <AnswersPage /> },
@@ -22,7 +24,7 @@ export default function App() {
     <AppShell tabs={TABS}>
       <Routes>
         {TABS.map((tab) => <Route key={tab.path} path={tab.path} element={tab.element} />)}
-        <Route path="*" element={<Navigate to="/fill" replace />} />
+        <Route path="*" element={<Navigate to="/getting-started" replace />} />
       </Routes>
     </AppShell>
   );

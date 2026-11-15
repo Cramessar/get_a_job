@@ -6,6 +6,7 @@ import App from './App.jsx';
 import './theme/tokens.css';
 import './theme/app.css';
 import './theme/fill.css';
+import './theme/setup.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

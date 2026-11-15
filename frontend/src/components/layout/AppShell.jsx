@@ -3,6 +3,7 @@ import Brand from './Brand.jsx';
 import Icon from './Icon.jsx';
 
 const groups = [
+  { label: 'Start here', paths: ['/getting-started'] },
   { label: 'Your next move', paths: ['/fill', '/applications', '/cover-letters'] },
   { label: 'Your essentials', paths: ['/profile', '/documents', '/answers'] },
 ];

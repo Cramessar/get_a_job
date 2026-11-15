@@ -1,46 +1,48 @@
-import { useState } from 'react';
-import TextField from '../../../components/forms/TextField.jsx';
+import { useRef, useState } from 'react';
 import Sheet from '../../../components/layout/Sheet.jsx';
+import EntryFields from './EntryFields.jsx';
 
 // A list of jobs or schools. Each entry is its own small form.
-export default function EntryList({ title, sub, addLabel, boxes, entries, busy, onSave, onDelete }) {
+export default function EntryList({ title, sub, addLabel, boxes, entries, busy, onSave, onDelete, onPendingChange }) {
   const [adding, setAdding] = useState(false);
+  const pending = useRef(new Set());
+  const mark = (key, dirty) => {
+    if (dirty) pending.current.add(key); else pending.current.delete(key);
+    onPendingChange?.(pending.current.size > 0);
+  };
   return (
     <Sheet title={title} sub={sub}>
       {entries.length === 0 && !adding && <p className="gj-empty">Nothing saved here yet.</p>}
       {entries.map((entry) => (
-        <EntryForm key={entry.id} boxes={boxes} entry={entry} busy={busy} onSave={(values) => onSave(values, entry.id)} onDelete={() => onDelete(entry.id)} />
+        <EntryForm key={entry.id} boxes={boxes} entry={entry} busy={busy} onSave={(values) => onSave(values, entry.id)}
+          onDelete={() => onDelete(entry.id)} onDirty={(dirty) => mark(entry.id, dirty)} />
       ))}
-      {adding && <EntryForm boxes={boxes} entry={{}} busy={busy} onSave={async (values) => { if (await onSave(values)) setAdding(false); }} onDelete={() => setAdding(false)} />}
-      {!adding && <button className="gj-btn ghost" onClick={() => setAdding(true)}>{addLabel}</button>}
+      {adding && <EntryForm boxes={boxes} entry={{}} busy={busy} onDirty={(dirty) => mark('new', dirty)}
+        onSave={async (values) => { const saved = await onSave(values); if (saved) setAdding(false); return saved; }}
+        onDelete={() => { setAdding(false); return true; }} />}
+      {!adding && <button className="gj-btn ghost" disabled={busy} onClick={() => { setAdding(true); mark('new', true); }}>{addLabel}</button>}
     </Sheet>
   );
 }
 
-function EntryForm({ boxes, entry, busy, onSave, onDelete }) {
+function EntryForm({ boxes, entry, busy, onSave, onDelete, onDirty }) {
   const [values, setValues] = useState(entry);
-  const set = (key) => (value) => setValues({ ...values, [key]: value });
-  const submit = (event) => { event.preventDefault(); onSave(values); };
+  const [dirty, setDirty] = useState(!entry.id);
+  const [saved, setSaved] = useState(false);
+  const change = (next) => { setValues(next); setDirty(true); setSaved(false); onDirty?.(true); };
+  const submit = async (event) => {
+    event.preventDefault();
+    if (await onSave(values)) { setDirty(false); setSaved(true); onDirty?.(false); }
+  };
   return (
     <form className="gj-entry" onSubmit={submit}>
-      <div className="gj-grid">
-        {boxes.filter((box) => !['tick', 'area'].includes(box.type)).map((box) => (
-          <TextField key={box.key} label={box.label} type={box.type || 'text'} value={values[box.key]} onChange={set(box.key)} />
-        ))}
-      </div>
-      {boxes.filter((box) => box.type === 'tick').map((box) => (
-        <label key={box.key} className="gj-row" style={{ alignItems: 'center', margin: 'var(--s3) 0' }}>
-          <input type="checkbox" checked={Boolean(values[box.key])} onChange={(event) => set(box.key)(event.target.checked)} />
-          {box.label}
-        </label>
-      ))}
-      {boxes.filter((box) => box.type === 'area').map((box) => (
-        <TextField key={box.key} label={box.label} type="area" value={values[box.key]} onChange={set(box.key)} />
-      ))}
+      <EntryFields boxes={boxes} values={values} onChange={change} />
       <div className="gj-row" style={{ marginTop: 'var(--s3)' }}>
-        <button className="gj-btn" disabled={busy}>Save</button>
-        <button type="button" className="gj-btn ghost" disabled={busy} onClick={onDelete}>{entry.id ? 'Delete' : 'Cancel'}</button>
+        <button className="gj-btn" disabled={busy || !dirty}>Save</button>
+        <button type="button" className="gj-btn ghost" disabled={busy} onClick={async () => { if (await onDelete()) onDirty?.(false); }}>{entry.id ? 'Delete' : 'Cancel'}</button>
+        <span className="gj-note" role="status">{dirty ? 'Unsaved changes' : saved ? 'Saved' : ''}</span>
       </div>
     </form>
   );
 }
+
