@@ -1,6 +1,7 @@
 import Banner from '../../components/feedback/Banner.jsx';
 import PageHeader from '../../components/layout/PageHeader.jsx';
 import Sheet from '../../components/layout/Sheet.jsx';
+import { readAssistant } from '../../api/assistant.api.js';
 import { readStatus } from '../../api/status.api.js';
 import { useServerData } from '../../hooks/useServerData.js';
 import BrowserView from './components/BrowserView.jsx';
@@ -15,6 +16,7 @@ export default function FillPage() {
   const session = useFillSession();
   const { application } = session;
   const { data: status } = useServerData(readStatus);
+  const { data: assistants } = useServerData(readAssistant);
   const viewPort = status ? status.browser_view_port : null;
   return (
     <>
@@ -31,7 +33,8 @@ export default function FillPage() {
             {session.tabOpen && <LearningStatus key={application.id} applicationId={application.id} />}
             {viewPort && session.tabOpen && <BrowserView port={viewPort} applicationId={application.id} />}
             {application.report.length > 0
-              ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer} />
+              ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer}
+                assistant={assistants ? assistants.in_use : null} onDraft={session.draft} />
               : (
                 <Sheet title="Nothing filled yet" sub="When the application form is showing in the browser window, press “Fill this page”.">
                   <p className="gj-empty">If the posting has an Apply button or a sign-in, do that in the browser window first.</p>

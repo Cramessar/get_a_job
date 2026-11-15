@@ -20,6 +20,10 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - **API keys are write-only.** A saved key is never returned by any endpoint, logged, or put in an error message.
 - **Commands are fixed.** The command-line assistants run only the commands in `backend/config/assistant_kinds.json`,
   with the prompt on standard input. Nothing typed in the website may become part of a command.
+- **AI output is a proposal, checked before it is shown.** A résumé reading keeps only what is found in the résumé's
+  text (`resume_ai_ingest.grounded`). A draft answer is checked against the evidence (`answer_draft.checked_draft`),
+  goes into the answer box only, and is never typed into the page or saved without the owner pressing a button.
+  Questions listed in `alias_maps/draft_rules.json` are never drafted.
 - **All AI calls go through `assistant_jobs.ask`.** A feature never calls one provider directly.
 - **Watching a page never replaces a profile fact.** Automatic learning may fill an empty fact; a different value
   stays with that one application. Voluntary disclosures reach Profile only when the owner types them in the app.

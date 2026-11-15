@@ -1,10 +1,12 @@
 """Endpoints for the Fill tab: open an application, fill the page, answer or learn fields."""
+import asyncio
+
 from fastapi import APIRouter, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from api.browser_api import BrowserUnavailable
 from database import applications_database
-from jobs import fill_page_jobs, fill_session_jobs, upload_jobs
+from jobs import answer_draft_jobs, fill_page_jobs, fill_session_jobs, upload_jobs
 from models.vault_models import FieldAnswer, OpenRequest
 from routes.documents_routes import LARGEST_FILE
 
@@ -87,6 +89,16 @@ async def attach_computer(application_id: int, file: UploadFile, request_id: str
 @router.post("/{application_id}/upload/cancel")
 async def cancel_upload(application_id: int, body: CancelUpload):
     return await _run(upload_jobs.cancel_upload(application_id, body.request_id))
+
+
+class DraftRequest(BaseModel):
+    field_id: str = Field(min_length=1, max_length=64)
+
+
+@router.post("/{application_id}/draft")
+async def draft_answer(application_id: int, body: DraftRequest):
+    """Asks the AI assistant for a draft. Nothing is typed into the page or saved by this call."""
+    return await _run(asyncio.to_thread(answer_draft_jobs.draft_answer, application_id, body.field_id))
 
 
 class LearningUpdate(BaseModel):

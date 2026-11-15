@@ -83,8 +83,12 @@ You can edit the letter, then make a Word file that is attached to cover letter 
 
 ## AI assistant (optional)
 
-The **AI assistant** tab connects the app to a language model. Today it writes cover letters; the rest of the app
-works without one. Set up any of these in the tab, press "Test connection", then "Use this one":
+The **AI assistant** tab connects the app to a language model. The rest of the app works without one. With one in use it:
+
+- **Writes cover letters** (Cover letters tab).
+- **Reads a résumé again** when the built-in reader misread its layout (the button on the résumé review screen). Only details found word for word in the résumé are kept.
+- **Drafts written answers** on the Apply tab ("Draft with AI"). A draft goes into the answer box for you to read and edit; nothing is filled until you press "Fill and save". Questions only you can answer (salary, dates, work authorization, personal details) get no draft.
+ Set up any of these in the tab, press "Test connection", then "Use this one":
 
 | Assistant | What it needs | Notes |
 |---|---|---|

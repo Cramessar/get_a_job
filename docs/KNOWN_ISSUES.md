@@ -38,4 +38,8 @@ Found while building the first version (November 2026).
 - **Command-line assistants do not work in Docker.** The container cannot reach Claude Code or Codex installed on your computer.
 - **Ollama in Docker** is reached at `host.docker.internal`. Ollama must be listening for connections from outside itself (`OLLAMA_HOST=0.0.0.0`), which is not its default.
 - **Small local models often fail the letter checks.** The app refuses a letter that is not valid for the skill after two tries, which is the right outcome but can be frustrating. Larger models do better.
-- **The AI assistant only writes cover letters so far.** It does not yet help read a résumé or draft answers to application questions.
+- **The AI résumé reading keeps only exact wording.** If the assistant rewords a bullet or fixes a typo, that line is left out and counted in the note at the top of the review screen. Entries it reads have no "Compare with résumé text" panel; the full text is at the bottom of the screen.
+- **A draft answer cannot be fully verified.** The app confirms the quotes the assistant cites and flags figures that are not in your saved information, but it cannot check every sentence. Read each draft before using it.
+- **Drafts are for written questions only.** Dropdowns, yes/no questions and anything on the "only you know" list get no draft, which sometimes refuses a question the assistant could have answered. Edit `draft_rules.json` to loosen it.
+- **Drafts have little to say about "why this company"** unless the job posting is saved for the application (Cover letters tab) and your own reasons are in a saved answer. The assistant is told not to invent motivations, and in testing it declined instead.
+- **Both AI features were run for real through Claude Code only**, with a made-up résumé. Other assistants were not tried on them.

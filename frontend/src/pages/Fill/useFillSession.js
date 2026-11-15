@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { changeApplication, readApplications } from '../../api/applications.api.js';
-import { answerField, fillPage, learnFromPage, openApplication, readOpenSessions, reopenApplication } from '../../api/fill.api.js';
+import { answerField, draftAnswer, fillPage, learnFromPage, openApplication, readOpenSessions, reopenApplication } from '../../api/fill.api.js';
 
 // Holds the application being filled: its tracker row, whether its browser tab is open, and the actions.
 export function useFillSession() {
@@ -52,6 +52,8 @@ export function useFillSession() {
     reopen: () => run('Opening the page', async () => { show(await reopenApplication(id)); setTabOpen(true); }),
     fill: () => run('Filling the page', async () => show(await fillPage(id))),
     answer: (fieldId, text) => run('Filling the field', async () => show(await answerField(id, fieldId, text))),
+    // A draft is only shown in the row for the owner to edit; it is not filled or saved here.
+    draft: (fieldId) => draftAnswer(id, fieldId),
     learn: () => run('Reading the page', async () => {
       const updated = show(await learnFromPage(id));
       setMessage(updated.learned === 0
