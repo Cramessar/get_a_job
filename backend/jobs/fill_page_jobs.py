@@ -15,10 +15,10 @@ from models.field_models import FillDecision, PageField
 STATUS_FOR = {"keep": "kept", "blank": "blank", "check": "check"}
 
 
-def _saved_data() -> tuple[dict, list, dict]:
+def _saved_data(application_id: int | None = None) -> tuple[dict, list, dict]:
     values = profile_values(profile_database.all_facts(), profile_database.list_entries("work_history"),
                             profile_database.list_entries("education"))
-    return values, answers_database.list_answers(), documents_database.default_documents()
+    return values, answers_database.list_answers(), documents_database.default_documents(application_id)
 
 
 async def _scan(session: FillSession) -> list[PageField]:
@@ -55,7 +55,7 @@ async def _decide(session: FillSession, field_id: str, saved, typed_answer: str 
 
 async def fill_page(application_id: int) -> dict:
     session = get_session(application_id)
-    saved = _saved_data()
+    saved = _saved_data(application_id)
     fields = await _scan(session)
     session.decisions = {f.field_id: await _decide(session, f.field_id, saved) for f in fields}
     for late in await _scan(session):  # answering one question can reveal follow-up questions
@@ -70,7 +70,7 @@ async def answer_field(application_id: int, field_id: str, answer: str, save: bo
     if field_id not in session.located:
         raise KeyError("That field is no longer on the page. Press “Fill this page” again.")
     old = session.decisions.get(field_id)
-    decision = await _decide(session, field_id, _saved_data(), typed_answer=answer)
+    decision = await _decide(session, field_id, _saved_data(application_id), typed_answer=answer)
     if save and decision.status == "filled":
         _remember(old.profile_key if old else "", decision.label, answer, "Typed in the app")
     session.decisions[field_id] = decision

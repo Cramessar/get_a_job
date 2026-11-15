@@ -54,4 +54,22 @@ CREATE TABLE IF NOT EXISTS applications (
     updated_at TEXT NOT NULL,
     submitted_at TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS cover_letters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    application_id INTEGER NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
+    status TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    model TEXT NOT NULL DEFAULT '',
+    document_id INTEGER,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 """
+
+# Columns added after the first version. Each is added to an older database the first time it opens.
+ADDED_COLUMNS = (
+    ("applications", "posting_text", "TEXT NOT NULL DEFAULT ''"),
+    ("applications", "letter_notes", "TEXT NOT NULL DEFAULT ''"),
+    ("documents", "application_id", "INTEGER"),
+)
+

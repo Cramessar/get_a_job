@@ -18,3 +18,9 @@ Found while building the first version (November 2026).
 - **Docker: the browser view has no password.** It is published to this computer only (`127.0.0.1`), so other machines cannot reach it, but any program on this computer can.
 - **Docker: Opera is not an option.** The container uses its own Chromium. Opera needs the non-Docker start.
 - **The image is about 2 GB**, most of it the browser and its system libraries.
+- **Cover letters have not been written by the real Claude API yet.** No API key was available while building. The whole path was run against a local stand-in for the API that returned the skill's own approved example; the request shape, checks, editing and Word file all worked. The first real letter is the real test.
+- **The app cannot check that a letter's Word file fits one page.** A 370-word test letter rendered to one page with the skill's layout. Open the file once before attaching it.
+- **Only one writing skill is loaded at a time**, and the repository ships none: every person supplies their own.
+- **Reading the posting from the browser tab copies all visible text on the page**, including menus and the application form. Lever's application page does not show the posting at all; paste it instead.
+- **The "same person" check is by name.** The skill's embedded career profile is used when the Profile name matches it (same last name and first three letters of the first name), or when Profile has no name yet.
+- **Scanned PDF résumés have no readable text.** The writer then gets no résumé evidence; use a Word file or a text-based PDF.

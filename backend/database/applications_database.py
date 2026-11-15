@@ -4,7 +4,7 @@ import json
 from database.connection_database import connect, now_text, rows
 
 STATUSES = ("started", "submitted", "interviewing", "offer", "rejected", "withdrawn")
-EDITABLE = ("company", "role", "status", "notes", "site", "resume_filename")
+EDITABLE = ("company", "role", "status", "notes", "site", "resume_filename", "posting_text", "letter_notes")
 
 
 def create_application(url: str) -> dict:

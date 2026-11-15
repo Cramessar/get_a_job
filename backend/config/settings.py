@@ -14,6 +14,8 @@ class Settings:
     headless: bool
     browser_path: str
     browser_cdp_url: str
+    anthropic_api_key: str  # needed only for writing cover letters
+    letter_model: str
     browser_view_port: int | None  # set in the Docker container: where its browser screen is shown
 
     @property
@@ -23,6 +25,10 @@ class Settings:
     @property
     def documents_dir(self) -> Path:
         return self.data_dir / "documents"
+
+    @property
+    def skills_dir(self) -> Path:
+        return self.data_dir / "skills"
 
     @property
     def browser_profile_dir(self) -> Path:
@@ -51,5 +57,7 @@ def get_settings() -> Settings:
         headless=values.get("GAJ_HEADLESS", "") == "1",
         browser_path=values.get("GAJ_BROWSER_PATH", ""),
         browser_cdp_url=values.get("GAJ_BROWSER_CDP_URL", ""),
+        anthropic_api_key=values.get("ANTHROPIC_API_KEY", ""),
+        letter_model=values.get("GAJ_LETTER_MODEL") or "claude-opus-5-5",
         browser_view_port=int(values["GAJ_BROWSER_VIEW_PORT"]) if values.get("GAJ_BROWSER_VIEW_PORT") else None,
     )

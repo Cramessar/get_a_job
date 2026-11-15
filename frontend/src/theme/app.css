@@ -47,3 +47,4 @@ textarea.gj-input{min-height:88px;padding:var(--s2) var(--s3);resize:vertical}
 }
 .sx-sheet h3:not(:has(+ .sx-sub)){margin-bottom:var(--s4)}
 .gj-screen{display:block;width:100%;height:min(78vh,820px);border:1px solid var(--line-strong);border-radius:var(--r-sheet);background:var(--sheet-quiet)}
+.gj-stack > .gj-field{flex:0 0 auto}
