@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
 from api.browser_api import browser
+from api.upload_api import BrowserUpload
+from config.settings import get_settings
 from database import applications_database
 from models.field_models import FillDecision
 
@@ -17,6 +19,7 @@ class FillSession:
     page: object
     located: dict = field(default_factory=dict)  # field_id -> (frame, PageField, adapter)
     decisions: dict[str, FillDecision] = field(default_factory=dict)
+    upload: BrowserUpload = field(default_factory=BrowserUpload)
 
 
 SESSIONS: dict[int, FillSession] = {}
@@ -31,9 +34,16 @@ async def open_application(url: str, application_id: int | None = None) -> dict:
     application = (applications_database.get_application(application_id) if application_id else None) \
         or applications_database.create_application(url)
     session = FillSession(application["id"], page)
-    page.on("popup", lambda popup: setattr(session, "page", popup))  # "Apply" often opens a new tab
+    _watch_page(session, page)
     SESSIONS[application["id"]] = session
     return application
+
+
+def _watch_page(session, page):
+    session.page = page
+    if get_settings().browser_view_port:  # the native picker remains unchanged outside Docker
+        session.upload.watch(page)
+    page.on("popup", lambda popup: _watch_page(session, popup))
 
 
 def get_session(application_id: int) -> FillSession:

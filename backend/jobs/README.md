@@ -5,3 +5,9 @@
 **Look here when:** A fill stops halfway, loses its tab, or does not remember what you typed.
 
 **Does not belong here:** The reading, deciding and typing themselves; jobs only coordinate the other folders.
+
+## Embedded browser uploads
+
+`upload_jobs.py` transfers the user's selected saved file or transient computer upload to the exact pending
+chooser. Application-specific letters cannot be selected for another application. Transfers and fill runs
+share a session lock so a background fill cannot race an explicit attachment.

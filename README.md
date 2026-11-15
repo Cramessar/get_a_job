@@ -17,6 +17,16 @@ docker compose up -d
 Open `http://localhost:8765`. The browser the app drives runs inside the container; its window appears on the
 Apply tab once you open an application, and you click inside it to sign in, pass robot checks and press Submit.
 
+**Uploading a résumé in that browser:** its file picker runs in Docker and cannot see your computer's folders.
+Click the site's Upload/Attach button, then use the file-selection panel above the embedded browser to choose
+a saved document or a file from your computer (up to 15 MB). Your choice goes only to that upload control;
+it may upload to the site immediately, but it never submits the application. Verify the site's attachment
+confirmation. Direct computer uploads are not added to Documents automatically.
+
+You can also mark a résumé **In use** in Documents and press **Fill this page** for recognized résumé fields.
+If an old native file picker is already open, cancel it first. Cancelled, navigated-away, or stale upload
+requests cannot attach a file; an already-selected file is kept.
+
 - **Your data** (profile, answers, files, the browser's logins) lives in a Docker volume on your own computer and
   survives updates. `docker compose down` keeps it; `docker compose down -v` deletes it for good.
 - **Update:** run `docker compose up -d` again; it pulls the newest image first.

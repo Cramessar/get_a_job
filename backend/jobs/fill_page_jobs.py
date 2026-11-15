@@ -55,6 +55,11 @@ async def _decide(session: FillSession, field_id: str, saved, typed_answer: str 
 
 async def fill_page(application_id: int) -> dict:
     session = get_session(application_id)
+    async with session.upload.lock:
+        return await _fill_locked(session, application_id)
+
+
+async def _fill_locked(session, application_id):
     saved = _saved_data(application_id)
     fields = await _scan(session)
     session.decisions = {f.field_id: await _decide(session, f.field_id, saved) for f in fields}
@@ -70,7 +75,8 @@ async def answer_field(application_id: int, field_id: str, answer: str, save: bo
     if field_id not in session.located:
         raise KeyError("That field is no longer on the page. Press “Fill this page” again.")
     old = session.decisions.get(field_id)
-    decision = await _decide(session, field_id, _saved_data(application_id), typed_answer=answer)
+    async with session.upload.lock:
+        decision = await _decide(session, field_id, _saved_data(application_id), typed_answer=answer)
     if save and decision.status == "filled":
         _remember(old.profile_key if old else "", decision.label, answer, "Typed in the app")
     session.decisions[field_id] = decision

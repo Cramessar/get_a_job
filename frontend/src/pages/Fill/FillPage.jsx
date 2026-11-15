@@ -27,7 +27,7 @@ export default function FillPage() {
         {application && (
           <>
             <FillActions session={session} />
-            {viewPort && session.tabOpen && <BrowserView port={viewPort} />}
+            {viewPort && session.tabOpen && <BrowserView port={viewPort} applicationId={application.id} />}
             {application.report.length > 0
               ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer} />
               : (

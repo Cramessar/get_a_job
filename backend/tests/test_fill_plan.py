@@ -73,6 +73,7 @@ def test_file_fields():
     assert "cover letter" in plan(field("Cover Letter", "file")).note
     assert plan(field("Attach", "file")).action == "blank"
     assert plan(field("Attach", "file"), site_key="document:resume").action == "fill"
+    assert plan(field("Resume", "file", current_value="already-selected.pdf")).action == "keep"
 
 
 def test_site_key_beats_the_label():

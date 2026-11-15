@@ -1,0 +1,21 @@
+<!doctype html><html><head><title>Application upload test</title></head><body>
+<form><label>First name<input name="first_name"></label>
+<button id="resume-button" type="button">Upload résumé</button>
+<div id="upload-host"></div><p id="selected" role="status">No file selected</p>
+<button type="submit">Submit application</button></form>
+<iframe srcdoc="<label>Attach document<input type='file' id='child-upload'></label>"></iframe>
+<script>
+window.submitted = false;
+document.querySelector('form').onsubmit = (event) => { event.preventDefault(); window.submitted = true; };
+document.getElementById('resume-button').onclick = () => {
+  let input = document.getElementById('resume-dynamic');
+  if (!input) {
+    input = document.createElement('input');
+    input.id = 'resume-dynamic'; input.type = 'file'; input.hidden = true;
+    input.setAttribute('aria-label', 'Résumé'); input.accept = '.pdf,.docx';
+    input.onchange = () => { document.getElementById('selected').textContent = input.files[0]?.name || 'No file selected'; };
+    document.getElementById('upload-host').append(input);
+  }
+  input.click();
+};
+</script></body></html>
