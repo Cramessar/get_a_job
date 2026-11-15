@@ -9,12 +9,12 @@ import FillPage from './pages/Fill/FillPage.jsx';
 import ProfilePage from './pages/Profile/ProfilePage.jsx';
 
 export const TABS = [
-  { path: '/fill', label: 'Fill', element: <FillPage /> },
-  { path: '/profile', label: 'Profile', element: <ProfilePage /> },
-  { path: '/answers', label: 'Answers', element: <AnswersPage /> },
-  { path: '/documents', label: 'Documents', element: <DocumentsPage /> },
-  { path: '/cover-letters', label: 'Cover letters', element: <CoverLettersPage /> },
-  { path: '/applications', label: 'Applications', element: <ApplicationsPage /> },
+  { path: '/fill', label: 'Apply', icon: 'apply', element: <FillPage /> },
+  { path: '/profile', label: 'Profile', icon: 'profile', element: <ProfilePage /> },
+  { path: '/answers', label: 'Saved answers', icon: 'answers', element: <AnswersPage /> },
+  { path: '/documents', label: 'Documents', icon: 'documents', element: <DocumentsPage /> },
+  { path: '/cover-letters', label: 'Cover letters', icon: 'letter', element: <CoverLettersPage /> },
+  { path: '/applications', label: 'Applications', icon: 'applications', element: <ApplicationsPage /> },
 ];
 
 export default function App() {
@@ -27,3 +27,4 @@ export default function App() {
     </AppShell>
   );
 }
+

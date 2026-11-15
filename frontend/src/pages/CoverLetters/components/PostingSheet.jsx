@@ -12,9 +12,9 @@ export default function PostingSheet({ letters }) {
   const submit = (event) => { event.preventDefault(); letters.write(posting, notes); };
 
   return (
-    <Sheet title="Which job is the letter for?" sub="Applications come from the Fill tab. Open the posting there first if it is not in the list.">
+    <Sheet title="Which job is the letter for?" sub="Applications come from the Apply tab. Open the posting there first if it is not in the list.">
       {applications.length === 0
-        ? <p className="gj-empty">No applications yet. Open one from the Fill tab, then come back here.</p>
+        ? <p className="gj-empty">No applications yet. Open one from the Apply tab, then come back here.</p>
         : (
           <label className="gj-field">
             <span>Application</span>
@@ -36,10 +36,11 @@ export default function PostingSheet({ letters }) {
           </div>
           <p className="gj-note">
             Writing sends the posting, your notes, your résumé's text and the skill's career evidence to Anthropic's Claude ({skill.model}),
-            and costs a small amount per letter on your API key. {!current.tab_open && 'Reading from the browser tab needs the application open in the Fill tab.'}
+            and costs a small amount per letter on your API key. {!current.tab_open && 'Reading from the browser tab needs the application open in the Apply tab.'}
           </p>
         </form>
       )}
     </Sheet>
   );
 }
+

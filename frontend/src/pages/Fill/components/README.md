@@ -1,7 +1,3 @@
-# components
+# Fill components
 
-**What lives here:** Pieces used only by the Fill tab.
-
-**Look here when:** One part of the Fill tab looks or behaves wrong.
-
-**Does not belong here:** Pieces a second tab needs; move those to `src/components/`.
+`Welcome` presents the brand introduction and links to Profile, Documents and Saved answers. `OpenForm` starts the existing application flow. `FillActions`, `BrowserView`, `FillResults` and `FieldRow` show the active session and its field report. Presentation does not alter matching, browser control or submission behavior.
