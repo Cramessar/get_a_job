@@ -1,5 +1,6 @@
 """Decides where a manually entered answer belongs; never infers an unprovided value."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -12,8 +13,10 @@ RULES = json.loads((Path(__file__).parents[1] / 'normalization/alias_maps/learni
 
 
 def private_field(field):
-    metadata = clean_label(' '.join([field.label, field.html_name, field.html_id, field.autocomplete, field.input_type]))
-    return any(word in metadata for word in RULES['private_fields'])
+    # Whole words only: "businessName" is not an "ssn" field. camelCase names are split into words first.
+    raw = ' '.join([field.label, field.html_name, field.html_id, field.autocomplete, field.input_type])
+    metadata = f" {clean_label(re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', raw))} "
+    return any(f' {word} ' in metadata for word in RULES['private_fields'])
 
 
 def remember_field(field, application_id, url, *, source=None, site_key=None):

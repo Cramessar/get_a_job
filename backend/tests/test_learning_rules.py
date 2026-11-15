@@ -103,3 +103,12 @@ def test_voluntary_disclosures_are_not_saved_to_profile_by_watching_the_page():
     assert answers_database.for_application(11) == []
     typed = remember_field(field('Veteran status', 'Not a veteran'), 10, 'https://example.com/apply', source='Typed in the app')
     assert typed['destination'] == 'Profile' and profile_database.all_facts() == {'veteran_status': 'Not a veteran'}
+
+
+def test_private_words_match_whole_words_only():
+    from matching.learning_rules import private_field
+    for harmless in ('businessName', 'addressName', 'classNumber', 'business_name'):
+        assert not private_field(field('Business name', 'Engines Ltd', html_id=harmless)), harmless
+    for secret in ('applicantSsn', 'applicant_ssn', 'socialSecurityNumber', 'card-number', 'cvv'):
+        assert private_field(field('Number', '1', html_id=secret)), secret
+    assert remember_field(field('Business name', 'Engines Ltd', html_id='businessName'), 10, 'https://example.com/a')
