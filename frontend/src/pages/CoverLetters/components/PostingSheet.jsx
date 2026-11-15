@@ -35,8 +35,10 @@ export default function PostingSheet({ letters }) {
             <button type="button" className="gj-btn ghost" disabled={working || !current.tab_open} onClick={letters.readFromTab}>Read the posting from the browser tab</button>
           </div>
           <p className="gj-note">
-            Writing sends the posting, your notes, your résumé's text and the skill's career evidence to Anthropic's Claude ({skill.model}),
-            and costs a small amount per letter on your API key. {!current.tab_open && 'Reading from the browser tab needs the application open in the Apply tab.'}
+            {skill.stays_local
+              ? `Writing uses ${skill.model} on your own computer. The posting, your notes, your résumé's text and the skill's career evidence do not leave it. `
+              : `Writing sends the posting, your notes, your résumé's text and the skill's career evidence to ${skill.model || 'the AI assistant in use'}, and may cost a small amount per letter. `}
+            {!current.tab_open && 'Reading from the browser tab needs the application open in the Apply tab.'}
           </p>
         </form>
       )}

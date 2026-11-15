@@ -6,7 +6,8 @@ const KIND = { direct_evidence: 'Direct evidence', transferable_experience: 'Tra
 // What the writer wants you to know that does not belong in the letter: questions, fit notes, and its sources.
 export default function LetterNotes({ result }) {
   const questions = result.clarification_questions || [];
-  const fit = result.fit_notes || [];
+  // A loosely written skill may return a note as plain text instead of the three named parts.
+  const fit = (result.fit_notes || []).map((note) => (typeof note === 'string' ? { requirement: note, evidence_status: '', note: '' } : note));
   const evidence = result.evidence_notes || [];
   return (
     <>
@@ -20,7 +21,7 @@ export default function LetterNotes({ result }) {
           <div className="gj-scroll">
             <table className="sx-table gj-stacked">
               <thead><tr><th>Requirement</th><th>Evidence</th><th>Note</th></tr></thead>
-              <tbody>{fit.map((note) => <tr key={note.requirement}><td>{note.requirement}</td><td>{EVIDENCE[note.evidence_status] || note.evidence_status}</td><td>{note.note}</td></tr>)}</tbody>
+              <tbody>{fit.map((note) => <tr key={note.requirement}><td>{note.requirement}</td><td>{EVIDENCE[note.evidence_status] || note.evidence_status || '–'}</td><td>{note.note}</td></tr>)}</tbody>
             </table>
           </div>
         </Sheet>

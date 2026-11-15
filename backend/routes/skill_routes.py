@@ -1,9 +1,8 @@
 """Endpoints for the cover letter writing skill: upload, summary, removal."""
 from fastapi import APIRouter, HTTPException, UploadFile
 
-from api import claude_api
-from config.settings import get_settings
 from database import profile_database, skills_database
+from jobs import assistant_jobs
 from letters.letter_candidate import skill_identity
 
 router = APIRouter(prefix="/api/skill")
@@ -14,7 +13,10 @@ PROFILE_KEYS = {"email": "email", "phone": "phone", "linkedin_url": "linkedin", 
 
 def _summary() -> dict:
     skill = skills_database.read_skill()
-    summary = {"loaded": skill is not None, "key_set": claude_api.has_key(), "model": get_settings().letter_model}
+    assistant = assistant_jobs.in_use()
+    summary = {"loaded": skill is not None, "key_set": assistant is not None,  # "key_set": an assistant is ready
+               "model": f"{assistant['entry']['label']}{' · ' + assistant['model'] if assistant['model'] else ''}" if assistant else "",
+               "stays_local": bool(assistant) and assistant["kind"] == "ollama"}
     if skill:
         identity = skill_identity(skill)
         summary.update(name=skill.get("name", "Unnamed skill"), description=skill.get("description", ""),

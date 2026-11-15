@@ -15,3 +15,5 @@ and records source fingerprints to prevent reimporting the same job after a user
 Answer records carry a reuse scope, repeated-field key and source URL without query parameters.
 `answer_migration.py` preserves existing answer IDs and values while replacing the old wording-only
 unique key. `for_application` filters out answers saved for another application.
+
+`assistant_database.py` holds the saved AI assistant connections, including API keys. Keys never leave this folder except to the service they belong to.

@@ -3,12 +3,13 @@ save it, and turn it into a Word file. Coordinates the other folders."""
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from api import claude_api
 from database import applications_database, documents_database, letters_database, profile_database, skills_database
 from formatting.cover_letter_docx_format import letter_docx, letter_filename
 from ingestion.page_fields_ingest import form_frames
 from ingestion.resume_text_ingest import resume_text
+from jobs import assistant_jobs
 from jobs.fill_session_jobs import get_session
+from models.assistant_models import AssistantUnavailable
 from letters import letter_checks, letter_prompt
 from letters.letter_candidate import resolve_candidate
 from matching.profile_values import profile_values
@@ -68,8 +69,8 @@ def _ask_until_valid(skill, candidate, request) -> tuple[dict, str]:
     problems: list[str] = []
     for _ in range(ATTEMPTS):
         try:
-            reply = claude_api.ask_claude(letter_prompt.system_text(skill), messages)
-        except claude_api.ClaudeUnavailable as error:
+            reply = assistant_jobs.ask(letter_prompt.system_text(skill), messages)
+        except AssistantUnavailable as error:
             raise LetterProblem(str(error)) from error
         result, problems = letter_checks.parse_reply(reply.text)
         if result is not None:

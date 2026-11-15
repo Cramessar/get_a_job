@@ -1,0 +1,18 @@
+{
+  "_how_this_works": "The AI assistants the app can connect to, in the order the AI assistant tab shows them. Wording, links and default addresses live here, not in code. In a command, {model} is replaced by the model option when a model is chosen, and removed when not.",
+  "kinds": [
+    {"kind": "anthropic", "label": "Claude (Anthropic)", "about": "Anthropic's Claude models through an API key. Paid per use.",
+     "needs_key": true, "key_page": "https://console.anthropic.com/settings/keys", "default_model": "claude-opus-5-5", "address": ""},
+    {"kind": "openai", "label": "OpenAI", "about": "OpenAI's models through an API key. Paid per use.",
+     "needs_key": true, "key_page": "https://platform.openai.com/api-keys", "default_model": "", "address": "https://api.openai.com/v1"},
+    {"kind": "ollama", "label": "Ollama (on this computer)", "about": "Free models that run on your own computer through Ollama. Nothing leaves your machine. Slower, and small models make more mistakes.",
+     "needs_key": false, "key_page": "https://ollama.com/download", "default_model": "", "address": "http://localhost:11434/v1",
+     "address_in_container": "http://host.docker.internal:11434/v1", "address_editable": true},
+    {"kind": "compatible", "label": "Another service or local server", "about": "Any server that speaks the OpenAI chat format: LM Studio, OpenRouter, Groq, a company gateway and others.",
+     "needs_key": false, "key_optional": true, "default_model": "", "address": "", "address_editable": true},
+    {"kind": "claude_code", "label": "Claude Code (installed on this computer)", "about": "Uses the Claude Code command-line tool and its own sign-in, so no API key is needed here.",
+     "needs_key": false, "command": ["claude", "-p", "{model}", "--tools", ""], "default_model": ""},
+    {"kind": "codex", "label": "Codex (installed on this computer)", "about": "Uses the Codex command-line tool and its own sign-in, so no API key is needed here.",
+     "needs_key": false, "command": ["codex", "exec", "--skip-git-repo-check", "{model}", "-"], "default_model": ""}
+  ]
+}

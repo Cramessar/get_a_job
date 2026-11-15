@@ -11,3 +11,5 @@
 `upload_jobs.py` transfers the user's selected saved file or transient computer upload to the exact pending
 chooser. Application-specific letters cannot be selected for another application. Transfers and fill runs
 share a session lock so a background fill cannot race an explicit attachment.
+
+`assistant_jobs.py` picks the AI assistant in use and passes questions to it; every AI feature goes through its `ask`.

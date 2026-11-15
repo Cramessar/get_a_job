@@ -75,11 +75,27 @@ The **Cover letters** tab writes a letter for one job posting. It needs three th
 1. **A writing skill**: a JSON file (format `cover_letter_workflow_config`) with your writing rules and, if you
    choose, your career evidence. Upload it on the tab. It is stored in your data folder, never in this repository.
 2. **A résumé** marked "In use" in Documents (`.docx`, `.pdf` or `.txt`), so the writer has current evidence.
-3. **A Claude API key** in `.env` as `ANTHROPIC_API_KEY=...` (see `.env.example`). Each letter costs a small amount on that key.
+3. **An AI assistant** set up in the **AI assistant** tab (see below).
 
-Writing sends the posting, your notes, the résumé's text and the skill's career evidence to Anthropic. The app
+Writing sends the posting, your notes, the résumé's text and the skill's career evidence to the assistant in use (nowhere, if that is Ollama on your own computer). The app
 checks the reply against the skill's own rules, and refuses a letter that cites evidence you did not supply.
 You can edit the letter, then make a Word file that is attached to cover letter boxes for that one application.
+
+## AI assistant (optional)
+
+The **AI assistant** tab connects the app to a language model. Today it writes cover letters; the rest of the app
+works without one. Set up any of these in the tab, press "Test connection", then "Use this one":
+
+| Assistant | What it needs | Notes |
+|---|---|---|
+| Claude (Anthropic) | An API key | Paid per use. |
+| OpenAI | An API key | Paid per use. |
+| Ollama | Ollama running on your computer with a model downloaded | Free and private. Slower; small models fail the letter checks more often. |
+| Another service or local server | Its address, and a key if it needs one | Anything that speaks the OpenAI chat format: LM Studio, OpenRouter, Groq and others. |
+| Claude Code, Codex | The command-line tool installed and signed in | No API key. **Not available in the Docker version**, which cannot reach tools on your computer. |
+
+API keys are saved in your data folder on this computer and are never shown again or sent anywhere except to the
+service they belong to. A Claude key in `.env` (`ANTHROPIC_API_KEY`) still works.
 
 ## What the fill results mean
 
@@ -103,7 +119,8 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 | A field got the wrong value, or was filled when it should not have been | `backend/matching/` |
 | The value was right but the page did not take it | `backend/filling/` |
 | A cover letter is refused, or the wrong evidence is sent to the writer | `backend/letters/` |
-| Claude cannot be reached or rejects the key | `backend/api/claude_api.py` |
+| An AI assistant cannot be reached or rejects the key | `backend/api/` (one file per kind of connection) |
+| The wrong assistant is used, or its defaults are wrong | `backend/jobs/assistant_jobs.py` and `backend/config/assistant_kinds.json` |
 | The letter's Word file looks wrong | `backend/formatting/` |
 | One application system (Greenhouse, Lever) misbehaves | `backend/filling/site_adapters/` |
 | A fill stops halfway or forgets what you typed | `backend/jobs/` |

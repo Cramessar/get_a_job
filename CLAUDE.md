@@ -15,7 +15,12 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
   name, phone, email or employer. Tests use the made-up people in `backend/tests/skill_sample.py`.
 - **Letters invent nothing.** A reply is shown only after it passes the skill's response schema and cites only
   evidence that was supplied. A skill's embedded career profile is never sent for a different person.
-- **Tests never call the real Claude API.** They replace `claude_api.ask_claude`.
+- **Tests never call a real AI service.** They replace `claude_api.ask_claude`, or use the stand-in server and
+  stand-in command in `backend/tests/test_assistant.py`.
+- **API keys are write-only.** A saved key is never returned by any endpoint, logged, or put in an error message.
+- **Commands are fixed.** The command-line assistants run only the commands in `backend/config/assistant_kinds.json`,
+  with the prompt on standard input. Nothing typed in the website may become part of a command.
+- **All AI calls go through `assistant_jobs.ask`.** A feature never calls one provider directly.
 - **Watching a page never replaces a profile fact.** Automatic learning may fill an empty fact; a different value
   stays with that one application. Voluntary disclosures reach Profile only when the owner types them in the app.
 - **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.

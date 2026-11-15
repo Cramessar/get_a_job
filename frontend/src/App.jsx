@@ -2,6 +2,7 @@
 import { Navigate, Route, Routes } from 'react-router';
 import AppShell from './components/layout/AppShell.jsx';
 import AnswersPage from './pages/Answers/AnswersPage.jsx';
+import AssistantPage from './pages/Assistant/AssistantPage.jsx';
 import ApplicationsPage from './pages/Applications/ApplicationsPage.jsx';
 import CoverLettersPage from './pages/CoverLetters/CoverLettersPage.jsx';
 import DocumentsPage from './pages/Documents/DocumentsPage.jsx';
@@ -16,6 +17,7 @@ export const TABS = [
   { path: '/answers', label: 'Saved answers', icon: 'answers', element: <AnswersPage /> },
   { path: '/documents', label: 'Documents', icon: 'documents', element: <DocumentsPage /> },
   { path: '/cover-letters', label: 'Cover letters', icon: 'letter', element: <CoverLettersPage /> },
+  { path: '/assistant', label: 'AI assistant', icon: 'spark', element: <AssistantPage /> },
   { path: '/applications', label: 'Applications', icon: 'applications', element: <ApplicationsPage /> },
 ];
 
