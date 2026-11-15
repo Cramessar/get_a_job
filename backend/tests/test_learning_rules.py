@@ -112,3 +112,10 @@ def test_private_words_match_whole_words_only():
     for secret in ('applicantSsn', 'applicant_ssn', 'socialSecurityNumber', 'card-number', 'cvv'):
         assert private_field(field('Number', '1', html_id=secret)), secret
     assert remember_field(field('Business name', 'Engines Ltd', html_id='businessName'), 10, 'https://example.com/a')
+
+
+def test_date_of_birth_is_never_learned():
+    for label, html_id in [('Date of birth', ''), ('Birth date', ''), ('DOB', ''), ('Birthday', ''), ('Date', 'dateOfBirth')]:
+        assert remember_field(field(label, '1990-01-01', html_id=html_id), 10, 'https://example.com/apply') is None, label
+    assert answers_database.list_answers() == []
+    assert remember_field(field('Date available to start', '2027-01-04'), 10, 'https://example.com/apply')  # other dates still are
