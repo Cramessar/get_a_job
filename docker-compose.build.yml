@@ -1,0 +1,6 @@
+# Add this file to build the image from this checkout instead of pulling the published one.
+services:
+  app:
+    build: .
+    image: get-a-job:local
+    pull_policy: build

@@ -32,3 +32,11 @@ def test_other_websites_are_turned_away():
     assert client.get("/api/profile", headers={"origin": "https://evil.example"}).status_code == 403
     assert client.get("/api/profile", headers={"host": "evil.example"}).status_code == 403
     assert client.get("/api/profile", headers={"origin": "http://localhost:5173"}).status_code == 200
+
+
+def test_status_reports_the_browser_screen_port_only_in_the_container(monkeypatch):
+    from config.settings import get_settings
+    assert client.get("/api/status").json() == {"browser_view_port": None, "browser": "own"}
+    monkeypatch.setenv("GAJ_BROWSER_VIEW_PORT", "6080")
+    get_settings.cache_clear()
+    assert client.get("/api/status").json()["browser_view_port"] == 6080

@@ -12,4 +12,9 @@ Found while building the first version (November 2026).
 - **The dropdown value shown is the saved wording**, not the wording of the choice that was picked ("Decline to answer" may have picked "Decline To Self Identify"). The page shows the real choice.
 - **Company and role are read only on Greenhouse and Lever.** Elsewhere they stay empty until you type them in the tracker.
 - **Site adapters were checked against one live posting each** (made-up data, nothing submitted) plus saved test pages. Other employers' forms on the same systems may differ.
-- **No automated run on GitHub yet.** Tests are run by hand.
+- **The GitHub workflows have not run yet.** `ci.yml` and `publish.yml` were written but only run once pushed; the first run may need a fix.
+- **Docker was tested on Linux only.** The image builds, starts healthy, fills a form, and keeps data across a kill and restart there. Docker Desktop on Windows has not been tried.
+- **Docker: pasting into the browser window is clumsy.** Text copied on your computer has to go through the clipboard button in the panel at the left edge of the browser view. Typing works normally.
+- **Docker: the browser view has no password.** It is published to this computer only (`127.0.0.1`), so other machines cannot reach it, but any program on this computer can.
+- **Docker: Opera is not an option.** The container uses its own Chromium. Opera needs the non-Docker start.
+- **The image is about 2 GB**, most of it the browser and its system libraries.

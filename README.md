@@ -4,7 +4,32 @@ A local app that fills out job applications from information you load once. It o
 browser window it controls, fills what your profile and saved answers cover, and shows you what it did with
 every field. It never presses Submit, and everything you save stays on this computer.
 
-## Start it (Windows)
+## Run it with Docker (the easy way to share it)
+
+You need only Docker Desktop. Save [docker-compose.yml](docker-compose.yml) into an empty folder, then in that folder:
+
+```powershell
+docker compose up -d
+```
+
+Open `http://localhost:8765`. The browser the app drives runs inside the container; its window appears on the
+Fill tab once you open an application, and you click inside it to sign in, pass robot checks and press Submit.
+
+- **Your data** (profile, answers, files, the browser's logins) lives in a Docker volume on your own computer and
+  survives updates. `docker compose down` keeps it; `docker compose down -v` deletes it for good.
+- **Update:** run `docker compose up -d` again; it pulls the newest image first.
+- **Ports taken?** Put `GAJ_PORT=...` or `GAJ_VIEW_PORT=...` in a file named `.env` beside `docker-compose.yml`.
+- **Before the first image is published**, or to try a change, build from a checkout of this repo instead:
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
+The image is published by GitHub on every merge to `main`. While the repository is private, so is the image:
+each person needs access to it and a `docker login ghcr.io` first, or the package can be made public in GitHub.
+The image holds only the app, never anyone's data.
+
+## Start it without Docker (Windows)
 
 ```powershell
 scripts\start.ps1
@@ -33,6 +58,7 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 | If this is wrong... | Look in |
 |---|---|
 | The browser will not open or attach | `backend/api/` |
+| The container starts but the browser window does not show | `deploy/` and `Dockerfile` |
 | A field on the page is not listed, or its label is read wrong | `backend/ingestion/` |
 | A label should fill from the profile but does not; a dropdown choice is not recognised | `backend/normalization/alias_maps/` (data files, no code) |
 | A field got the wrong value, or was filled when it should not have been | `backend/matching/` |
@@ -52,3 +78,5 @@ Code only imports "upstream" along this chain:
 
 - Backend: `python -m pytest` in `backend/` (install `requirements-dev.txt` and run `playwright install chromium` first).
 - Frontend: `npm ci && npm run build` in `frontend/`, and confirm it prints "built in".
+- Docker: build with the `docker-compose.build.yml` override, open the Fill tab, and fill `backend/tests/pages/generic_form.html`.
+- GitHub Actions runs all three on every pull request, and publishes the image on every merge to `main`.

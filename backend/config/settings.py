@@ -14,6 +14,7 @@ class Settings:
     headless: bool
     browser_path: str
     browser_cdp_url: str
+    browser_view_port: int | None  # set in the Docker container: where its browser screen is shown
 
     @property
     def database_path(self) -> Path:
@@ -50,4 +51,5 @@ def get_settings() -> Settings:
         headless=values.get("GAJ_HEADLESS", "") == "1",
         browser_path=values.get("GAJ_BROWSER_PATH", ""),
         browser_cdp_url=values.get("GAJ_BROWSER_CDP_URL", ""),
+        browser_view_port=int(values["GAJ_BROWSER_VIEW_PORT"]) if values.get("GAJ_BROWSER_VIEW_PORT") else None,
     )

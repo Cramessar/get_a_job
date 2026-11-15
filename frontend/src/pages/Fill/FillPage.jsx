@@ -1,6 +1,9 @@
 import Banner from '../../components/feedback/Banner.jsx';
 import PageHeader from '../../components/layout/PageHeader.jsx';
 import Sheet from '../../components/layout/Sheet.jsx';
+import { readStatus } from '../../api/status.api.js';
+import { useServerData } from '../../hooks/useServerData.js';
+import BrowserView from './components/BrowserView.jsx';
 import FillActions from './components/FillActions.jsx';
 import FillResults from './components/FillResults.jsx';
 import OpenForm from './components/OpenForm.jsx';
@@ -9,6 +12,8 @@ import { useFillSession } from './useFillSession.js';
 export default function FillPage() {
   const session = useFillSession();
   const { application } = session;
+  const { data: status } = useServerData(readStatus);
+  const viewPort = status ? status.browser_view_port : null;
   return (
     <>
       <PageHeader title="Fill an application">
@@ -18,10 +23,11 @@ export default function FillPage() {
       <div className="gj-stack">
         <Banner kind="warn">{session.error}</Banner>
         <Banner>{session.message}</Banner>
-        {!application && <OpenForm busy={session.busy} onOpen={session.open} />}
+        {!application && <OpenForm busy={session.busy} onOpen={session.open} inContainer={Boolean(viewPort)} />}
         {application && (
           <>
             <FillActions session={session} />
+            {viewPort && session.tabOpen && <BrowserView port={viewPort} />}
             {application.report.length > 0
               ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer} />
               : (

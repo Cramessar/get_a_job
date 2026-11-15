@@ -15,7 +15,8 @@ class BrowserApi:
 
     async def open_tab(self, url: str) -> Page:
         context = await self._ready_context()
-        page = await context.new_page()
+        blank = [tab for tab in context.pages if tab.url == "about:blank"]
+        page = blank[0] if blank else await context.new_page()  # reuse the empty tab a new browser starts with
         try:
             await page.goto(url, wait_until="domcontentloaded", timeout=45000)
         except Exception as error:
@@ -47,6 +48,7 @@ class BrowserApi:
                 self._context = await chromium.launch_persistent_context(
                     str(settings.browser_profile_dir), headless=settings.headless,
                     executable_path=settings.browser_path or None, no_viewport=True,
+                    args=["--start-maximized", "--hide-crash-restore-bubble"],
                 )
         except Exception as error:
             raise BrowserUnavailable(_why(error, settings)) from error
