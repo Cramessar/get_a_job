@@ -1,0 +1,75 @@
+/* SPRKT "Sumi" design tokens — ink-wash theme (light = washi paper, dark = sumi ink).
+   Single source of truth. Uses light-dark(), so one definition serves both themes.
+   Theme switch: <html data-theme="light|dark"> overrides the OS setting. No external requests. */
+:root{
+  color-scheme: light dark;
+  /* Surfaces: page is visibly darker than sheets so panels read as separate paper */
+  --page:        light-dark(#E4E4E0, #121315);
+  --sheet:       light-dark(#F8F8F6, #1C1D20);
+  --sheet-quiet: light-dark(#EFEFEC, #25262A);   /* table headers, inset areas */
+  --line:        light-dark(rgba(23,24,27,.14), rgba(236,236,232,.14));
+  --line-strong: light-dark(rgba(23,24,27,.34), rgba(236,236,232,.34));
+  /* Text (all ≥ 4.5:1 on --sheet) */
+  --ink:   light-dark(#17181B, #ECECE8);
+  --ink-2: light-dark(#44464B, #C4C6CA);
+  --ink-3: light-dark(#62656B, #9EA1A7);
+  /* Accents */
+  --sun:        light-dark(#C9301F, #F0624F);    /* vermilion: THE focal point. one per view section */
+  --sun-fill:   #D6382A;                         /* the disc itself */
+  --sakura:     light-dark(#D9647F, #E58AA0);    /* comparison / previous period (graphics only) */
+  --sakura-wash:light-dark(#F7E1E7, #3A2229);    /* hover + selected rows */
+  --focus:      light-dark(#2B5C8A, #8DB8E8);
+  /* Status (always paired with icon + words, never color alone, never inside charts) */
+  --ok:   light-dark(#2F6B3F, #7FC08F);
+  --warn: light-dark(#8A5A06, #E0A63E);
+  --bad:  var(--sun);
+  /* Categorical: cell families (stable identity; see SKILL.md) */
+  --c-aob:       light-dark(#2B5C8A, #5B93CF);
+  --c-aib:       light-dark(#A86F0E, #E0A63E);
+  --c-flib:      light-dark(#23806F, #4DB8A8);
+  --c-breakpack: light-dark(#8660B0, #BE94E2);
+  --c-stl:       light-dark(#3F97B8, #8FD3E8);
+  --c-mib:       light-dark(#A9583A, #D07F5E);
+  --c-other:     light-dark(#85878D, #7C7E84);   /* "Other" bucket and Unclassified (hatched) */
+  /* Single-hue ramp for sites, ranks and magnitude (light → strong) */
+  --ramp-1: light-dark(#D3DEEA, #26384D); --ramp-2: light-dark(#A9C0D8, #34527A);
+  --ramp-3: light-dark(#7A9DC0, #4A74A8); --ramp-4: light-dark(#4F7BA8, #6A97CC);
+  --ramp-5: light-dark(#2B5C8A, #8DB8E8);
+  /* Type */
+  --font-ui: Inter, "Hiragino Sans", "Yu Gothic UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:28px; --fs-2xl:40px;
+  /* Space + shape */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-sheet:3px; --r-control:4px;
+  --shadow-overlay: 0 8px 28px rgba(0,0,0,.28);   /* tooltips + dialogs only; sheets have no shadow */
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media print{:root{color-scheme:light}}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 var(--font-ui);font-variant-numeric:tabular-nums}
+h1,h2{font-family:var(--font-display);font-weight:600;letter-spacing:0;margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--sun)}
+
+/* Core pieces, prefix sx- */
+.sx-sheet{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-sheet);padding:var(--s5);min-width:0}
+.sx-sheet h3{font:600 var(--fs-md)/1.3 var(--font-ui);margin:0 0 var(--s1)}
+.sx-sub{color:var(--ink-3);font-size:var(--fs-sm);margin:0 0 var(--s4)}
+.sx-sun{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--sun-fill);vertical-align:baseline}
+.sx-rule{height:2px;border:0;background:linear-gradient(90deg,var(--ink) 0,var(--ink) 18%,transparent 100%);opacity:.55;margin:var(--s5) 0}
+.sx-hero{background:radial-gradient(120% 140% at 85% -20%,#4A4C52 0,#26272B 45%,#17181B 100%);color:#ECECE8;padding:var(--s6) 0}
+.sx-kpi{border-top:2px solid var(--ink);padding-top:var(--s3)}
+.sx-kpi .v{font:600 var(--fs-xl)/1.1 var(--font-ui)} .sx-kpi .l{color:var(--ink-2);font-size:var(--fs-sm)} .sx-kpi .n{color:var(--ink-3);font-size:var(--fs-xs)}
+.sx-chip{border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:var(--r-control);padding:var(--s1) var(--s3);font:inherit;font-size:var(--fs-sm)}
+.sx-chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.sx-banner{border-left:3px solid var(--ink);background:var(--sheet-quiet);padding:var(--s3) var(--s4);border-radius:0 var(--r-sheet) var(--r-sheet) 0}
+.sx-banner.warn{border-left-color:var(--warn)}
+.sx-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.sx-table th{background:var(--sheet-quiet);font-weight:600;text-align:left;padding:var(--s3);border-bottom:1px solid var(--line-strong)}
+.sx-table td{padding:var(--s3);border-bottom:1px solid var(--line)} .sx-table .num{text-align:right}
+.sx-table tbody tr:hover{background:var(--sakura-wash)}
+.sx-hatch{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.55) 3px 5px)} /* Unclassified / unknown */

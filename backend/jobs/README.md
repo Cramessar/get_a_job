@@ -1,0 +1,7 @@
+# jobs
+
+**What lives here:** A fill run from start to finish: `fill_session_jobs.py` tracks open application tabs, `fill_page_jobs.py` runs read, decide, type, record.
+
+**Look here when:** A fill stops halfway, loses its tab, or does not remember what you typed.
+
+**Does not belong here:** The reading, deciding and typing themselves; jobs only coordinate the other folders.

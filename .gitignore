@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+dist/
+build/
+# Your saved profile, answers, résumé files and browser logins live here. Never commit them.
+data/*
+!data/README.md

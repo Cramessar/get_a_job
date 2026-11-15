@@ -1,0 +1,20 @@
+# Known issues and limits
+
+Found while building the first version (November 2026).
+
+- **Opera is untested.** Attaching to a running browser works with Chromium. Opera should behave the same but nobody has run it.
+- **`scripts/start.ps1` and `update.ps1` are untested.** They were written on Linux, where PowerShell was not available.
+- **Custom dropdowns that are not text boxes are not seen.** Type-to-search dropdowns (Greenhouse) work. Button-style dropdowns and date pickers built from plain `div`s (Workday, some Ashby forms) are not listed in the results at all.
+- **Repeating sections are not filled.** "Add another job" or "Add education" sections (Workday, iCIMS) are left for you. Work history and education are stored and ready for when adapters for those systems are added.
+- **Rich text boxes are not seen.** Only real text boxes and text areas are read.
+- **Lever attaches trigger an upload.** Lever reads a résumé as soon as it is attached, before you submit. That is the site's behaviour, not the app's.
+- **A learned answer is keyed by the label alone.** A vague label such as "Other" or "Please explain", once learned, fills the same answer wherever that exact label appears. Delete such answers in the Answers tab.
+- **The dropdown value shown is the saved wording**, not the wording of the choice that was picked ("Decline to answer" may have picked "Decline To Self Identify"). The page shows the real choice.
+- **Company and role are read only on Greenhouse and Lever.** Elsewhere they stay empty until you type them in the tracker.
+- **Site adapters were checked against one live posting each** (made-up data, nothing submitted) plus saved test pages. Other employers' forms on the same systems may differ.
+- **The GitHub workflows have not run yet.** `ci.yml` and `publish.yml` were written but only run once pushed; the first run may need a fix.
+- **Docker was tested on Linux only.** The image builds, starts healthy, fills a form, and keeps data across a kill and restart there. Docker Desktop on Windows has not been tried.
+- **Docker: pasting into the browser window is clumsy.** Text copied on your computer has to go through the clipboard button in the panel at the left edge of the browser view. Typing works normally.
+- **Docker: the browser view has no password.** It is published to this computer only (`127.0.0.1`), so other machines cannot reach it, but any program on this computer can.
+- **Docker: Opera is not an option.** The container uses its own Chromium. Opera needs the non-Docker start.
+- **The image is about 2 GB**, most of it the browser and its system libraries.
