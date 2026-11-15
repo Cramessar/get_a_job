@@ -7,6 +7,7 @@ import BrowserView from './components/BrowserView.jsx';
 import FillActions from './components/FillActions.jsx';
 import FillResults from './components/FillResults.jsx';
 import OpenForm from './components/OpenForm.jsx';
+import { Essentials, Welcome } from './components/Welcome.jsx';
 import { useFillSession } from './useFillSession.js';
 
 export default function FillPage() {
@@ -16,14 +17,13 @@ export default function FillPage() {
   const viewPort = status ? status.browser_view_port : null;
   return (
     <>
-      <PageHeader title="Fill an application">
-        Paste the address of an application. The app opens it in its browser window, fills what your profile and
-        saved answers cover, and shows you every field. It never presses Submit: you do, after checking the page.
-      </PageHeader>
+      {application ? <PageHeader title="Review your application">
+        Fill from your saved details, check every field, and submit when you’re ready. You’re in control of the final step.
+      </PageHeader> : <Welcome />}
       <div className="gj-stack">
         <Banner kind="warn">{session.error}</Banner>
         <Banner>{session.message}</Banner>
-        {!application && <OpenForm busy={session.busy} onOpen={session.open} inContainer={Boolean(viewPort)} />}
+        {!application && <><OpenForm busy={session.busy} onOpen={session.open} inContainer={Boolean(viewPort)} /><Essentials /></>}
         {application && (
           <>
             <FillActions session={session} />
@@ -41,3 +41,4 @@ export default function FillPage() {
     </>
   );
 }
+

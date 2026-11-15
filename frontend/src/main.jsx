@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router';
 import App from './App.jsx';
 import './theme/tokens.css';
 import './theme/app.css';
+import './theme/fill.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,3 +14,4 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 );
+

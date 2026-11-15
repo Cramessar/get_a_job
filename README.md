@@ -1,5 +1,7 @@
 # Get a job
 
+**Less paperwork. More possibility.**
+
 A local app that fills out job applications from information you load once. It opens the application in a
 browser window it controls, fills what your profile and saved answers cover, and shows you what it did with
 every field. It never presses Submit, and everything you save stays on this computer.
@@ -13,7 +15,7 @@ docker compose up -d
 ```
 
 Open `http://localhost:8765`. The browser the app drives runs inside the container; its window appears on the
-Fill tab once you open an application, and you click inside it to sign in, pass robot checks and press Submit.
+Apply tab once you open an application, and you click inside it to sign in, pass robot checks and press Submit.
 
 - **Your data** (profile, answers, files, the browser's logins) lives in a Docker volume on your own computer and
   survives updates. `docker compose down` keeps it; `docker compose down -v` deletes it for good.
@@ -37,7 +39,7 @@ scripts\start.ps1
 
 The first run installs what it needs; after that it starts in a few seconds and opens `http://127.0.0.1:8765`.
 You need Python 3.12+ and Node.js 22+. Then: fill in **Profile**, add a résumé in **Documents**, and paste an
-application address into **Fill**.
+application address into **Apply**.
 
 By default the app uses its own Chromium window, which remembers your logins. To use Opera instead, see
 `.env.example`. Attaching to Opera has not been tested yet; attaching to Chromium has.
@@ -94,5 +96,10 @@ Code only imports "upstream" along this chain:
 
 - Backend: `python -m pytest` in `backend/` (install `requirements-dev.txt` and run `playwright install chromium` first).
 - Frontend: `npm ci && npm run build` in `frontend/`, and confirm it prints "built in".
-- Docker: build with the `docker-compose.build.yml` override, open the Fill tab, and fill `backend/tests/pages/generic_form.html`.
+- Docker: build with the `docker-compose.build.yml` override, open the Apply tab, and fill `backend/tests/pages/generic_form.html`.
 - GitHub Actions runs all three on every pull request, and publishes the image on every merge to `main`.
+
+
+## Brand and design
+
+The first brand direction pairs warm paper surfaces, charcoal ink and a vermilion next-move mark with clear application guidance. See [the brand guide](docs/BRAND.md) for positioning, voice, palette and accessibility principles.

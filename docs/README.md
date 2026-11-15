@@ -5,3 +5,5 @@
 **Look here when:** You want to know what a result means or whether a limit is already known.
 
 **Does not belong here:** Code.
+
+Brand direction, voice, palette and UI principles: [BRAND.md](BRAND.md).

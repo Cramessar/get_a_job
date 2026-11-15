@@ -29,7 +29,7 @@ export default function ApplicationsPage() {
       <div className="gj-stack">
         <Banner kind="warn">{error}</Banner>
         <Sheet title="Tracker" sub="Newest first. Company, role and notes save when you click away from the box.">
-          {rows && rows.length === 0 && <p className="gj-empty">No applications yet. Open one from the Fill tab and it will appear here.</p>}
+          {rows && rows.length === 0 && <p className="gj-empty">No applications yet. Open one from the Apply tab and it will appear here.</p>}
           {rows && rows.length > 0 && (
             <div className="gj-scroll">
               <table className="sx-table gj-stacked">
@@ -77,3 +77,4 @@ export default function ApplicationsPage() {
     </>
   );
 }
+
