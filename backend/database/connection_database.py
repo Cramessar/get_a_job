@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from config.settings import get_settings
 from database.schema_database import ADDED_COLUMNS, SCHEMA
+from database.answer_migration import migrate_answers
 
 
 def now_text() -> str:
@@ -22,6 +23,7 @@ def connect():
     for table, column, kind in ADDED_COLUMNS:
         if column not in {row["name"] for row in connection.execute(f"PRAGMA table_info({table})")}:
             connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+    migrate_answers(connection)
     try:
         yield connection
         connection.commit()

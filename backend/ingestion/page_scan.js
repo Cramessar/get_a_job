@@ -1,7 +1,7 @@
 // Runs inside the application page. Finds every form control a person could fill, works out
 // its label, and tags it with data-gaj-field so the filler can find it again.
 // Never reads password fields or hidden inputs.
-() => {
+({ privateFields = [] } = {}) => {
   const SKIP_TYPES = new Set(['hidden', 'password', 'submit', 'button', 'reset', 'image', 'search']);
   const TEXT_REMOVE = 'input,select,textarea,button,script,style,option,[aria-hidden="true"],[data-gaj-option]';
   const clean = (s) => (s || '').replace(/[*✱]/g, ' ').replace(/\s+/g, ' ').trim(); // drops required-field stars
@@ -9,7 +9,7 @@
   window.__gajNext = window.__gajNext || 1;
 
   const collect = (root, out) => {
-    root.querySelectorAll('input,select,textarea').forEach((el) => out.push(el));
+    root.querySelectorAll('input,select,textarea,[role="combobox"],[contenteditable="true"]').forEach((el) => out.push(el));
     root.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) collect(el.shadowRoot, out); });
     return out;
   };
@@ -64,7 +64,9 @@
   };
   const usable = (el) => {
     const type = (el.getAttribute('type') || '').toLowerCase();
-    if (SKIP_TYPES.has(type) || el.disabled || el.readOnly) return false;
+    if ((SKIP_TYPES.has(type) && el.getAttribute('role') !== 'combobox') || el.disabled || el.readOnly) return false;
+    const metadata = [ownLabel(el), el.id, el.name, el.autocomplete, type].join(' ').toLowerCase().replace(/[_-]/g, ' ');
+    if (privateFields.some((word) => metadata.includes(word))) return false;
     if (el.closest('[aria-hidden="true"]')) return false;
     if (type === 'file') return true; // upload inputs are often hidden behind a button
     const seen = ['radio', 'checkbox'].includes(type) ? el.parentElement : el;
@@ -103,7 +105,7 @@
       fields.push({ el, type });
     }
   }
-  return fields.map((entry) => {
+  const result = fields.map((entry) => {
     if (entry.group) {
       const els = groups.get(entry.group);
       const options = els.map((el) => ({ option_id: tag(el), label: optionLabel(el), value: el.value, selected: el.checked }));
@@ -131,12 +133,28 @@
       field.options = [...el.options].map((o, i) => ({ option_id: String(i), label: clean(o.textContent), value: o.value, selected: o.selected }))
         .filter((o, i) => !el.options[i].disabled);
       const picked = el.selectedOptions[0];
-      field.current_value = picked && picked.value !== '' && el.selectedIndex > 0 ? clean(picked.textContent) : '';
+      field.current_value = picked && picked.value !== '' && !picked.disabled ? clean(picked.textContent) : '';
       return field;
     }
     const isCombo = el.getAttribute('role') === 'combobox' || el.getAttribute('aria-autocomplete') === 'list';
     const field = base(el, tagName === 'textarea' ? 'textarea' : (isCombo ? 'combobox' : 'text'), label);
-    field.current_value = isCombo ? (chosenInWidget(el) || el.value) : el.value;
+    const nativeText = el.matches('input,textarea');
+    const shown = isCombo ? chosenInWidget(el) : '';
+    const value = nativeText ? el.value : clean(el.textContent);
+    const placeholder = /^(select|select one|select\.\.\.|choose|choose one|please select)$/i.test(value || '');
+    field.current_value = isCombo ? (shown || (placeholder ? '' : value)) : value;
+    field.choice_confirmed = !isCombo || Boolean(shown) || (!nativeText && !placeholder)
+      || (el.getAttribute('aria-expanded') === 'false' && Boolean(value));
     return field;
   });
+  const seen = new Map();
+  for (const field of result) {
+    const key = clean(field.label).toLowerCase();
+    if (!seen.has(key)) seen.set(key, []);
+    seen.get(key).push(field);
+  }
+  for (const same of seen.values()) {
+    if (same.length > 1) same.forEach((field, index) => { field.context_key = String(index + 1); });
+  }
+  return result;
 }

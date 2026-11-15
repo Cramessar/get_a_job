@@ -24,6 +24,8 @@ class PageField(BaseModel):
     html_id: str = ""
     html_name: str = ""
     autocomplete: str = ""
+    choice_confirmed: bool = True
+    context_key: str = ""  # disambiguates repeated labels on the same application page
     required: bool = False
     current_value: str = ""
     options: list[FieldOption] = []

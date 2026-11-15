@@ -9,3 +9,7 @@
 `resume_profile_ingest.py`, `resume_entries_ingest.py`, and `resume_dates_ingest.py` produce local,
 editable import candidates from extracted text. They never save to Profile or call an AI API. Section
 headings and vocabulary live in `normalization/alias_maps/resume_sections.json`. Dates retain precision.
+
+`page_capture.js` observes trusted form edits, dropdown selection and navigation boundaries. It shares
+labels and grouping with the scanner; it does not log keys, inspect passwords or submit forms.
+The scanner also recognises button-style comboboxes and disambiguates repeated labels.

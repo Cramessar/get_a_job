@@ -127,3 +127,24 @@ Code only imports "upstream" along this chain:
 ## Brand and design
 
 The first brand direction pairs warm paper surfaces, charcoal ink and a vermilion next-move mark with clear application guidance. See [the brand guide](docs/BRAND.md) for positioning, voice, palette and accessibility principles.
+
+### Answers that improve the next application
+
+Type, paste, choose a dropdown option, or change a checkbox in the application window. The app now
+remembers those edits automatically, even before the first fill and when you move to another page.
+The **Learning as you go** panel shows the latest saved answer and lets you pause saving.
+
+- Common personal details update **Profile**, so known label variants can reuse them.
+- Other responses appear in **Saved answers** with their origin and reuse context. Corrections update
+  the saved answer. Editing a saved response preserves its context.
+- Employer/role-specific questions and repeated history fields stay with the current application.
+  Existing saved answers are preserved. Similar wording remains a suggestion, never a guessed fill.
+- **Fill this page** reuses matching answers and leaves populated fields alone. **Save answers now**
+  flushes pending edits if needed; you do not need to click it routinely.
+- Passwords, verification codes and other recognised secret controls are excluded. Files are handled
+  by the upload panel. Untouched page defaults and values filled by the app are not automatically learned.
+
+The recorder supports ordinary inputs, textareas, native choices, common searchable/button dropdowns,
+open shadow roots, application frames and popup tabs. A site with an unlabelled or inaccessible custom
+control may still need a site adapter. Clearing a field does not delete a previously saved answer;
+use Profile or Saved answers to remove stored information. All saved information remains in local data.

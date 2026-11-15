@@ -60,9 +60,12 @@ def _plan_file(field: PageField, documents: dict, site_key: str | None) -> Plan:
 def _find_value(field, values, answers, site_key, typed_answer) -> Plan:
     if typed_answer is not None:
         return Plan("fill", typed_answer, "Typed in the app")
+    answers = [a for a in answers if a.get("context_key", "") == field.context_key]
     saved = exact_answer(field.label, answers)
     if saved:
         return Plan("fill", saved["answer"], "Saved answer")
+    if field.context_key:
+        return Plan("blank", note="This repeated field needs its own answer; a general profile value may describe a different entry.")
     key = site_key or key_for_autocomplete(field.autocomplete) or key_for_label(field.label)
     if key:
         if values.get(key):

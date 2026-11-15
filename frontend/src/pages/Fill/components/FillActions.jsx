@@ -13,7 +13,7 @@ export default function FillActions({ session }) {
         <>
           <div className="gj-row">
             <button className="gj-btn" disabled={working} onClick={session.fill}>{busy || 'Fill this page'}</button>
-            <button className="gj-btn ghost" disabled={working || application.report.length === 0} onClick={session.learn}>Save what I typed on the page</button>
+            <button className="gj-btn ghost" disabled={working} onClick={session.learn}>Save answers now</button>
             <button className="gj-btn ghost" disabled={working || application.status !== 'started'} onClick={session.markSubmitted}>I submitted it</button>
             <button className="gj-btn ghost" disabled={working} onClick={session.startOver}>Fill a different application</button>
           </div>
@@ -36,3 +36,4 @@ export default function FillActions({ session }) {
     </Sheet>
   );
 }
+

@@ -5,3 +5,6 @@
 **Look here when:** A label should fill from the profile but does not, or a dropdown choice is not recognised.
 
 **Does not belong here:** Code.
+
+`learning_rules.json` defines private-field exclusions and question wording that needs an application
+context. Add vocabulary here instead of embedding new question strings in Python or JavaScript.

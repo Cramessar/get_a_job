@@ -82,11 +82,11 @@ async def test_what_the_owner_typed_on_the_page_is_learned(filled_vault):
     await page.fill("#fav", "SUMIFS")
     await page.check('[name="agree"]')
     learned = await fill_page_jobs.learn_from_page(result["id"])
-    assert learned["learned"] == 2
+    assert fill_session_jobs.get_session(result["id"]).learning.saved >= 2
     saved = {a["question"]: a for a in answers_database.list_answers()}
     assert saved["What is your favourite spreadsheet function?"]["answer"] == "SUMIFS"
     assert saved["I agree to the privacy policy"]["answer"] == "Yes"
-    assert saved["I agree to the privacy policy"]["source"] == "Learned on example.com"
+    assert saved["I agree to the privacy policy"]["source"] == "Automatically learned on example.com"
     again, rows, page = await run("https://example.com/apply")
     assert await page.input_value("#fav") == "SUMIFS" and await page.is_checked('[name="agree"]')
 

@@ -55,10 +55,11 @@ export function useFillSession() {
     learn: () => run('Reading the page', async () => {
       const updated = show(await learnFromPage(id));
       setMessage(updated.learned === 0
-        ? 'Nothing new to save: the fields the app left for you are still empty on the page.'
+        ? 'Your recorded answers are up to date. New edits save automatically.'
         : `Saved ${updated.learned} ${updated.learned === 1 ? 'answer' : 'answers'} for next time.`);
     }),
     markSubmitted: () => run('Saving', async () => show(await changeApplication(id, { status: 'submitted' }))),
     startOver: () => { setApplication(null); setTabOpen(false); setParams({}); },
   };
 }
+

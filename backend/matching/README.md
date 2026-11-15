@@ -5,3 +5,7 @@
 **Look here when:** A field got the wrong value, or was filled when it should have been left alone.
 
 **Does not belong here:** Anything that touches the browser or the database.
+
+`learning_rules.py` routes deliberate edits to Profile or the answer bank. Employer/role wording and
+repeated entries stay application-specific. Data for excluded controls and scope rules is kept in
+`normalization/alias_maps/learning_rules.json`. Similar questions still require review.

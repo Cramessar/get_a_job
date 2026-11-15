@@ -8,3 +8,8 @@
 
 `upload_api.py` holds the embedded browser's pending file chooser. It waits for an explicit user choice,
 binds the request to the originating page/input, rejects stale requests, and preserves selected files.
+
+`learning_api.py` installs the application-session edit recorder. It receives complete field values,
+keeps the latest edit during its short debounce, saves independently of page navigation, and suppresses
+recording while the app fills. Password and verification controls are excluded. Status exposes saving,
+paused and error states to the outer UI.
