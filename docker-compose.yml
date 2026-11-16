@@ -17,9 +17,12 @@ services:
     restart: unless-stopped
     environment:
       GAJ_BROWSER_VIEW_PORT: ${GAJ_VIEW_PORT:-6080}
-      # Only for writing cover letters. Put ANTHROPIC_API_KEY=... in a ".env" file beside this one; never in this file.
+      # Optional. AI assistants are normally set up in the app's AI assistant tab; a Claude key given here also works.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GAJ_LETTER_MODEL: ${GAJ_LETTER_MODEL:-claude-opus-5-5}
+    extra_hosts:
+      # Lets the app reach an assistant running on your own computer (Ollama, LM Studio) from inside the container.
+      - "host.docker.internal:host-gateway"
     ports:
       # 127.0.0.1 keeps the app and its browser screen reachable from this computer only.
       - "127.0.0.1:${GAJ_PORT:-8765}:8765"

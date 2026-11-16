@@ -1,8 +1,8 @@
 # api
 
-**What lives here:** One file per outside service: `browser_api.py` (the browser the app drives) and `claude_api.py` (Anthropic's Claude, which writes cover letters).
+**What lives here:** One file per outside service: `browser_api.py` (the browser the app drives) and the AI assistant connections: `claude_api.py` (Anthropic's Claude), `openai_compatible_api.py` (OpenAI, Ollama and any server that speaks the same format) and `command_api.py` (Claude Code and Codex run as a command).
 
-**Look here when:** The browser will not open, or Claude cannot be reached or rejects the key.
+**Look here when:** The browser will not open, or an AI assistant cannot be reached or rejects the key.
 
 **Does not belong here:** Reading forms, deciding values, writing rules.
 

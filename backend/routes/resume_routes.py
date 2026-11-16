@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, UploadFile
 
 from database import documents_database, profile_database, resume_import_database
+from jobs import resume_reading_jobs
 from ingestion.resume_profile_ingest import parse_resume
 from ingestion.resume_text_ingest import resume_text
 from models.resume_models import ResumeImport
@@ -37,6 +38,17 @@ async def upload_resume(file: UploadFile):
 @router.post("/import")
 def import_resume(payload: ResumeImport):
     return resume_import_database.import_profile(payload, {box.key for box in catalog() if not box.derived})
+
+
+@router.post("/{document_id}/assistant")
+def read_with_assistant(document_id: int):
+    """Sends the résumé's text to the AI assistant in use. Nothing is saved; the result is for review."""
+    try:
+        result = resume_reading_jobs.read_with_assistant(document_id)
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
+    result["existing_facts"] = profile_database.all_facts()
+    return result
 
 
 @router.get("/{document_id}")

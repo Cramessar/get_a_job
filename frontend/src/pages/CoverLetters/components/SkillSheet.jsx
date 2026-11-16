@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router';
 import Banner from '../../../components/feedback/Banner.jsx';
 import Sheet from '../../../components/layout/Sheet.jsx';
 
@@ -21,7 +22,7 @@ export default function SkillSheet({ letters }) {
       )}
       {!skill.key_set && (
         <Banner kind="warn">
-          Writing needs a Claude API key. Add a line ANTHROPIC_API_KEY=your-key to the .env file beside the app, then restart it.
+          Writing needs an AI assistant. <Link to="/assistant">Set one up in the AI assistant tab</Link>, then come back here.
         </Banner>
       )}
       <form className="gj-row" onSubmit={upload} style={{ marginTop: 'var(--s3)' }}>

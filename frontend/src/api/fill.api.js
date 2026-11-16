@@ -9,3 +9,4 @@ export const answerField = (id, fieldId, answer) => request(`/fill/${id}/answer`
 
 export const readLearning = (id) => request(`/fill/${id}/learning`);
 export const changeLearning = (id, enabled) => request(`/fill/${id}/learning`, { method: 'PUT', body: { enabled } });
+export const draftAnswer = (id, fieldId) => request(`/fill/${id}/draft`, { method: 'POST', body: { field_id: fieldId } });

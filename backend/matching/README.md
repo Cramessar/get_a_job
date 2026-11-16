@@ -9,3 +9,5 @@
 `learning_rules.py` routes deliberate edits to Profile or the answer bank. Employer/role wording and
 repeated entries stay application-specific. Data for excluded controls and scope rules is kept in
 `normalization/alias_maps/learning_rules.json`. Similar questions still require review.
+
+`answer_draft.py` decides which questions may get an AI draft, what the assistant is asked, and the check a draft goes through before it is shown.

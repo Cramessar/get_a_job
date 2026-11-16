@@ -1,0 +1,8 @@
+{
+  "_how_this_works": "Questions the AI assistant must never draft, because only the applicant knows the answer. A question containing any of these wordings gets no draft. Safe to edit without touching code.",
+  "facts_only_you_know": ["salary", "compensation", "pay", "rate", "start date", "notice period", "available to start", "when can you start",
+    "phone", "address", "zip", "postal", "date", "sponsorship", "visa", "authorized", "authorised", "eligible", "citizen", "citizenship",
+    "work permit", "clearance", "gender", "pronouns", "race", "ethnicity", "hispanic", "veteran", "disability", "age", "birth",
+    "reference", "references", "referred", "referral", "how did you hear", "relative", "related to", "criminal", "convicted", "felony",
+    "drug test", "background check", "relocate", "relocation", "signature", "full name", "legal name"]
+}

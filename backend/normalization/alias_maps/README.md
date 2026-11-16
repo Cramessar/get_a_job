@@ -8,3 +8,5 @@
 
 `learning_rules.json` defines private-field exclusions and question wording that needs an application
 context. Add vocabulary here instead of embedding new question strings in Python or JavaScript.
+
+`draft_rules.json`: wordings of questions only the applicant can answer, which the AI assistant never drafts.

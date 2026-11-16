@@ -7,3 +7,4 @@ export function uploadResume(file) {
 }
 export const previewResume = (id) => request(`/resume/${id}`);
 export const importResume = (draft) => request('/resume/import', { method: 'POST', body: draft });
+export const readResumeWithAssistant = (id) => request(`/resume/${id}/assistant`, { method: 'POST' });

@@ -5,6 +5,7 @@ import pytest
 from docx import Document
 
 from api import claude_api
+from config.settings import get_settings
 from database import applications_database, documents_database, letters_database, profile_database, skills_database
 from ingestion.resume_text_ingest import resume_text
 from jobs import cover_letter_jobs
@@ -16,9 +17,11 @@ class FakeClaude:
 
     def __init__(self, monkeypatch, *replies):
         self.replies, self.calls = list(replies), []
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")  # makes Claude the assistant in use; the call itself is replaced
+        get_settings.cache_clear()
         monkeypatch.setattr(claude_api, "ask_claude", self.ask)
 
-    def ask(self, system, messages):
+    def ask(self, system, messages, **connection):
         self.calls.append({"system": system, "messages": json.loads(json.dumps(messages, default=str))})
         answer = self.replies.pop(0)
         text = answer if isinstance(answer, str) else json.dumps(answer)
@@ -111,5 +114,5 @@ def test_missing_pieces_are_reported_plainly(monkeypatch):
         cover_letter_jobs.write_letter(created["id"])
     applications_database.update_application(created["id"], {"posting_text": "A job."})
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    with pytest.raises(cover_letter_jobs.LetterProblem, match="No Claude API key"):
+    with pytest.raises(cover_letter_jobs.LetterProblem, match="No AI assistant is set up"):
         cover_letter_jobs.write_letter(created["id"])

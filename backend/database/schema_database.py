@@ -75,6 +75,14 @@ CREATE TABLE IF NOT EXISTS cover_letters (
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS assistant_connections (
+    kind TEXT PRIMARY KEY,
+    api_key TEXT NOT NULL DEFAULT '',
+    model TEXT NOT NULL DEFAULT '',
+    address TEXT NOT NULL DEFAULT '',
+    in_use INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL
+);
 """
 
 # Columns added after the first version. Each is added to an older database the first time it opens.

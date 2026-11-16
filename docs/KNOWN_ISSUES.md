@@ -23,7 +23,6 @@ Found while building the first version (November 2026).
 - **Docker: the browser view has no password.** It is published to this computer only (`127.0.0.1`), so other machines cannot reach it, but any program on this computer can.
 - **Docker: Opera is not an option.** The container uses its own Chromium. Opera needs the non-Docker start.
 - **The image is about 2 GB**, most of it the browser and its system libraries.
-- **Cover letters have not been written by the real Claude API yet.** No API key was available while building. The whole path was run against a local stand-in for the API that returned the skill's own approved example; the request shape, checks, editing and Word file all worked. The first real letter is the real test.
 - **The app cannot check that a letter's Word file fits one page.** A 370-word test letter rendered to one page with the skill's layout. Open the file once before attaching it.
 - **Only one writing skill is loaded at a time**, and the repository ships none: every person supplies their own.
 - **Reading the posting from the browser tab copies all visible text on the page**, including menus and the application form. Lever's application page does not show the posting at all; paste it instead.
@@ -34,3 +33,13 @@ Found while building the first version (November 2026).
 - **A heading inside a PDF résumé is recognised by its wording only.** Word files mark headings and list bullets by style, so they read reliably. A PDF heading the reader does not know (a short line with none of the section names in `resume_sections.json`) stays inside the job above it; fix it on the review screen or add the wording to that file.
 - **A current job with no dates on the résumé is imported with a blank start date.** The review screen warns about it; the date is never guessed.
 - **An answer that differs from Profile stays with that one application.** If you want it everywhere, change it in Profile.
+- **AI assistant connections were checked unevenly.** Claude Code was run for real and wrote a letter that passed the checks. The Claude and OpenAI key connections, Ollama and other servers were checked only against a local stand-in server, and Codex only against a stand-in command; its command-line options are from memory and may need correcting in `assistant_kinds.json`.
+- **API keys are stored as plain text in the data folder.** Anyone with access to this computer's files, or a copy of the Docker volume, can read them. Do not share the data folder.
+- **Command-line assistants do not work in Docker.** The container cannot reach Claude Code or Codex installed on your computer.
+- **Ollama in Docker** is reached at `host.docker.internal`. Ollama must be listening for connections from outside itself (`OLLAMA_HOST=0.0.0.0`), which is not its default.
+- **Small local models often fail the letter checks.** The app refuses a letter that is not valid for the skill after two tries, which is the right outcome but can be frustrating. Larger models do better.
+- **The AI résumé reading keeps only exact wording.** If the assistant rewords a bullet or fixes a typo, that line is left out and counted in the note at the top of the review screen. Entries it reads have no "Compare with résumé text" panel; the full text is at the bottom of the screen.
+- **A draft answer cannot be fully verified.** The app confirms the quotes the assistant cites and flags figures that are not in your saved information, but it cannot check every sentence. Read each draft before using it.
+- **Drafts are for written questions only.** Dropdowns, yes/no questions and anything on the "only you know" list get no draft, which sometimes refuses a question the assistant could have answered. Edit `draft_rules.json` to loosen it.
+- **Drafts have little to say about "why this company"** unless the job posting is saved for the application (Cover letters tab) and your own reasons are in a saved answer. The assistant is told not to invent motivations, and in testing it declined instead.
+- **Both AI features were run for real through Claude Code only**, with a made-up résumé. Other assistants were not tried on them.

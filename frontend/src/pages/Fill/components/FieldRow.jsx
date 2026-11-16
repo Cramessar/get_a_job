@@ -1,11 +1,28 @@
 import { useState } from 'react';
+import DraftNotes from './DraftNotes.jsx';
 
 // One field from the page. Blank and flagged fields get a box to answer them from here.
-export default function FieldRow({ row, status, busy, canFill, onAnswer }) {
+export default function FieldRow({ row, status, busy, canFill, onAnswer, assistant, onDraft }) {
   const [text, setText] = useState('');
+  const [draft, setDraft] = useState(null); // the assistant's last draft for this field, or { problem }
+  const [drafting, setDrafting] = useState(false);
   const needsYou = row.status === 'blank' || row.status === 'check';
   const answerable = needsYou && canFill && row.kind !== 'file';
+  // A known profile fact (phone, GitHub URL) is yours to give, so no draft is offered for it.
+  const written = (row.kind === 'text' || row.kind === 'textarea') && !row.profile_key;
   const submit = (event) => { event.preventDefault(); onAnswer(row.field_id, text); };
+  const askForDraft = async () => {
+    setDrafting(true);
+    try {
+      const result = await onDraft(row.field_id);
+      setDraft(result);
+      if (result.answer) setText(result.answer); // into the box to read and edit, not onto the page
+    } catch (problem) {
+      setDraft({ problem: problem.message });
+    } finally {
+      setDrafting(false);
+    }
+  };
   return (
     <tr>
       <td>
@@ -26,11 +43,18 @@ export default function FieldRow({ row, status, busy, canFill, onAnswer }) {
         )}
         {answerable && (
           <form className="gj-row" onSubmit={submit}>
-            <input className="gj-input" style={{ flex: '1 1 140px' }} aria-label={`Answer for ${row.label}`} placeholder="Your answer"
-              value={text} onChange={(event) => setText(event.target.value)} required />
+            {row.kind === 'textarea' || text.length > 80
+              ? <textarea className="gj-input" style={{ flex: '1 1 100%' }} rows={5} aria-label={`Answer for ${row.label}`} placeholder="Your answer"
+                  value={text} onChange={(event) => setText(event.target.value)} required />
+              : <input className="gj-input" style={{ flex: '1 1 140px' }} aria-label={`Answer for ${row.label}`} placeholder="Your answer"
+                  value={text} onChange={(event) => setText(event.target.value)} required />}
             <button className="gj-btn ghost" disabled={busy}>Fill and save</button>
+            {assistant && written && (
+              <button type="button" className="gj-btn ghost" disabled={busy || drafting} onClick={askForDraft}>{drafting ? 'Drafting…' : 'Draft with AI'}</button>
+            )}
           </form>
         )}
+        {draft && <DraftNotes draft={draft} />}
       </td>
       <td>{row.source || '–'}</td>
     </tr>

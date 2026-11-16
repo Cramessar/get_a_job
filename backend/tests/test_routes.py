@@ -62,7 +62,10 @@ def test_letter_can_be_edited_and_editing_unlinks_the_word_file(monkeypatch):
     from database import applications_database
     from tests.skill_sample import reply, skill_bytes
     client.post("/api/skill", files={"file": ("s.json", skill_bytes())})
-    monkeypatch.setattr(claude_api, "ask_claude", lambda system, messages: claude_api.Reply(json.dumps(reply()), [], "m"))
+    from config.settings import get_settings
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    get_settings.cache_clear()
+    monkeypatch.setattr(claude_api, "ask_claude", lambda system, messages, **connection: claude_api.Reply(json.dumps(reply()), [], "m"))
     app_id = applications_database.create_application("https://example.com/j")["id"]
     client.put(f"/api/letters/{app_id}/posting", json={"posting_text": "Analyst wanted.", "letter_notes": ""})
     letter = client.post(f"/api/letters/{app_id}/write").json()
