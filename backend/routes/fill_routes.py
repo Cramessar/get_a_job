@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from api.browser_api import BrowserUnavailable
 from database import applications_database
-from jobs import answer_draft_jobs, fill_page_jobs, fill_session_jobs, upload_jobs
+from jobs import answer_draft_jobs, fill_page_jobs, fill_proposal_jobs, fill_session_jobs, upload_jobs
 from models.vault_models import FieldAnswer, OpenRequest
 from routes.documents_routes import LARGEST_FILE
 
@@ -99,6 +99,21 @@ class DraftRequest(BaseModel):
 async def draft_answer(application_id: int, body: DraftRequest):
     """Asks the AI assistant for a draft. Nothing is typed into the page or saved by this call."""
     return await _run(asyncio.to_thread(answer_draft_jobs.draft_answer, application_id, body.field_id))
+
+
+class AcceptRequest(BaseModel):
+    field_ids: list[str] | None = Field(default=None, max_length=200)  # None accepts all that need no second look
+
+
+@router.post("/{application_id}/propose")
+async def propose_answers(application_id: int):
+    """Asks the AI assistant to propose answers for the blank fields. Nothing is typed into the page."""
+    return await _run(fill_proposal_jobs.propose(application_id))
+
+
+@router.post("/{application_id}/accept")
+async def accept_proposals(application_id: int, body: AcceptRequest):
+    return await _run(fill_proposal_jobs.accept(application_id, body.field_ids))
 
 
 class LearningUpdate(BaseModel):

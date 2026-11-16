@@ -23,6 +23,9 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - **AI output is a proposal, checked before it is shown.** A résumé reading keeps only what is found in the résumé's
   text (`resume_ai_ingest.grounded`). A draft answer is checked against the evidence (`answer_draft.checked_draft`),
   goes into the answer box only, and is never typed into the page or saved without the owner pressing a button.
+  Suggestions for blank fields (`fill_proposals.checked_proposals`) are kept only when tied to the owner's
+  information: a fact word for word, a choice from the page's own options with a confirmed quote. The owner
+  accepts them; "accept all" never includes written answers, stray figures, or choices only the owner can confirm.
   Questions listed in `alias_maps/draft_rules.json` are never drafted.
 - **All AI calls go through `assistant_jobs.ask`.** A feature never calls one provider directly.
 - **Watching a page never replaces a profile fact.** Automatic learning may fill an empty fact; a different value

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import DraftNotes from './DraftNotes.jsx';
+import ProposalNote from './ProposalNote.jsx';
 
 // One field from the page. Blank and flagged fields get a box to answer them from here.
-export default function FieldRow({ row, status, busy, canFill, onAnswer, assistant, onDraft }) {
+export default function FieldRow({ row, status, busy, canFill, onAnswer, assistant, onDraft, onAccept }) {
   const [text, setText] = useState('');
   const [draft, setDraft] = useState(null); // the assistant's last draft for this field, or { problem }
   const [drafting, setDrafting] = useState(false);
@@ -41,6 +42,7 @@ export default function FieldRow({ row, status, busy, canFill, onAnswer, assista
             {answerable && <button className="gj-btn ghost" disabled={busy} onClick={() => onAnswer(row.field_id, row.suggestion.answer)}>Use it here</button>}
           </p>
         )}
+        {answerable && row.proposal && <ProposalNote proposal={row.proposal} busy={busy} onUse={() => onAccept([row.field_id])} onEdit={() => setText(row.proposal.value)} />}
         {answerable && (
           <form className="gj-row" onSubmit={submit}>
             {row.kind === 'textarea' || text.length > 80

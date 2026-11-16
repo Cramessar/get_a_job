@@ -69,3 +69,9 @@ async def test_a_draft_is_returned_but_nothing_is_typed_or_saved(open_form, monk
         answer_draft_jobs.draft_answer(application_id, fields["Are you legally authorized to work in this country?"])
     with pytest.raises(KeyError):
         answer_draft_jobs.draft_answer(application_id, "no-such-field")
+
+
+def test_a_quote_at_the_start_of_a_line_is_still_found():
+    evidence = {"resume_text": "Ada Lovelace\ngithub.com/example-ada\nLed 4 analysts."}
+    draft = checked_draft({"answer": "I led 4 analysts.", "based_on": ["github.com/example-ada", "Led 4 analysts."]}, evidence)
+    assert draft["based_on"] == ["github.com/example-ada", "Led 4 analysts."] and draft["unbacked_figures"] == []

@@ -24,6 +24,12 @@ def _only_you_know() -> tuple[str, ...]:
     return tuple(json.loads(RULES_FILE.read_text(encoding="utf8"))["facts_only_you_know"])
 
 
+def only_owner_knows(question: str) -> bool:
+    """True for questions such as salary, dates, work authorization and personal details."""
+    cleaned = f" {clean_label(question)} "
+    return any(f" {wording} " in cleaned for wording in _only_you_know())
+
+
 def why_not(question: str, kind: str, profile_key: str) -> str:
     """The plain reason this question gets no draft, or '' when a draft may be asked for."""
     if kind not in WRITTEN_KINDS:
@@ -45,12 +51,22 @@ def _plain(value) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(value).casefold()).strip()
 
 
+def evidence_text(evidence) -> str:
+    """Every piece of text in the evidence, cleaned for matching. (Not its JSON form: there a line break
+    is written as a backslash and an "n", which would glue itself to the start of the next line.)"""
+    if isinstance(evidence, dict):
+        return " ".join(evidence_text(value) for value in evidence.values())
+    if isinstance(evidence, (list, tuple)):
+        return " ".join(evidence_text(value) for value in evidence)
+    return _plain(evidence)
+
+
 def checked_draft(reply: dict, evidence: dict) -> dict:
     """The draft with what could be confirmed: quotes that really are in the evidence, and figures that are not."""
     answer = str(reply.get("answer") or "").strip()[:4000]
-    source = f" {_plain(json.dumps(evidence))} "
+    source = f" {evidence_text(evidence)} "
     quotes = [str(q).strip() for q in (reply.get("based_on") or []) if isinstance(q, str) and q.strip()]
     backed = [quote for quote in quotes if f" {_plain(quote)} " in source][:5]
-    figures = sorted({n for n in re.findall(r"\d[\d,.]*\d|\d", answer) if f" {_plain(n)} " not in source and n not in json.dumps(evidence)})
+    figures = sorted({n for n in re.findall(r"\d[\d,.]*\d|\d", answer) if f" {_plain(n)} " not in source})
     return {"answer": answer, "based_on": backed, "unbacked_figures": figures if answer else [],
             "missing": str(reply.get("missing") or "").strip()[:400]}
