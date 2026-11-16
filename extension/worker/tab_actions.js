@@ -44,22 +44,34 @@ export async function fillTab(tabId) {
   const plan = await post('/api/extension/plan', { url: tab.url, title: tab.title || '', fields,
     application_id: await applicationFor(tabId) });
   await chrome.storage.session.set({ [`tab-${tabId}`]: plan.application.id });
+  const outcomes = await fillSteps(tabId, plan.steps);
+  return post('/api/extension/outcomes', { application_id: plan.application.id, outcomes });
+}
+
+// Types the given steps into the tab, frame by frame, attaching saved documents. Returns one outcome per step.
+export async function fillSteps(tabId, steps) {
   const files = {};
-  for (const step of plan.steps.filter((s) => s.document)) {
+  for (const step of steps.filter((s) => s.document)) {
     files[step.document.id] = await documentFile(step.document.id, step.document.filename).catch(() => null);
   }
   const outcomes = [];
-  for (const frameId of new Set(plan.steps.map((step) => step.frame_id))) {
-    const steps = plan.steps.filter((step) => step.frame_id === frameId);
-    const needed = Object.fromEntries(steps.filter((s) => s.document).map((s) => [s.document.id, files[s.document.id]]));
+  for (const frameId of new Set(steps.map((step) => step.frame_id))) {
+    const here = steps.filter((step) => step.frame_id === frameId);
+    const needed = Object.fromEntries(here.filter((s) => s.document).map((s) => [s.document.id, files[s.document.id]]));
     try {
-      const [{ result }] = await inject(tabId, frameId, [steps, needed]);
+      const [{ result }] = await inject(tabId, frameId, [here, needed]);
       outcomes.push(...result);
     } catch {
-      steps.forEach((step) => outcomes.push({ field_id: step.field_id, worked: false, note: 'This part of the page changed before it could be filled.' }));
+      here.forEach((step) => outcomes.push({ field_id: step.field_id, worked: false, note: 'This part of the page changed before it could be filled.' }));
     }
   }
-  return post('/api/extension/outcomes', { application_id: plan.application.id, outcomes });
+  return outcomes;
+}
+
+export async function applicationOf(tabId) {
+  const applicationId = await applicationFor(tabId);
+  if (!applicationId) throw new Error('Press “Fill this page” first.');
+  return applicationId;
 }
 
 export async function learnTab(tabId) {

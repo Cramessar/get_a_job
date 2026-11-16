@@ -46,7 +46,8 @@ def open_tab(context, worker, url):
         context.route(url, lambda route, _request: route.fulfill(body=body, content_type="text/html; charset=utf-8"))
     page = context.new_page()
     page.goto(url)
-    tab_id = worker.evaluate("async url => (await chrome.tabs.query({ url }))[0].id", url)
+    # The newest tab with this address: a page an earlier failed test left open must not be picked.
+    tab_id = worker.evaluate("async url => Math.max(...(await chrome.tabs.query({ url })).map((tab) => tab.id))", url)
     return page, tab_id
 
 
@@ -126,7 +127,7 @@ def test_the_side_panel_fills_the_tab_beside_it_and_lists_the_results(browser_wi
     panel = context.new_page()
     panel.set_viewport_size({"width": 380, "height": 900})
     panel.goto(f"chrome-extension://{DEVELOPMENT_EXTENSION_ID}/panel/sidepanel.html?tab={tab_id}")
-    panel.get_by_text("Connected to the app on this computer").wait_for()
+    panel.get_by_text("Connected to the app").wait_for()
     panel.get_by_role("button", name="Fill this page").click()
     panel.locator("#results-title").filter(has_text="left for you").wait_for()
     assert form.input_value("#fn") == "Ada"

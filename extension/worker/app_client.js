@@ -42,8 +42,8 @@ export async function documentFile(documentId, filename) {
 
 export async function appStatus() {
   try {
-    await hello();
-    return { running: true, address: await appAddress() };
+    const answer = await hello();
+    return { running: true, address: await appAddress(), assistant: answer.assistant };
   } catch (error) {
     return { running: false, address: await appAddress(), problem: error.message };
   }

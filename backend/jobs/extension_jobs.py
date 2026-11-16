@@ -66,15 +66,31 @@ def plan_page(request: PlanRequest) -> dict:
     return {"application": application, "steps": steps}
 
 
+SOURCES = {"typed": "Typed in the app", "accepted": "AI suggestion you accepted"}
+
+
 def record_outcomes(request: OutcomesRequest) -> dict:
-    """A field the page did not accept is flagged for the owner, with the reason."""
+    """A field the page did not accept is flagged for the owner, with the reason. An answer of the owner's own
+    that the page did accept is saved for next time, by the usual learning rules."""
     application = applications_database.get_application(request.application_id)
     if application is None:
         raise KeyError("That application is no longer in the tracker.")
-    failed = {o.field_id: o.note for o in request.outcomes if not o.worked}
-    report = [{**row, "status": "check", "note": failed[row["field_id"]] or "The page did not accept the value."}
-              if row["field_id"] in failed else row for row in application["report"]]
-    applications_database.save_report(application["id"], report)
+    fields = {field.field_id: field for field in request.fields}
+    rows = {row["field_id"]: row for row in application["report"]}
+    for outcome in request.outcomes:
+        row = rows.get(outcome.field_id)
+        if row is None:
+            continue
+        if not outcome.worked:
+            rows[outcome.field_id] = {**row, "status": "check", "note": outcome.note or "The page did not accept the value."}
+        elif outcome.field_id in request.answered and outcome.field_id in fields:
+            value, field = request.answered[outcome.field_id], fields[outcome.field_id]
+            remember_field(field.model_copy(update={"current_value": value}), application["id"],
+                           field.frame_url or request.url or application["url"], source=SOURCES[request.source],
+                           site_key=row.get("profile_key") or None)
+            rows[outcome.field_id] = {**row, "status": "filled", "value": value, "source": SOURCES[request.source],
+                                      "note": "", "proposal": None, "suggestion": None}
+    applications_database.save_report(application["id"], list(rows.values()))
     return applications_database.get_application(application["id"])
 
 
