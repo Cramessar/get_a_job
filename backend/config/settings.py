@@ -5,6 +5,8 @@ from functools import lru_cache
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+# The browser extension in extension/ always has this id: its manifest carries a fixed public key.
+DEVELOPMENT_EXTENSION_ID = "haiocnjhbfidfkjeebmjinccgpbhkfop"
 
 
 @dataclass(frozen=True)
@@ -17,6 +19,7 @@ class Settings:
     browser_channel: str  # an installed browser by name, such as "msedge"; used by the desktop app
     website_dir: Path  # the built website the server hands out
     anthropic_api_key: str  # needed only for writing cover letters
+    extension_ids: tuple[str, ...]  # browser extensions allowed to use the app (its own, as published and in development)
     letter_model: str
     browser_view_port: int | None  # set in the Docker container: where its browser screen is shown
 
@@ -62,6 +65,7 @@ def get_settings() -> Settings:
         browser_channel=values.get("GAJ_BROWSER_CHANNEL", ""),
         website_dir=Path(values.get("GAJ_WEBSITE_DIR") or REPO_ROOT / "frontend" / "dist"),
         anthropic_api_key=values.get("ANTHROPIC_API_KEY", ""),
+        extension_ids=(DEVELOPMENT_EXTENSION_ID, *[i.strip() for i in values.get("GAJ_EXTENSION_IDS", "").split(",") if i.strip()]),
         letter_model=values.get("GAJ_LETTER_MODEL") or "claude-opus-5-5",
         browser_view_port=int(values["GAJ_BROWSER_VIEW_PORT"]) if values.get("GAJ_BROWSER_VIEW_PORT") else None,
     )
