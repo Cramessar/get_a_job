@@ -17,3 +17,5 @@ share a session lock so a background fill cannot race an explicit attachment.
 `resume_reading_jobs.py` and `answer_draft_jobs.py` run the two AI helpers: reading a résumé, and drafting an answer for one field.
 
 `fill_proposal_jobs.py` gets those suggestions for an open application and types in the ones the owner accepts.
+
+`extension_jobs.py` and `extension_ai_jobs.py` serve the browser extension: planning a page, recording what it accepted, learning, AI suggestions and drafts, and the owner's own answers.

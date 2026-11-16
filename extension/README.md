@@ -16,8 +16,13 @@ on the same computer decides every value, by the same rules as its own browser (
    to the app at `http://127.0.0.1:8765`.
 4. The app returns what to put in each field. The extension types it in (`page/page_fill.js`), attaching saved
    documents to upload boxes, and reports what the page accepted.
-5. The panel lists every field: filled, kept, left blank, or needs a look. Answers the person types themselves are
-   saved with **Save what I typed on this page**, so the next application fills them.
+5. The panel lists every field: filled, kept, left blank, or needs a look. A field left blank gets a box to answer it
+   from the panel; answers typed on the page itself are saved with **Save what I typed on this page**. Either way
+   the next application fills them.
+6. With an AI assistant set up in the app, **Suggest answers with AI** asks it about the blank fields, and **Draft with
+   AI** drafts one written answer into its box. The app checks each suggestion and draft exactly as on its Apply tab;
+   nothing is typed until the person presses **Use it**, **Accept** or **Fill and save**, and an answer is saved only
+   once the page accepted it.
 
 The extension never submits a form, and talks to nothing but the app on this computer. The app answers only this
 extension: its fixed id comes from the `key` in `manifest.json` (never change it).

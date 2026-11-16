@@ -22,7 +22,8 @@ known publisher. Choose **More info**, then **Run anyway**. Your data stays on y
 The **Get a job extension** fills applications in the browser you already use (Chrome, Edge, Brave or Opera), so
 your password manager, saved logins and "Sign in with Google" all work. The Get a job app (installed or in Docker)
 must be running on the same computer: it keeps your profile and decides what goes in each field; the extension
-reads the page and types it in. It never submits.
+reads the page and types it in. It never submits. With an AI assistant set up in the app, the side panel also suggests
+answers for blank fields and drafts written answers; you accept each one before anything is typed.
 
 Until it is published in the browser stores, install it this way:
 
