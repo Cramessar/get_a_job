@@ -46,10 +46,7 @@ class BrowserApi:
             else:
                 settings.browser_profile_dir.mkdir(parents=True, exist_ok=True)
                 self._context = await chromium.launch_persistent_context(
-                    str(settings.browser_profile_dir), headless=settings.headless,
-                    executable_path=settings.browser_path or None, no_viewport=True,
-                    args=["--start-maximized", "--hide-crash-restore-bubble"],
-                )
+                    str(settings.browser_profile_dir), **launch_options(settings))
         except Exception as error:
             raise BrowserUnavailable(_why(error, settings)) from error
         return self._context
@@ -62,12 +59,27 @@ class BrowserApi:
             return False
 
 
+def launch_options(settings) -> dict:
+    """How to start the app's own browser: an exact path wins, then an installed browser by name, then Playwright's."""
+    options = {"headless": settings.headless, "no_viewport": True,
+               "args": ["--start-maximized", "--hide-crash-restore-bubble"]}
+    if settings.browser_path:
+        options["executable_path"] = settings.browser_path
+    elif settings.browser_channel:
+        options["channel"] = settings.browser_channel
+    return options
+
+
 def _why(error: Exception, settings) -> str:
     if settings.browser_cdp_url:
         return (f"Could not attach to a browser at {settings.browser_cdp_url}. Start it with "
                 f"--remote-debugging-port first, or clear GAJ_BROWSER_CDP_URL in .env.")
     if settings.browser_path:
         return f"Could not start the browser at {settings.browser_path}: {_first_line(error)}"
+    if settings.browser_channel == "msedge":
+        return f"Could not start Microsoft Edge, which this app fills applications in. Install or update Edge. ({_first_line(error)})"
+    if settings.browser_channel:
+        return f"Could not start the browser “{settings.browser_channel}”: {_first_line(error)}"
     return f"Could not start the app's browser. Run scripts/start.ps1 again to install it. ({_first_line(error)})"
 
 

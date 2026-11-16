@@ -48,3 +48,9 @@ Found while building the first version (November 2026).
 - **Type-to-search dropdowns have no option list to check against**, so a suggestion for one is treated as a fact and must appear in your information word for word; the page may still not offer that choice, in which case the row is flagged when you accept.
 - **Suggestions cover up to 80 blank fields per request** and were run for real through Claude Code only, on one test form.
 - **A dropped suggestion leaves no trace.** If the assistant proposes something the app cannot tie to your information, the field simply stays blank; the app does not list what was rejected.
+- **The Windows app was built and tested on Windows only by GitHub's machines.** The packaged app passed its self-test on Linux here; the Windows build, installer and installed copy are checked by the "Windows app" workflow on each pull request and release. Nobody has yet clicked through the installer and used the app window on a real PC.
+- **"Windows protected your PC".** The installer is not code-signed, so Windows SmartScreen warns on first run until the download builds a reputation. Signing removes this but costs money each year.
+- **The Windows app needs Microsoft Edge.** It is on every Windows 10 and 11 PC, but a PC where Edge was removed cannot fill applications; the app says so.
+- **The Windows app has no automatic updates.** A newer version is installed by downloading and running the newer installer; saved data is kept.
+- **Closing the app window closes the filling browser too**, mid-application or not.
+- **The Windows app is Windows only.** Mac and Linux users use Docker for now.

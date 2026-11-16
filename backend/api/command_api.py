@@ -2,6 +2,7 @@
 Only the fixed commands in config/assistant_kinds.json can run; nothing typed in the website becomes a command."""
 import shutil
 import subprocess
+import sys
 
 from models.assistant_models import AssistantUnavailable, Reply
 
@@ -24,8 +25,11 @@ def ask_command(system: str, messages: list[dict], *, command: list[str], model:
     run = []
     for part in command:  # "{model}" marks where the model option goes
         run += (["--model", model] if model else []) if part == "{model}" else [part]
+    run[0] = shutil.which(run[0]) or run[0]  # Windows starts an installed ".cmd" tool only by its full path
+    # The desktop app has no console, so a command-line tool would otherwise flash a black window.
+    hidden = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)} if sys.platform == "win32" else {}
     try:  # the prompt goes in on standard input, never on the command line
-        done = subprocess.run(run, input=prompt, capture_output=True, text=True, timeout=LONGEST_WAIT, check=False)
+        done = subprocess.run(run, input=prompt, capture_output=True, text=True, timeout=LONGEST_WAIT, check=False, **hidden)
     except subprocess.TimeoutExpired as error:
         raise AssistantUnavailable(f"{label} took too long to answer.") from error
     except OSError as error:

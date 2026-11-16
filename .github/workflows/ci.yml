@@ -34,6 +34,8 @@ jobs:
       # The tests run headless, so install the headless shell as well as Chromium.
       - run: python -m playwright install --with-deps chromium
       - run: python -m pytest -q
+      # The desktop launcher's own tests (its Windows build is checked in the "Windows app" workflow).
+      - run: python -m pytest -q ../desktop/tests
 
   frontend:
     name: Frontend build
