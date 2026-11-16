@@ -34,7 +34,8 @@ export default function FillPage() {
             {viewPort && session.tabOpen && <BrowserView port={viewPort} applicationId={application.id} />}
             {application.report.length > 0
               ? <FillResults report={application.report} busy={Boolean(session.busy)} canFill={session.tabOpen} onAnswer={session.answer}
-                assistant={assistants ? assistants.in_use : null} onDraft={session.draft} />
+                assistant={assistants ? assistants.in_use : null} onDraft={session.draft}
+                onPropose={session.propose} onAccept={session.accept} />
               : (
                 <Sheet title="Nothing filled yet" sub="When the application form is showing in the browser window, press “Fill this page”.">
                   <p className="gj-empty">If the posting has an Apply button or a sign-in, do that in the browser window first.</p>

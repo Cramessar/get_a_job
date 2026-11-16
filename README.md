@@ -87,6 +87,7 @@ The **AI assistant** tab connects the app to a language model. The rest of the a
 
 - **Writes cover letters** (Cover letters tab).
 - **Reads a résumé again** when the built-in reader misread its layout (the button on the résumé review screen). Only details found word for word in the résumé are kept.
+- **Suggests answers for the blank fields** on the Apply tab ("Suggest answers ... with AI"). One request covers every field the built-in rules left blank. A suggestion is kept only if it can be tied to your saved information, and nothing is typed into the page until you accept it, one at a time or all the word-for-word ones together. Accepted answers are saved, so the built-in rules fill them next time without the assistant.
 - **Drafts written answers** on the Apply tab ("Draft with AI"). A draft goes into the answer box for you to read and edit; nothing is filled until you press "Fill and save". Questions only you can answer (salary, dates, work authorization, personal details) get no draft.
  Set up any of these in the tab, press "Test connection", then "Use this one":
 

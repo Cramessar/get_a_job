@@ -36,6 +36,15 @@ class Suggestion(BaseModel):
     answer: str
 
 
+class Proposal(BaseModel):
+    """An answer the AI assistant proposed for a blank field. Shown for the owner to accept; never filled by itself."""
+    value: str
+    based_on: list[str] = []
+    unbacked_figures: list[str] = []
+    kind: Literal["fact", "choice", "written"] = "fact"
+    look_first: bool = False  # not accepted by "Accept all": the owner must look at this one
+
+
 class FillDecision(BaseModel):
     field_id: str
     label: str
@@ -47,3 +56,4 @@ class FillDecision(BaseModel):
     note: str = ""
     profile_key: str = ""
     suggestion: Suggestion | None = None
+    proposal: Proposal | None = None

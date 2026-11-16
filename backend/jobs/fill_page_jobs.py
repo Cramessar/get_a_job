@@ -70,7 +70,7 @@ async def _fill_locked(session, application_id):
     return await _record(session, saved[2])
 
 
-async def answer_field(application_id: int, field_id: str, answer: str, save: bool) -> dict:
+async def answer_field(application_id: int, field_id: str, answer: str, save: bool, source: str = "Typed in the app") -> dict:
     """The owner typed an answer in the app for one field: put it on the page, and remember it."""
     session = get_session(application_id)
     if field_id not in session.located:
@@ -82,7 +82,9 @@ async def answer_field(application_id: int, field_id: str, answer: str, save: bo
     if save and decision.status == "filled":
         frame, page_field, adapter = session.located[field_id]
         remember_field(page_field.model_copy(update={"current_value": answer}), application_id, frame.url,
-                       source="Typed in the app", site_key=old.profile_key if old else None)
+                       source=source, site_key=old.profile_key if old else None)
+    if decision.status == "filled" and source != "Typed in the app":
+        decision = decision.model_copy(update={"source": source})
     session.decisions[field_id] = decision
     return await _record(session, {})
 

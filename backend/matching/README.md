@@ -11,3 +11,5 @@ repeated entries stay application-specific. Data for excluded controls and scope
 `normalization/alias_maps/learning_rules.json`. Similar questions still require review.
 
 `answer_draft.py` decides which questions may get an AI draft, what the assistant is asked, and the check a draft goes through before it is shown.
+
+`fill_proposals.py` asks the AI assistant about the fields left blank and keeps only the suggestions it can tie to the owner's information.
