@@ -54,3 +54,11 @@ Found while building the first version (November 2026).
 - **The Windows app has no automatic updates.** A newer version is installed by downloading and running the newer installer; saved data is kept.
 - **Closing the app window closes the filling browser too**, mid-application or not.
 - **The Windows app is Windows only.** Mac and Linux users use Docker for now.
+- **The browser extension is not in the browser stores yet.** It is installed with "Load unpacked" in developer mode. A store listing (Chrome Web Store, Edge Add-ons) is the next step for people who are not developers.
+- **The extension does not suggest or draft answers with AI yet.** Those stay on the app's Apply tab for now.
+- **The extension does not save what you type automatically.** Press "Save what I typed on this page" after typing your own answers; the app's own browser saves edits as you go.
+- **Questions that appear after filling are not filled in the same pass.** Press "Fill this page" again.
+- **The extension types the way a script does.** A few sites ignore values that were not typed by a real keyboard; those fields are flagged "Needs a look" when the page does not keep the value, but a site that accepts the value visually and drops it on submit cannot be detected.
+- **The extension asks to read all websites.** It needs this to fill application forms embedded from another site (a company page with a Greenhouse form inside). It reads a page only when you press a button in its panel.
+- **The app must be running on the same computer, on port 8765** unless changed in the panel's Settings. The Windows app moves to another port if 8765 is taken; set that port in the panel.
+- **Opera has no side panel for Chrome extensions**, so there the extension opens as a popup, which closes when you click the page. Press the toolbar icon again to see the results.

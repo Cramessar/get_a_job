@@ -1,0 +1,38 @@
+# extension
+
+**What lives here:** The Get a job browser extension, for Chrome, Edge, Brave and Opera. It fills job applications
+in the person's own browser, so their password manager, saved logins and "Sign in with Google" keep working.
+
+**Look here when:** The extension cannot reach the app, does not fill a page, or its panel looks wrong.
+
+**Does not belong here:** Deciding what goes in a field. The extension reads the page and types; the Get a job app
+on the same computer decides every value, by the same rules as its own browser (`backend/jobs/extension_jobs.py`).
+
+## How it works
+
+1. The person opens an application in their own browser and signs in as usual.
+2. They click the Get a job icon and press **Fill this page** in the side panel.
+3. The extension reads the form in the tab (`page/page_scan.js`, the app's own form reader), and sends the fields
+   to the app at `http://127.0.0.1:8765`.
+4. The app returns what to put in each field. The extension types it in (`page/page_fill.js`), attaching saved
+   documents to upload boxes, and reports what the page accepted.
+5. The panel lists every field: filled, kept, left blank, or needs a look. Answers the person types themselves are
+   saved with **Save what I typed on this page**, so the next application fills them.
+
+The extension never submits a form, and talks to nothing but the app on this computer. The app answers only this
+extension: its fixed id comes from the `key` in `manifest.json` (never change it).
+
+## Installing it before it is in the stores
+
+`chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, **Load unpacked**, choose this folder.
+After downloading a newer version, press the reload arrow on the extension's card.
+
+A copy published in a store gets a different id from the store. Add it to the app with
+`GAJ_EXTENSION_IDS=<the store id>` in the app's `.env`, so the app trusts it.
+
+## Changing it
+
+- After changing `backend/ingestion/page_scan.js` or `frontend/src/theme/tokens.css`, run
+  `python extension/sync_page_files.py`; a test fails until the copies match.
+- Tests: from `backend/`, `python -m pytest ../extension/tests`. They load the extension into Chromium and fill the
+  saved test forms through the real app server.
