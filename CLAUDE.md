@@ -42,5 +42,5 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - `python -m pytest` in `backend/`. `test_fill_pages.py` drives a real browser against `tests/pages/`.
 - `npm ci && npm run build` in `frontend/`; confirm "built in".
 - Anything visible: check at 1280px and 390px wide, light and dark. Nothing may scroll sideways.
-- Docker: the image is one container (app, browser, virtual screen). Ports are published to `127.0.0.1` only; never widen that. Build with the `docker-compose.build.yml` override and fill a test page before saying it works.
+- Docker: the image is one container (app, browser, virtual screen). Ports are published to `127.0.0.1` only; never widen that. `docker compose up` builds from the checkout by default, so anyone can run it without registry access; `docker-compose.image.yml` opts in to the published image. Build and fill a test page before saying it works.
 - Checking against a live application site: made-up data only, no résumé saved, never submit.

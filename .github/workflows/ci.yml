@@ -67,7 +67,9 @@ jobs:
           script = Path("deploy/container_start.sh")
           script.write_bytes(script.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
           PYTHON
-      - run: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build --wait
+      # The same command a person runs after downloading the repository.
+      - run: docker compose up -d --build --wait
+      - run: docker compose -f docker-compose.yml -f docker-compose.image.yml config --quiet
       - run: curl --fail --silent http://localhost:8765/api/status
       - run: curl --fail --silent --output /dev/null http://localhost:6080/vnc.html
       - if: failure()
