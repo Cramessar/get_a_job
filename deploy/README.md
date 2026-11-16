@@ -17,13 +17,13 @@ After updating a local checkout, rebuild and recreate the container; restarting 
 change the script inside it:
 
 ```powershell
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build --force-recreate app
+docker compose up -d --build --force-recreate app
 ```
 
-To use the published image instead, select only the base Compose file so a local build override is excluded:
+To use the published image instead, add the image override:
 
 ```powershell
-docker compose -f docker-compose.yml up -d --pull always --force-recreate app
+docker compose -f docker-compose.yml -f docker-compose.image.yml up -d --pull always --force-recreate app
 ```
 
 Both commands reuse the existing named data volume. Do not use `down -v` for this repair.
@@ -31,7 +31,7 @@ If the error persists, inspect the image and the script without invoking the fai
 
 ```powershell
 docker inspect get-a-job --format '{{.Config.Image}}'
-docker compose -f docker-compose.yml run --rm --no-deps --entrypoint /bin/sh app -c 'ls -l /app/deploy/container_start.sh; head -n 1 /app/deploy/container_start.sh | od -An -tx1'
+docker compose run --rm --no-deps --entrypoint /bin/sh app -c 'ls -l /app/deploy/container_start.sh; head -n 1 /app/deploy/container_start.sh | od -An -tx1'
 ```
 
 A carriage return is byte `0d`; a normal LF-only shebang ends with `68 0a`. If the file is absent, check for

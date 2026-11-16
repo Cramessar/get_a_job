@@ -1,0 +1,8 @@
+# Optional: run the image GitHub publishes on every merge to main, instead of building it on this computer.
+#   docker compose -f docker-compose.yml -f docker-compose.image.yml up -d
+# The package must be public on GitHub, or you must be signed in with "docker login ghcr.io".
+# GAJ_TAG: latest, or sha-<commit> to pin or roll back.
+services:
+  app:
+    image: ${GAJ_IMAGE:-ghcr.io/cramessar/get_a_job}:${GAJ_TAG:-latest}
+    pull_policy: always

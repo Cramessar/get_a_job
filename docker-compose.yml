@@ -1,17 +1,18 @@
-# Runs Get a job from the image GitHub publishes on every merge to main.
-#   docker compose up -d        start (pulls the newest image first)
+# Builds Get a job from this folder and runs it. Anyone with Docker can start it:
+#   docker compose up -d        build (first time takes a few minutes) and start
 #   docker compose down         stop; your saved data is kept
 # Then open http://localhost:8765
-# To build from this checkout instead: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+# After downloading a newer version of this folder, run "docker compose up -d" again: it rebuilds what changed.
 #
 # GAJ_PORT / GAJ_VIEW_PORT: change these in a ".env" file beside this one if 8765 or 6080 is taken.
-# GAJ_TAG: latest, or sha-<commit> to pin or roll back.
+# To run the image GitHub publishes instead of building, see docker-compose.image.yml.
 name: get-a-job
 
 services:
   app:
-    image: ${GAJ_IMAGE:-ghcr.io/cramessar/get_a_job}:${GAJ_TAG:-latest}
-    pull_policy: always
+    build: .
+    image: get-a-job:local
+    pull_policy: build  # always build from this folder; nothing is downloaded from a private registry
     container_name: get-a-job
     hostname: get-a-job
     restart: unless-stopped

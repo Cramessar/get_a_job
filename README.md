@@ -8,11 +8,17 @@ every field. It never presses Submit, and everything you save stays on this comp
 
 ## Run it with Docker (the easy way to share it)
 
-You need only Docker Desktop. Save [docker-compose.yml](docker-compose.yml) into an empty folder, then in that folder:
+You need only [Docker Desktop](https://www.docker.com/products/docker-desktop/), installed and running.
+
+1. Get this folder: on GitHub press **Code**, then **Download ZIP**, and unzip it. (Or `git clone` it.)
+2. Open a terminal in the unzipped folder (on Windows: open the folder, then type `powershell` in the address bar).
+3. Run:
 
 ```powershell
 docker compose up -d
 ```
+
+The first start builds the app on your computer and takes a few minutes; later starts take seconds.
 
 Open `http://localhost:8765`. The browser the app drives runs inside the container; its window appears on the
 Apply tab once you open an application, and you click inside it to sign in, pass robot checks and press Submit.
@@ -29,17 +35,13 @@ requests cannot attach a file; an already-selected file is kept.
 
 - **Your data** (profile, answers, files, the browser's logins) lives in a Docker volume on your own computer and
   survives updates. `docker compose down` keeps it; `docker compose down -v` deletes it for good.
-- **Update:** run `docker compose up -d` again; it pulls the newest image first.
+- **Update:** download the newer folder (or `git pull`), then run `docker compose up -d` again. It rebuilds what changed and keeps your data.
 - **Ports taken?** Put `GAJ_PORT=...` or `GAJ_VIEW_PORT=...` in a file named `.env` beside `docker-compose.yml`.
-- **Before the first image is published**, or to try a change, build from a checkout of this repo instead:
-
-```powershell
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
-```
-
-The image is published by GitHub on every merge to `main`. While the repository is private, so is the image:
-each person needs access to it and a `docker login ghcr.io` first, or the package can be made public in GitHub.
-The image holds only the app, never anyone's data.
+- **This computer only.** The app and its browser screen answer only on this computer (`localhost`), never to
+  other devices on your network: they hold your profile, résumé and logged-in browser.
+- **Skip the build** (optional): GitHub publishes a ready-made image on every merge to `main`. Once that package
+  is public, `docker compose -f docker-compose.yml -f docker-compose.image.yml up -d` downloads it instead of
+  building. The image holds only the app, never anyone's data.
 
 ## Start it without Docker (Windows)
 
@@ -142,7 +144,7 @@ Code only imports "upstream" along this chain:
 
 - Backend: `python -m pytest` in `backend/` (install `requirements-dev.txt` and run `playwright install chromium` first).
 - Frontend: `npm ci && npm run build` in `frontend/`, and confirm it prints "built in".
-- Docker: build with the `docker-compose.build.yml` override, open the Apply tab, and fill `backend/tests/pages/generic_form.html`.
+- Docker: `docker compose up -d --build`, open the Apply tab, and fill `backend/tests/pages/generic_form.html`.
 - GitHub Actions runs all three on every pull request, and publishes the image on every merge to `main`.
 
 
