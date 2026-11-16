@@ -14,6 +14,8 @@ class Settings:
     headless: bool
     browser_path: str
     browser_cdp_url: str
+    browser_channel: str  # an installed browser by name, such as "msedge"; used by the desktop app
+    website_dir: Path  # the built website the server hands out
     anthropic_api_key: str  # needed only for writing cover letters
     letter_model: str
     browser_view_port: int | None  # set in the Docker container: where its browser screen is shown
@@ -57,6 +59,8 @@ def get_settings() -> Settings:
         headless=values.get("GAJ_HEADLESS", "") == "1",
         browser_path=values.get("GAJ_BROWSER_PATH", ""),
         browser_cdp_url=values.get("GAJ_BROWSER_CDP_URL", ""),
+        browser_channel=values.get("GAJ_BROWSER_CHANNEL", ""),
+        website_dir=Path(values.get("GAJ_WEBSITE_DIR") or REPO_ROOT / "frontend" / "dist"),
         anthropic_api_key=values.get("ANTHROPIC_API_KEY", ""),
         letter_model=values.get("GAJ_LETTER_MODEL") or "claude-opus-5-5",
         browser_view_port=int(values["GAJ_BROWSER_VIEW_PORT"]) if values.get("GAJ_BROWSER_VIEW_PORT") else None,

@@ -1,17 +1,17 @@
 """Starts the app and wires the folders together. Keep under 60 lines."""
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.browser_api import browser
+from config.settings import get_settings
 from routes import answers_routes, applications_routes, documents_routes, fill_routes, letters_routes, profile_routes, skill_routes, status_routes
 from routes.local_only import local_only
 from routes import assistant_routes, resume_routes, setup_routes
 
-WEBSITE = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+WEBSITE = get_settings().website_dir  # the desktop app points this inside its own folder
 
 
 @asynccontextmanager
