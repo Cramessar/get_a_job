@@ -6,7 +6,18 @@ A local app that fills out job applications from information you load once. It o
 browser window it controls, fills what your profile and saved answers cover, and shows you what it did with
 every field. It never presses Submit, and everything you save stays on this computer.
 
-## Run it with Docker (the easy way to share it)
+## Download for Windows
+
+**[Download the latest Get a job for Windows](https://github.com/Cramessar/get_a_job/releases/latest)**: under
+**Assets**, choose `GetAJob-Setup-….exe`, open it, and follow the installer. No other software is needed: it uses
+the Microsoft Edge that comes with Windows 10 and 11. Open **Get a job** from the Start menu; closing its window
+closes the app.
+
+Windows may show **"Windows protected your PC"** the first time, because the installer is not yet signed by a
+known publisher. Choose **More info**, then **Run anyway**. Your data stays on your computer, in
+`%LOCALAPPDATA%\GetAJob`, and is kept if you uninstall. How it works: [desktop/README.md](desktop/README.md).
+
+## Run it with Docker (for developers, and on Mac or Linux)
 
 You need only [Docker Desktop](https://www.docker.com/products/docker-desktop/), installed and running.
 
@@ -121,6 +132,7 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 |---|---|
 | The browser will not open or attach | `backend/api/` |
 | The container starts but the browser window does not show | `deploy/` and `Dockerfile` |
+| The Windows app or its installer misbehaves | `desktop/` |
 | A field on the page is not listed, or its label is read wrong | `backend/ingestion/` |
 | A label should fill from the profile but does not; a dropdown choice is not recognised | `backend/normalization/alias_maps/` (data files, no code) |
 | A field got the wrong value, or was filled when it should not have been | `backend/matching/` |

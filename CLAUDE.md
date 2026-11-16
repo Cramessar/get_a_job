@@ -43,4 +43,7 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - `npm ci && npm run build` in `frontend/`; confirm "built in".
 - Anything visible: check at 1280px and 390px wide, light and dark. Nothing may scroll sideways.
 - Docker: the image is one container (app, browser, virtual screen). Ports are published to `127.0.0.1` only; never widen that. `docker compose up` builds from the checkout by default, so anyone can run it without registry access; `docker-compose.image.yml` opts in to the published image. Build and fill a test page before saying it works.
+- Windows app: `python -m pytest ../desktop/tests` from `backend/`. The packaged build is checked only by its
+  `--self-test` in the "Windows app" workflow; a change to how the server finds its files or starts its browser
+  must keep that self-test passing. Never change the installer's AppId.
 - Checking against a live application site: made-up data only, no résumé saved, never submit.
