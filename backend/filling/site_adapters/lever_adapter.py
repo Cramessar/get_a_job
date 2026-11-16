@@ -14,6 +14,10 @@ KEYS_BY_NAME = {
 }
 
 
+# For the browser extension: Lever's location box counts only once a suggestion from its list is clicked.
+EXTENSION_HINTS = {"location": {"pick_suggestion": ".dropdown-results > *"}}
+
+
 def site_key(field) -> str | None:
     return KEYS_BY_NAME.get(field.html_name)
 

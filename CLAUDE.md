@@ -30,6 +30,11 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - **All AI calls go through `assistant_jobs.ask`.** A feature never calls one provider directly.
 - **Watching a page never replaces a profile fact.** Automatic learning may fill an empty fact; a different value
   stays with that one application. Voluntary disclosures reach Profile only when the owner types them in the app.
+- **The browser extension only reads and types.** Every decision about what goes in a field is made by the app
+  (`jobs/extension_jobs.py`, using the same `plan_field` rules). The form reader has one source,
+  `backend/ingestion/page_scan.js`; run `python extension/sync_page_files.py` after changing it or `tokens.css`.
+  The app answers only its own extension: never allow other `chrome-extension://` origins in `local_only.py`.
+  Never change the `key` in `extension/manifest.json`; the app trusts the id it produces.
 - **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.
 - **A new application system** is one new file in `backend/filling/site_adapters/`, a line in `detect_site.py`,
   and a saved test page that mirrors the real markup.
@@ -46,4 +51,5 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
 - Windows app: `python -m pytest ../desktop/tests` from `backend/`. The packaged build is checked only by its
   `--self-test` in the "Windows app" workflow; a change to how the server finds its files or starts its browser
   must keep that self-test passing. Never change the installer's AppId.
+- Browser extension: `python -m pytest ../extension/tests` from `backend/` (loads it into Chromium against `tests/pages/`).
 - Checking against a live application site: made-up data only, no résumé saved, never submit.

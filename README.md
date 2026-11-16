@@ -17,6 +17,22 @@ Windows may show **"Windows protected your PC"** the first time, because the ins
 known publisher. Choose **More info**, then **Run anyway**. Your data stays on your computer, in
 `%LOCALAPPDATA%\GetAJob`, and is kept if you uninstall. How it works: [desktop/README.md](desktop/README.md).
 
+## Fill applications in your own browser (browser extension)
+
+The **Get a job extension** fills applications in the browser you already use (Chrome, Edge, Brave or Opera), so
+your password manager, saved logins and "Sign in with Google" all work. The Get a job app (installed or in Docker)
+must be running on the same computer: it keeps your profile and decides what goes in each field; the extension
+reads the page and types it in. It never submits.
+
+Until it is published in the browser stores, install it this way:
+
+1. Download this repository (Code, Download ZIP) and unzip it.
+2. Open `chrome://extensions` (in Edge: `edge://extensions`), turn on **Developer mode**, press **Load unpacked**,
+   and choose the `extension` folder.
+3. Open a job application, sign in, then click the Get a job icon in the toolbar and press **Fill this page**.
+
+More in [extension/README.md](extension/README.md).
+
 ## Run it with Docker (for developers, and on Mac or Linux)
 
 You need only [Docker Desktop](https://www.docker.com/products/docker-desktop/), installed and running.
@@ -133,6 +149,7 @@ More terms are in [docs/GLOSSARY.md](docs/GLOSSARY.md). Known limits are in [doc
 | The browser will not open or attach | `backend/api/` |
 | The container starts but the browser window does not show | `deploy/` and `Dockerfile` |
 | The Windows app or its installer misbehaves | `desktop/` |
+| The browser extension does not fill a page, or cannot reach the app | `extension/` (and `backend/routes/extension_routes.py`) |
 | A field on the page is not listed, or its label is read wrong | `backend/ingestion/` |
 | A label should fill from the profile but does not; a dropdown choice is not recognised | `backend/normalization/alias_maps/` (data files, no code) |
 | A field got the wrong value, or was filled when it should not have been | `backend/matching/` |

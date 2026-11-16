@@ -9,7 +9,7 @@ from api.browser_api import browser
 from config.settings import get_settings
 from routes import answers_routes, applications_routes, documents_routes, fill_routes, letters_routes, profile_routes, skill_routes, status_routes
 from routes.local_only import local_only
-from routes import assistant_routes, resume_routes, setup_routes
+from routes import assistant_routes, extension_routes, resume_routes, setup_routes
 
 WEBSITE = get_settings().website_dir  # the desktop app points this inside its own folder
 
@@ -22,7 +22,7 @@ async def lifespan(_app):
 
 app = FastAPI(title="Get a job", lifespan=lifespan)
 app.middleware("http")(local_only)
-for routes in (status_routes, profile_routes, answers_routes, documents_routes, applications_routes, fill_routes, skill_routes, letters_routes, resume_routes, setup_routes, assistant_routes):
+for routes in (status_routes, profile_routes, answers_routes, documents_routes, applications_routes, fill_routes, skill_routes, letters_routes, resume_routes, setup_routes, assistant_routes, extension_routes):
     app.include_router(routes.router)
 
 if WEBSITE.exists():

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a job</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="gp-head">
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <div><strong>get a job.</strong><span id="connection" class="gp-quiet">Checking for the app…</span></div>
+  </header>
+  <main>
+    <p class="gp-lede">Sign in and open the application form in this tab, then fill it from your saved profile. You
+      check every field and press Submit yourself.</p>
+    <div class="gp-actions">
+      <button id="fill" class="gp-btn">Fill this page</button>
+      <button id="learn" class="gp-btn ghost">Save what I typed on this page</button>
+    </div>
+    <p id="message" class="gp-message" role="status" hidden></p>
+    <section id="results" hidden>
+      <h2 id="results-title"></h2>
+      <p id="results-sub" class="gp-quiet"></p>
+      <ul id="rows" class="gp-rows"></ul>
+    </section>
+    <p class="gp-quiet">On a form with several pages, move to the next page, then press “Fill this page” again.</p>
+    <details class="gp-settings">
+      <summary>Settings</summary>
+      <label for="port">The app’s port on this computer</label>
+      <div class="gp-actions"><input id="port" inputmode="numeric" placeholder="8765"><button id="save-port" class="gp-btn ghost">Save</button></div>
+      <button id="open-app" class="gp-link">Open Get a job</button>
+    </details>
+  </main>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

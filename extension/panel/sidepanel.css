@@ -1,0 +1,25 @@
+/* The side panel, built only from the app's tokens (tokens.css). Prefix gp-. */
+body { margin: 0; padding: var(--s4); background: var(--page); color: var(--ink); font: var(--fs-sm)/1.5 var(--font-ui); }
+.gp-head { display: flex; gap: var(--s3); align-items: center; margin-bottom: var(--s4); }
+.gp-head div { display: grid; }
+.gp-head strong { font-family: var(--font-display); font-size: var(--fs-lg); }
+.gp-quiet { color: var(--ink-3); font-size: var(--fs-xs); }
+.gp-lede { color: var(--ink-2); margin: 0 0 var(--s4); }
+.gp-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
+.gp-btn { font: inherit; font-weight: 600; min-height: var(--control-height); padding: var(--s2) var(--s4); border-radius: var(--r-control);
+  border: 1px solid var(--button); background: var(--button); color: var(--on-button); cursor: pointer; }
+.gp-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); font-weight: 500; }
+.gp-btn:disabled { opacity: .5; cursor: default; }
+.gp-message { padding: var(--s3); border-left: 3px solid var(--ink); background: var(--sheet-quiet); margin: 0 0 var(--s3); }
+.gp-message.warn { border-left-color: var(--warn); }
+#results { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); padding: var(--s3); margin-bottom: var(--s3); }
+#results h2 { font-size: var(--fs-md); margin: 0; }
+.gp-rows { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.gp-rows li { border-top: 1px solid var(--line); padding: var(--s2) 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.gp-status { font-size: var(--fs-xs); }
+.gp-status.ok { color: var(--ok); } .gp-status.warn { color: var(--warn); } .gp-status.quiet { color: var(--ink-3); }
+.gp-settings { margin-top: var(--s4); color: var(--ink-2); }
+.gp-settings label { display: block; margin: var(--s2) 0 var(--s1); }
+.gp-settings input { font: inherit; width: 8em; padding: var(--s1) var(--s2); border: 1px solid var(--line-strong);
+  border-radius: var(--r-control); background: var(--sheet); color: var(--ink); }
+.gp-link { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }

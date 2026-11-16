@@ -76,3 +76,14 @@ def test_letter_can_be_edited_and_editing_unlinks_the_word_file(monkeypatch):
     edited = client.put(f"/api/letters/letter/{letter['id']}", json={"salutation": "Hello,", "paragraphs": ["New text.", " "], "closing": "Best,", "signature": "Ada"}).json()
     assert edited["result"]["letter"]["paragraphs"] == ["New text."] and edited["document_id"] is None
     assert client.get(f"/api/letters/{app_id}").json()["letter"]["result"]["letter"]["salutation"] == "Hello,"
+
+
+def test_only_this_apps_own_extension_is_answered(monkeypatch):
+    from config.settings import get_settings
+    ours = {"origin": "chrome-extension://haiocnjhbfidfkjeebmjinccgpbhkfop"}
+    assert client.get("/api/profile", headers=ours).status_code == 200
+    assert client.get("/api/profile", headers={"origin": "chrome-extension://someotherextensionidxxxxxxxxxxxx"}).status_code == 403
+    monkeypatch.setenv("GAJ_EXTENSION_IDS", "storeassignedidaaaaaaaaaaaaaaaaa")  # a store-published copy has its own id
+    get_settings.cache_clear()
+    assert client.get("/api/profile", headers={"origin": "chrome-extension://storeassignedidaaaaaaaaaaaaaaaaa"}).status_code == 200
+    assert client.get("/api/profile", headers=ours).status_code == 200  # the development id keeps working
