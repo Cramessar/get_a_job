@@ -30,7 +30,12 @@ def draft_answer(application_id: int, field_id: str) -> dict:
         raise KeyError("That field is no longer on the page. Press “Fill this page” again.")
     _, field, _ = session.located[field_id]
     decision = session.decisions.get(field_id)
-    refusal = answer_draft.why_not(field.label, field.kind, decision.profile_key if decision else "")
+    return draft_for(application_id, field, decision.profile_key if decision else "")
+
+
+def draft_for(application_id: int, field, profile_key: str) -> dict:
+    """A checked draft for one field, wherever the field was read: the app's own browser or the extension."""
+    refusal = answer_draft.why_not(field.label, field.kind, profile_key)
     if refusal:
         raise ValueError(refusal)
     evidence = _evidence(application_id)

@@ -18,6 +18,16 @@ async def propose(application_id: int) -> dict:
     session = get_session(application_id)
     open_fields = {field_id: (field, session.decisions[field_id]) for field_id, (_, field, _) in session.located.items()
                    if field_id in session.decisions and fill_proposals.askable(field, session.decisions[field_id])}
+    found, asked = await asyncio.to_thread(proposals_for, application_id, open_fields)
+    for field_id, decision in session.decisions.items():  # an older proposal never outlives a new request
+        proposal = Proposal(**found[field_id]) if field_id in found else None
+        session.decisions[field_id] = decision.model_copy(update={"proposal": proposal})
+    return {**await fill_page_jobs._record(session, {}), "proposed": len(found), "asked": asked}
+
+
+def proposals_for(application_id: int, open_fields: dict) -> tuple[dict, int]:
+    """Checked proposals for the given blank fields (field_id -> (field, decision)), wherever they were read,
+    and how many fields were asked about. Raises ValueError with a plain reason."""
     if not open_fields:
         raise ValueError("No blank fields are left for the assistant. Press “Fill this page” first if you moved to a new page.")
     evidence = _evidence(application_id)
@@ -25,17 +35,13 @@ async def propose(application_id: int) -> dict:
         raise ValueError("There is nothing to work from yet. Fill in Profile or add a résumé first.")
     fields = [field for field, _ in open_fields.values()][:MOST_FIELDS]
     try:
-        reply = await asyncio.to_thread(assistant_jobs.ask, fill_proposals.SYSTEM, fill_proposals.proposal_messages(fields, evidence))
+        reply = assistant_jobs.ask(fill_proposals.SYSTEM, fill_proposals.proposal_messages(fields, evidence))
     except AssistantUnavailable as error:
         raise ValueError(str(error)) from error
     parsed, _ = parse_reply(reply.text)
     if parsed is None:
         raise ValueError("The assistant's answer could not be read. Try again, or use a larger model.")
-    found = fill_proposals.checked_proposals(parsed, open_fields, evidence)
-    for field_id, decision in session.decisions.items():  # an older proposal never outlives a new request
-        proposal = Proposal(**found[field_id]) if field_id in found else None
-        session.decisions[field_id] = decision.model_copy(update={"proposal": proposal})
-    return {**await fill_page_jobs._record(session, {}), "proposed": len(found), "asked": len(fields)}
+    return fill_proposals.checked_proposals(parsed, open_fields, evidence), len(fields)
 
 
 async def accept(application_id: int, field_ids: list[str] | None) -> dict:
