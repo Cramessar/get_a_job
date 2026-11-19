@@ -35,6 +35,9 @@ The structure follows the `sprkt-code-structure` skill. The look follows [docs/B
   `backend/ingestion/page_scan.js`; run `python extension/sync_page_files.py` after changing it or `tokens.css`.
   The app answers only its own extension: never allow other `chrome-extension://` origins in `local_only.py`.
   Never change the `key` in `extension/manifest.json`; the app trusts the id it produces.
+- **The extension offers; it never fills by itself.** The on-page card fills only when pressed. The app's ports
+  (8765 to 8769) are listed twice, in `desktop/launcher/desktop_server.py` and `extension/worker/app_client.js`;
+  change both together.
 - **Wordings are data.** New label wordings and choice synonyms go in `backend/normalization/alias_maps/`, not in code.
 - **A new application system** is one new file in `backend/filling/site_adapters/`, a line in `detect_site.py`,
   and a saved test page that mirrors the real markup.

@@ -34,3 +34,4 @@ body { margin: 0; padding: var(--s4); background: var(--page); color: var(--ink)
 .gp-input { font: inherit; width: 100%; box-sizing: border-box; padding: var(--s2); border: 1px solid var(--line-strong);
   border-radius: var(--r-control); background: var(--sheet); color: var(--ink); }
 textarea.gp-input { min-height: 96px; resize: vertical; }
+.gp-check { display: flex; gap: var(--s2); align-items: center; margin: var(--s3) 0; }

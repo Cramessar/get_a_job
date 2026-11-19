@@ -33,7 +33,7 @@ export async function readTab(tabId) {
   return { tab, fields };
 }
 
-async function applicationFor(tabId) {
+export async function applicationFor(tabId) {
   const key = `tab-${tabId}`;
   return (await chrome.storage.session.get(key))[key] || null;
 }
@@ -45,6 +45,7 @@ export async function fillTab(tabId) {
     application_id: await applicationFor(tabId) });
   await chrome.storage.session.set({ [`tab-${tabId}`]: plan.application.id });
   const outcomes = await fillSteps(tabId, plan.steps);
+  await watchTyping(tabId);
   return post('/api/extension/outcomes', { application_id: plan.application.id, outcomes });
 }
 
@@ -66,6 +67,13 @@ export async function fillSteps(tabId, steps) {
     }
   }
   return outcomes;
+}
+
+// After a fill, answers the owner types on the page are saved without pressing anything (page/page_watch.js).
+async function watchTyping(tabId) {
+  for (const frame of await formFrames(tabId)) {
+    await chrome.scripting.executeScript({ target: { tabId, frameIds: [frame.frameId] }, files: ['page/page_watch.js'] }).catch(() => {});
+  }
 }
 
 export async function applicationOf(tabId) {
