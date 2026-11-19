@@ -73,6 +73,9 @@ def run_checks(port: int, lines: list) -> list[str]:
     try:
         assert '<div id="root">' in _call(port, "/"), "the website was not served"
         lines.append("ok   website served")
+        with NO_PROXY.open(f"http://127.0.0.1:{port}/api/extension/download", timeout=30) as response:
+            assert b"get-a-job-extension/manifest.json" in response.read(), "the extension is missing from the app"
+        lines.append("ok   browser extension included")
         assert len(_call(port, "/api/assistant")["connections"]) >= 5, "assistant list missing"
         ZoneInfo("America/New_York")
         lines.append("ok   assistant list and time zones load")

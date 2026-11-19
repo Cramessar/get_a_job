@@ -1,10 +1,13 @@
 """Endpoints for the browser extension. Only the app's own extension can reach them (see local_only.py)."""
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
+from database import applications_database
+from formatting.extension_zip_format import extension_zip
 from jobs import assistant_jobs, extension_ai_jobs, extension_jobs
 from matching.learning_rules import RULES
-from models.extension_models import AnswerRequest, DraftRequest, LearnRequest, OutcomesRequest, PlanRequest, ScanRequest
+from models.extension_models import (AnswerRequest, DraftRequest, LearnRequest, OutcomesRequest, PlanRequest, ScanRequest,
+                                     SubmittedRequest)
 
 router = APIRouter(prefix="/api/extension")
 
@@ -65,3 +68,18 @@ def draft(body: DraftRequest):
 def answer(body: AnswerRequest):
     """Steps that put the owner's own answers (typed, or accepted suggestions) into the page."""
     return _known(extension_ai_jobs.answer, body)
+
+
+@router.post("/submitted")
+def submitted(body: SubmittedRequest):
+    """The owner confirmed, on the site's own thank-you page, that they submitted the application."""
+    if applications_database.get_application(body.application_id) is None:
+        raise HTTPException(404, "That application is no longer in the tracker.")
+    return applications_database.update_application(body.application_id, {"status": "submitted"})
+
+
+@router.get("/download")
+def download():
+    """The extension as a zip, ready for "Load unpacked", until it is in the browser stores."""
+    return Response(extension_zip(), media_type="application/zip",
+                    headers={"content-disposition": 'attachment; filename="get-a-job-extension.zip"'})

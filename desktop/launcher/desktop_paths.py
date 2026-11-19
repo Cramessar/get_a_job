@@ -36,6 +36,7 @@ def prepare_environment(env=os.environ) -> Path:
     if not website.is_dir():  # run from source: the normal build folder
         website = bundle_dir() / "frontend" / "dist"
     env.setdefault("GAJ_WEBSITE_DIR", str(website))
+    env.setdefault("GAJ_EXTENSION_DIR", str(bundle_dir() / "extension"))
     if not env.get("GAJ_BROWSER_PATH") and not env.get("GAJ_BROWSER_CDP_URL"):
         env.setdefault("GAJ_BROWSER_CHANNEL", "msedge")
     folder.mkdir(parents=True, exist_ok=True)

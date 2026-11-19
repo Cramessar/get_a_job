@@ -18,6 +18,7 @@ class Settings:
     browser_cdp_url: str
     browser_channel: str  # an installed browser by name, such as "msedge"; used by the desktop app
     website_dir: Path  # the built website the server hands out
+    extension_dir: Path  # the browser extension the app offers for download
     anthropic_api_key: str  # needed only for writing cover letters
     extension_ids: tuple[str, ...]  # browser extensions allowed to use the app (its own, as published and in development)
     letter_model: str
@@ -64,6 +65,7 @@ def get_settings() -> Settings:
         browser_cdp_url=values.get("GAJ_BROWSER_CDP_URL", ""),
         browser_channel=values.get("GAJ_BROWSER_CHANNEL", ""),
         website_dir=Path(values.get("GAJ_WEBSITE_DIR") or REPO_ROOT / "frontend" / "dist"),
+        extension_dir=Path(values.get("GAJ_EXTENSION_DIR") or REPO_ROOT / "extension"),
         anthropic_api_key=values.get("ANTHROPIC_API_KEY", ""),
         extension_ids=(DEVELOPMENT_EXTENSION_ID, *[i.strip() for i in values.get("GAJ_EXTENSION_IDS", "").split(",") if i.strip()]),
         letter_model=values.get("GAJ_LETTER_MODEL") or "claude-opus-5-5",
