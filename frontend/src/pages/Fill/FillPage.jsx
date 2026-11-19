@@ -4,6 +4,7 @@ import Sheet from '../../components/layout/Sheet.jsx';
 import { readAssistant } from '../../api/assistant.api.js';
 import { readStatus } from '../../api/status.api.js';
 import { useServerData } from '../../hooks/useServerData.js';
+import ExtensionCard from '../../components/extension/ExtensionCard.jsx';
 import BrowserView from './components/BrowserView.jsx';
 import FillActions from './components/FillActions.jsx';
 import LearningStatus from './components/LearningStatus.jsx';
@@ -26,7 +27,15 @@ export default function FillPage() {
       <div className="gj-stack">
         <Banner kind="warn">{session.error}</Banner>
         <Banner>{session.message}</Banner>
-        {!application && <><OpenForm busy={session.busy} onOpen={session.open} inContainer={Boolean(viewPort)} /><Essentials /></>}
+        {!application && <>
+          <ExtensionCard />
+          <details className="gj-browser-choice">
+            <summary>Or fill in the app’s own browser window</summary>
+            <p className="gj-note">Useful for a quick try. Your password manager and “Sign in with Google” do not work in it.</p>
+            <OpenForm busy={session.busy} onOpen={session.open} inContainer={Boolean(viewPort)} />
+          </details>
+          <Essentials />
+        </>}
         {application && (
           <>
             <FillActions session={session} />
