@@ -27,8 +27,23 @@ on the same computer decides every value, by the same rules as its own browser (
 The extension never submits a form, and talks to nothing but the app on this computer. The app answers only this
 extension: its fixed id comes from the `key` in `manifest.json` (never change it).
 
+## What it does on its own
+
+- **On known job application sites** (the list is in `worker/known_sites.js`) it counts the form fields on the page
+  and, when it sees a form, shows a small **Fill with Get a job** card in the corner. Nothing is read or sent until
+  the person presses it.
+- **In a tab that is filling an application**, it offers again on each next page, and on a page that reads like
+  "thank you for applying" it offers to mark the application submitted.
+- **After a fill**, answers the person types into the fields the app read are saved about a second after they leave
+  the field (`page/page_watch.js`). Their own typing only: the extension's filling does not count.
+- **It finds the app** on ports 8765 to 8769, the same ports the app keeps to (`desktop/launcher/desktop_server.py`).
+- **On pages served from this computer** it marks the page so the app can tell it is installed (`page/app_presence.js`).
+
+The card can be turned off in the panel's Settings.
+
 ## Installing it before it is in the stores
 
+The app's Apply tab has a **Download the extension** button with these steps. Or from a copy of this repository:
 `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, **Load unpacked**, choose this folder.
 After downloading a newer version, press the reload arrow on the extension's card.
 

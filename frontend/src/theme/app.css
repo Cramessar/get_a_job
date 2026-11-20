@@ -87,3 +87,10 @@ input::file-selector-button { color: var(--ink); background: var(--sheet-quiet);
   .gj-nav a { flex-direction: column; } .gj-topbar { padding-inline: var(--s4); }
 }
 .gj-plain-list { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2); color: var(--ink-2); max-width: 78ch; }
+.gj-extension-card { display: grid; gap: var(--s3); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--sheet); }
+.gj-extension-card.is-ready { border-left: 3px solid var(--ok); }
+.gj-extension-card h2 { margin: 0; }
+.gj-extension-card .gj-plain-list li { overflow-wrap: anywhere; }
+.gj-extension-card .gj-btn { text-decoration: none; }
+.gj-browser-choice { margin-top: var(--s2); }
+.gj-browser-choice > summary { cursor: pointer; font-weight: 600; padding: var(--s3) 0; }

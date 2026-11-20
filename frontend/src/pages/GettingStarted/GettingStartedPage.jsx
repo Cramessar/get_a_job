@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import Banner from '../../components/feedback/Banner.jsx';
 import Icon from '../../components/layout/Icon.jsx';
 import ResumeImport from '../../components/resume/ResumeImport.jsx';
+import ExtensionCard from '../../components/extension/ExtensionCard.jsx';
 import SetupAnswers from './SetupAnswers.jsx';
 import SetupExperience from './SetupExperience.jsx';
 import SetupFacts from './SetupFacts.jsx';
@@ -44,8 +45,8 @@ export default function GettingStartedPage() {
     <header className="gj-setup-hero"><div><p className="gj-eyebrow">GETTING STARTED · YOUR APPLICATION ESSENTIALS</p>
       <h1>A little prep.<br /><em>A lot less repeat.</em></h1>
       <p className="gj-lede">Build your profile once. Bring your experience, fill in the gaps, and make your next application easier.</p></div>
-      <div className="gj-setup-progress"><span>{reviewed}<small> / 6</small></span><p>steps reviewed</p>
-        <progress value={reviewed} max="6" aria-label={`${reviewed} of 6 setup steps reviewed`} /><p className="gj-note">Save a step. Pick up anytime.</p></div>
+      <div className="gj-setup-progress"><span>{reviewed}<small> / {STEPS.length}</small></span><p>steps reviewed</p>
+        <progress value={reviewed} max={STEPS.length} aria-label={`${reviewed} of ${STEPS.length} setup steps reviewed`} /><p className="gj-note">Save a step. Pick up anytime.</p></div>
     </header>
     <Banner kind="warn">{state.error}</Banner>
     <div className="gj-setup-layout">
@@ -55,12 +56,13 @@ export default function GettingStartedPage() {
           <span><strong>{item.label}</strong><small>{data.setup.steps[item.key] === 'skipped' ? 'Skipped · revisit anytime' : item.note}</small></span></button>
       ))}<Link className="gj-setup-apply" to="/fill" onClick={(event) => { if (pending) event.preventDefault(); }}>Already prepared? Go to Apply <Icon name="arrow" /></Link></nav>
       <section className="sx-sheet gj-setup-panel" aria-labelledby="setup-step-title" key={step.key}>
-        <div className="gj-setup-step-heading"><p className="gj-eyebrow">STEP {index + 1} OF 6</p><h2 id="setup-step-title">{step.label}</h2></div>
+        <div className="gj-setup-step-heading"><p className="gj-eyebrow">STEP {index + 1} OF {STEPS.length}</p><h2 id="setup-step-title">{step.label}</h2></div>
         {active === 'resume' && <ResumeImport documents={data.documents} onUploaded={state.refresh} onImported={state.refresh} onPendingChange={setPending} />}
         {['basics', 'preferences'].includes(active) && <SetupFacts profile={data.profile} busy={busy} onContinue={next} onPendingChange={setPending}
           groups={active === 'basics' ? ['Contact', 'Address', 'Links'] : ['Work', 'Work eligibility', 'Preferences']} />}
         {active === 'experience' && <SetupExperience profile={data.profile} busy={busy} mutate={state.mutate} onPendingChange={setPending} />}
         {active === 'answers' && <SetupAnswers answers={data.answers} busy={busy} mutate={state.mutate} onPendingChange={setPending} />}
+        {active === 'browser' && <ExtensionCard compact />}
         {active === 'review' && <SetupReview data={data} busy={busy} onMove={move} onFinish={async () => { if (await next()) navigate('/fill'); }} />}
         {pending && <p className="gj-note" role="status">Save or finish reviewing your changes before moving to another step.</p>}
         <div className="gj-setup-bottom">

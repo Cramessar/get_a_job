@@ -4,5 +4,6 @@ export const STEPS = [
   { key: 'experience', label: 'Your experience', note: 'Work history & education', icon: 'applications' },
   { key: 'preferences', label: 'Application details', note: 'Eligibility & preferences', icon: 'check' },
   { key: 'answers', label: 'Answer once', note: 'Reusable application answers', icon: 'answers' },
+  { key: 'browser', label: 'Your own browser', note: 'Add the browser extension', icon: 'link' },
   { key: 'review', label: 'Ready for your next move', note: 'Review what’s saved', icon: 'arrow' },
 ];

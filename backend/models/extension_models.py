@@ -54,3 +54,7 @@ class DraftRequest(BaseModel):
 
 class AnswerRequest(ScanRequest):
     answers: dict[str, str] = Field(max_length=500)  # field_id -> what the owner typed or accepted
+
+
+class SubmittedRequest(BaseModel):
+    application_id: int

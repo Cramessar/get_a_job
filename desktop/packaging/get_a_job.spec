@@ -16,6 +16,9 @@ datas = [(str(path), str(path.parent.relative_to(BACKEND))) for path in BACKEND.
          if path.is_file() and path.suffix in (".json", ".js")
          and not {"tests", "__pycache__"} & set(path.relative_to(BACKEND).parts)]
 datas.append((str(WEBSITE), "website"))
+for part in ("manifest.json", "README.md", "page", "worker", "panel", "icons"):  # the browser extension, for download
+    source = ROOT / "extension" / part
+    datas.append((str(source), "extension" if source.is_file() else f"extension/{part}"))
 for package in ("tzdata", "docx", "jsonschema_specifications"):  # data files these libraries load at run time
     datas += collect_data_files(package)
 

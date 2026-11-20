@@ -55,11 +55,15 @@ Found while building the first version (November 2026).
 - **Closing the app window closes the filling browser too**, mid-application or not.
 - **The Windows app is Windows only.** Mac and Linux users use Docker for now.
 - **The browser extension is not in the browser stores yet.** It is installed with "Load unpacked" in developer mode. A store listing (Chrome Web Store, Edge Add-ons) is the next step for people who are not developers.
-- **The extension does not save what you type automatically.** Press "Save what I typed on this page" after typing your own answers; the app's own browser saves edits as you go.
 - **Questions that appear after filling are not filled in the same pass.** Press "Fill this page" again.
 - **The extension types the way a script does.** A few sites ignore values that were not typed by a real keyboard; those fields are flagged "Needs a look" when the page does not keep the value, but a site that accepts the value visually and drops it on submit cannot be detected.
 - **The extension asks to read all websites.** It needs this to fill application forms embedded from another site (a company page with a Greenhouse form inside). It reads a page only when you press a button in its panel.
-- **The app must be running on the same computer, on port 8765** unless changed in the panel's Settings. The Windows app moves to another port if 8765 is taken; set that port in the panel.
 - **Opera has no side panel for Chrome extensions**, so there the extension opens as a popup, which closes when you click the page. Press the toolbar icon again to see the results.
 - **In the extension, answers typed in the panel are saved only once the page accepted them.** An answer the page refused is flagged "Needs a look" and not saved.
 - **The extension's AI suggestions use the fields on the page at that moment.** After moving to another page of a form, press "Fill this page" before asking for suggestions.
+- **The extension looks for the app on ports 8765 to 8769.** The Windows app stays on those when it can; if all five are taken it uses another port, which must then be set in the panel's Settings.
+- **The on-page card appears only on the job sites listed in `extension/worker/known_sites.js`**, and in a tab already filling an application. On any other site, use the Get a job icon in the toolbar.
+- **"Mark as submitted?" is offered by wording** ("thank you for applying", "application received"). A confirmation page worded differently gets no prompt; mark it in the Applications tab instead.
+- **After "Fill with Get a job" on the page, the side panel opens only where the browser allows it.** Otherwise click the Get a job icon to see the details.
+- **The extension marks every page served from this computer** (`127.0.0.1` and `localhost`) with its version, so the app can tell it is installed. Other local development pages can see that mark too.
+- **Typed answers are saved for fields the app left blank or flagged.** Changing a field the app filled is not saved, so a profile fact is never replaced from the page.

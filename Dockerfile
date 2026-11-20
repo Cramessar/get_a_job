@@ -30,6 +30,8 @@ RUN pip install -r requirements.txt \
 
 COPY backend/ ./
 COPY --from=website /build/dist /app/frontend/dist
+# The browser extension, which the app offers for download.
+COPY extension/ /app/extension/
 COPY deploy/container_start.sh /app/deploy/container_start.sh
 # Local Windows builds may copy CRLF files despite Git attributes (for example, ZIP checkouts).
 # A CR in the shebang makes Linux look for a nonexistent /bin/sh\r interpreter.

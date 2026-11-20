@@ -71,3 +71,19 @@ def test_opening_runs_the_app_until_the_window_closes_and_a_second_open_reuses_i
     assert second[0] == first[0]  # the second open showed the same app instead of starting another
     assert not port_file.exists() and not desktop_server.is_our_app(int(first[2]), wait=0.5)  # stopped after closing
     get_settings.cache_clear()
+
+
+def test_the_app_stays_on_the_ports_the_extension_looks_at():
+    taken = []
+    try:
+        for port in desktop_server.APP_PORTS[:2]:
+            if not desktop_server.port_is_free(port):
+                return  # this machine is already using them; nothing to check here
+            holder = socket.socket()
+            holder.bind(("127.0.0.1", port))
+            holder.listen()
+            taken.append(holder)
+        assert desktop_server.choose_port() == desktop_server.APP_PORTS[2]
+    finally:
+        for holder in taken:
+            holder.close()

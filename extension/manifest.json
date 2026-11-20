@@ -1,14 +1,49 @@
 {
   "manifest_version": 3,
   "name": "Get a job",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fills job applications in your own browser from the profile you saved in the Get a job app on this computer.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt5DWvh2ovUBJriXG7VW0LQrzNfhb11dzN1Qp6HDR6hb6XK93rO8ziVUyGmdw3UJxWJ+obC9+ZDjhGKmEQWLKG0hVr9RRI0nUx9wOGU5xnWpg97o4CCSOno6HqBnGMOheu5sQMEKvgE5P/5+iZ+mTDuAl7K/+UTrjws8PFOPrcLHccFKrtZXmAIY2fXSyOQzDBz5DZMDDriO5j4lpGSldweN/yud5z8JIFJNUvy3WRtgiVy7/ydh9hTWknFVKD0FjySyXxZTxw+o0fqMbaaPq7636d72v3RtxTH2hHuwYKVAhkaaxjK3F0wHR6azriiTM1Dbzn5+GUv5+s/e35xtf2wIDAQAB",
   "minimum_chrome_version": "116",
-  "permissions": ["sidePanel", "scripting", "storage", "webNavigation"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "worker/background.js", "type": "module" },
-  "side_panel": { "default_path": "panel/sidepanel.html" },
-  "action": { "default_title": "Get a job", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "worker/background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel/sidepanel.html"
+  },
+  "action": {
+    "default_title": "Get a job",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "page/app_presence.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
 }

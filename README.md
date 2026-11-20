@@ -25,12 +25,14 @@ must be running on the same computer: it keeps your profile and decides what goe
 reads the page and types it in. It never submits. With an AI assistant set up in the app, the side panel also suggests
 answers for blank fields and drafts written answers; you accept each one before anything is typed.
 
-Until it is published in the browser stores, install it this way:
+Until it is published in the browser stores, install it from the app: open **Apply** (or the **Your own browser** step
+of Getting started), press **Download the extension**, unzip it, then in `chrome://extensions` (Edge:
+`edge://extensions`) turn on **Developer mode**, press **Load unpacked** and choose the unzipped folder. The app then
+shows "Extension added to this browser".
 
-1. Download this repository (Code, Download ZIP) and unzip it.
-2. Open `chrome://extensions` (in Edge: `edge://extensions`), turn on **Developer mode**, press **Load unpacked**,
-   and choose the `extension` folder.
-3. Open a job application, sign in, then click the Get a job icon in the toolbar and press **Fill this page**.
+Once added, it works on its own: on known job sites it offers **Fill with Get a job** as soon as the form appears,
+offers again on each next page of the form, saves answers you type yourself as you go, and on the site's
+"thank you for applying" page offers to mark the application submitted in your tracker.
 
 More in [extension/README.md](extension/README.md).
 

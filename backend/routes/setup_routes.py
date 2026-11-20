@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from database import setup_database
 
-Step = Literal["resume", "basics", "experience", "preferences", "answers", "review"]
+Step = Literal["resume", "basics", "experience", "preferences", "answers", "browser", "review"]
 router = APIRouter(prefix="/api/setup")
 
 

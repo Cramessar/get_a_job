@@ -66,7 +66,7 @@ function show(application) {
   $('results').hidden = false;
   $('results-title').textContent = open.length ? `${open.length} left for you` : 'Everything the app knows is filled';
   $('results-sub').textContent = `${rows.filter((row) => row.status === 'filled').length} filled · ${rows.length} fields read.`
-    + (open.length ? ' Answer them here, or type on the page and press “Save what I typed”.' : '');
+    + (open.length ? ' Answer them here, or type on the page: your answers are saved as you go.' : '');
   const askable = open.filter((row) => ASKABLE.includes(row.kind));
   $('ai').hidden = !state.assistant || !askable.length;
   $('suggest').textContent = open.some((row) => row.proposal) ? 'Ask the assistant again'
@@ -88,9 +88,12 @@ async function refreshStatus() {
     ? `Connected to the app${state.assistant ? ` · AI: ${state.assistant.label}` : ''}` : 'The Get a job app is not running';
   $('fill').disabled = !status.running;
   if (!status.running) say('Open the Get a job app on this computer, then come back here.', true);
-  const { port } = await chrome.storage.local.get('port');
+  const { port, offerOnPage } = await chrome.storage.local.get(['port', 'offerOnPage']);
   $('port').value = port || '';
+  $('offer').checked = offerOnPage !== false;
 }
+
+$('offer').addEventListener('change', () => chrome.storage.local.set({ offerOnPage: $('offer').checked }));
 
 $('fill').addEventListener('click', async () => { state.drafts.clear(); const app = await run('fill', 'Filling this page…'); if (app) show(app); });
 $('learn').addEventListener('click', async () => {
